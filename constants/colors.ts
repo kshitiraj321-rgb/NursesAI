@@ -9,69 +9,65 @@
  *   over raw hex values in className strings.
  * - Light mode is the default (base). Dark mode is supported via dark: modifiers.
  * - Do NOT scatter raw hex literals throughout application code.
- *
- * TOKEN HIERARCHY:
- *   colors.light.*  — light theme semantic roles
- *   colors.dark.*   — dark theme semantic roles
- *   colors.brand.*  — brand accent palette (use sparingly)
- *   colors.semantic.* — status/feedback colors
- *
- * DEPRECATED (kept for legacy consumer compatibility — do not use in new code):
- *   colors.bg.*
- *   colors.text.*
- *   colors.border.*
  */
 
 export const colors = {
-  // ─── Light Theme Semantic Tokens ──────────────────────────────────────────
+  // ─── Base Surfaces (Slice 1) ─────────────────────────────────────────
+  base: {
+    charcoal: "#212121",
+    cream: "#F5F5F5",
+    paper: "#FFFFFF",
+  },
+
+  // ─── Semantic Learning States (Slice 1) ─────────────────────────────
+  state: {
+    learning: "#005A6F", // Deep Teal
+    practice: "#E76F51", // Terracotta
+    mistake: "#E11D48",  // Muted Red
+    review: "#D4AF37",   // Bronze/Gold
+    mastery: "#1A7F85",  // Teal variant
+    clinical: "#64748B", // Slate
+    verified: "#9ACD9A", // Warm Sage Green
+  },
+
+  // ─── Status Colors (Slice 1) ─────────────────────────────────────────
+  status: {
+    warning: "#F4C542",
+    danger: "#E11D48",
+    disabled: "#94A3B8",
+  },
+
+  // ─── Legacy Light Theme Semantic Tokens ──────────────────────────────────────────
   light: {
-    /** Page/screen background — Oatmeal */
     bg: "#FAF9F6",
-    /** Card/surface background — Pure White */
     surface: "#FFFFFF",
-    /** Primary text — Midnight */
     textPrimary: "#1E293B",
-    /** Secondary text — Slate */
     textSecondary: "#64748B",
-    /** Tertiary/muted text — for captions, metadata */
     textMuted: "#94A3B8",
-    /** Subtle divider and card border */
     border: "#E5E9F0",
-    /** Interactive element border (focus/hover) */
     borderInteractive: "#99F6E4",
   },
 
-  // ─── Dark Theme Semantic Tokens ────────────────────────────────────────────
+  // ─── Legacy Dark Theme Semantic Tokens ────────────────────────────────────────────
   dark: {
-    /** Page/screen background */
     bg: "#0A0F1C",
-    /** Card/surface background */
     surface: "#1E293B",
-    /** Primary text */
     textPrimary: "#F8FAFC",
-    /** Secondary text */
     textSecondary: "#94A3B8",
-    /** Tertiary/muted text */
     textMuted: "#64748B",
-    /** Subtle divider and card border */
     border: "#334155",
-    /** Interactive element border */
     borderInteractive: "#0D9488",
   },
 
-  // ─── Brand Palette ─────────────────────────────────────────────────────────
+  // ─── Legacy Brand Palette ─────────────────────────────────────────────────────────
   brand: {
-    /** Primary action — Deep Pine */
     primary: "#134E4A",
-    /** Primary action hover/pressed */
     primaryPressed: "#0F3D3A",
-    /** Secondary accent — Soft Teal */
     secondary: "#0D9488",
-    /** Secondary accent hover/pressed */
     secondaryPressed: "#0F766E",
   },
 
-  // ─── Semantic / Status Colors ──────────────────────────────────────────────
+  // ─── Legacy Semantic / Status Colors ──────────────────────────────────────────────
   semantic: {
     success: "#10B981",
     successBg: "#ECFDF5",
@@ -87,9 +83,7 @@ export const colors = {
     infoBorder: "#99F6E4",
   },
 
-  // ─── Legacy Namespaces (deprecated — for backward-compat only) ─────────────
-  // These exist solely to prevent breaking existing consumers.
-  // Do NOT use in new code. Use colors.light.* or colors.brand.* instead.
+  // ─── Legacy Namespaces (deprecated) ─────────────
   bg: {
     base: "#0F172A",
     surface: "#1E293B",

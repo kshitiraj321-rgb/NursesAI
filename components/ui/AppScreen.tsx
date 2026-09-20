@@ -27,7 +27,7 @@ export function AppScreen({
   contentStyle,
 }: AppScreenProps) {
   return (
-    <View className="flex-1 bg-warm-bg dark:bg-slate-900">
+    <View className="flex-1 bg-surface-cream dark:bg-surface-charcoal">
       <SafeAreaView style={{ flex: 1 }} edges={edges}>
         {scrollable ? (
           <ScrollView

@@ -1,64 +1,72 @@
-import * as Haptics from "expo-haptics";
-import { useRouter } from "expo-router";
-import React from "react";
-import { Text, View } from "react-native";
-import { GlassCard } from "../ui/GlassCard";
-import { SectionHeader } from "../ui/SectionHeader";
-import { AnimatedPressable } from "../ui/AnimatedPressable";
-import { Ionicons } from "@expo/vector-icons";
+import React from 'react';
+import { View, Text, ScrollView } from 'react-native';
+import { AnimatedPressable } from '../ui/AnimatedPressable';
+import { useRouter } from 'expo-router';
 
-interface Props {
-  delay?: number;
-}
-
-export default function QuickActions(_props: Props) {
+export default function QuickActions({ recommendedTopic }: { recommendedTopic: string }) {
   const router = useRouter();
 
-  const handleNavigate = (route: string) => {
-    try {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    } catch {}
-    router.push(route as any);
-  };
-
   return (
-    <View className="mb-6">
-      <SectionHeader
-        title="Quick Workstations"
-        subtitle="Fast access to learning tools"
-      />
+    <View className="mb-10 mt-2">
+      <Text className="text-navy text-[10px] font-sans uppercase tracking-[0.2em] font-bold mb-4 px-1">Active Learning Loop</Text>
 
-      <View className="flex-row items-center justify-between space-x-3 mt-2">
-        <View className="flex-1">
-          <AnimatedPressable
-            onPress={() => handleNavigate("/(tabs)/askai")}
-          >
-            <GlassCard className="p-4 border-l-[6px] border-l-clinical-teal min-h-[100px] justify-between">
-              <View className="flex-row items-center space-x-2">
-                <Ionicons name="chatbubble-outline" size={20} color="#0D9488" />
-                <Text className="text-navy dark:text-white font-bold text-[15px] font-sans">Ask AI</Text>
-              </View>
-              <Text className="text-slate-body dark:text-slate-400 text-sm mt-2 font-sans">AI tutor & explanation</Text>
-            </GlassCard>
-          </AnimatedPressable>
-        </View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} className="overflow-visible -mx-4 px-4 pb-4">
 
-        <View className="flex-1">
-          <AnimatedPressable
-            onPress={() => handleNavigate("/(tabs)/learn")}
-          >
-            <GlassCard className="p-4 border-l-[6px] border-l-clinical-pine min-h-[100px] justify-between">
-              <View className="flex-row items-center space-x-2">
-                <Ionicons name="book-outline" size={20} color="#134E4A" />
-                <Text className="text-navy dark:text-white font-bold text-[15px] font-sans">Quick Learn</Text>
+        {/* Learn */}
+        <AnimatedPressable onPress={() => router.push("/(tabs)/learn" as any)} className="mr-4 w-64">
+          <View className="bg-surface-paper p-5 rounded-2xl shadow-sm border border-border-subtle h-full justify-between">
+            <View>
+              <View className="w-8 h-8 rounded-full bg-state-learning/10 items-center justify-center mb-3">
+                <Text className="text-state-learning text-xs">📖</Text>
               </View>
-              <Text className="text-slate-body dark:text-slate-400 text-sm mt-2 font-sans">Subject index & concepts</Text>
-            </GlassCard>
-          </AnimatedPressable>
-        </View>
-      </View>
+              <Text className="text-slate-body text-[10px] font-sans uppercase tracking-widest font-semibold mb-1">Learn</Text>
+              <Text className="text-navy text-lg font-serif-semibold mb-4" numberOfLines={1}>Knowledge Base</Text>
+            </View>
+            <View className="self-start bg-state-learning px-5 py-2.5 rounded-full mt-2">
+              <Text className="text-surface-paper font-sans font-bold text-xs uppercase tracking-wider">Explore</Text>
+            </View>
+          </View>
+        </AnimatedPressable>
+
+        {/* Practice */}
+        <AnimatedPressable
+          onPress={() => router.push({ pathname: "/quiz" as any, params: { type: "pyq", topic: recommendedTopic } })}
+          className="mr-4 w-64"
+        >
+          <View className="bg-surface-paper p-5 rounded-2xl shadow-sm border border-border-subtle h-full justify-between">
+            <View>
+              <View className="w-8 h-8 rounded-full bg-state-practice/10 items-center justify-center mb-3">
+                <Text className="text-state-practice text-xs">🎯</Text>
+              </View>
+              <Text className="text-slate-body text-[10px] font-sans uppercase tracking-widest font-semibold mb-1">Practice</Text>
+              <Text className="text-navy text-lg font-serif-semibold mb-4" numberOfLines={1}>{recommendedTopic || "Core Concepts"}</Text>
+            </View>
+            <View className="self-start bg-state-practice px-5 py-2.5 rounded-full mt-2">
+              <Text className="text-surface-paper font-sans font-bold text-xs uppercase tracking-wider">Take Quiz</Text>
+            </View>
+          </View>
+        </AnimatedPressable>
+
+        {/* Review */}
+        <AnimatedPressable
+          onPress={() => router.push({ pathname: "/practice-session" as any, params: { isReviewSession: "true" } })}
+          className="mr-4 w-64"
+        >
+          <View className="bg-surface-paper p-5 rounded-2xl shadow-sm border border-border-subtle h-full justify-between">
+            <View>
+              <View className="w-8 h-8 rounded-full bg-state-review/20 items-center justify-center mb-3">
+                <Text className="text-state-review text-xs">🔄</Text>
+              </View>
+              <Text className="text-slate-body text-[10px] font-sans uppercase tracking-widest font-semibold mb-1">Review</Text>
+              <Text className="text-navy text-lg font-serif-semibold mb-4" numberOfLines={1}>Spaced Repetition</Text>
+            </View>
+            <View className="self-start bg-state-review px-5 py-2.5 rounded-full mt-2">
+              <Text className="text-surface-charcoal font-sans font-bold text-xs uppercase tracking-wider">Start Review</Text>
+            </View>
+          </View>
+        </AnimatedPressable>
+
+      </ScrollView>
     </View>
   );
 }
-
-
