@@ -48,7 +48,6 @@ export default function HomeScreen() {
 
   const handleNextActionPress = () => {
     if (mistakeCount && mistakeCount > 0) {
-      // Not in tabs layout currently, standard push
       router.push("/mistake-bank" as any);
     } else if (recommendedTopic) {
       router.push({ pathname: "/quiz" as any, params: { type: "pyq", topic: recommendedTopic } });
@@ -58,9 +57,7 @@ export default function HomeScreen() {
   };
 
   return (
-    <View className="flex-1 bg-surface-cream">
-      <View className="absolute top-0 left-0 right-0 h-72 bg-surface-charcoal" />
-
+    <View className="flex-1 bg-surface-base">
       <AppScreen scrollable edges={["top"]} contentStyle={{ paddingHorizontal: 0, paddingBottom: 60, backgroundColor: 'transparent' }}>
         <HomeHeader user={user} />
 
@@ -86,4 +83,3 @@ export default function HomeScreen() {
     </View>
   );
 }
-

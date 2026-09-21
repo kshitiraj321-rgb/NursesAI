@@ -25,21 +25,20 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
   const isMissingEvidence = item.evidenceState?.missingEvidence;
 
   const renderFormattedText = (text: string) => {
-    // Strip hallucinated chunk ids like [CHUNK-xxx] entirely for safety, just in case
     let sanitizedText = text.replace(/\[CHUNK-[a-zA-Z0-9-]+\]/g, "");
 
     return sanitizedText.split('\n').map((line, index) => {
       if (line.startsWith('## ')) {
-        return <Text key={index} className="text-navy dark:text-white text-[16px] font-bold mt-4 mb-2 tracking-tight font-sans">{line.replace('## ', '')}</Text>;
+        return <Text key={index} className="text-text-primary text-[16px] font-bold mt-4 mb-2 tracking-tight font-sans">{line.replace('## ', '')}</Text>;
       } else if (line.startsWith('### ')) {
-        return <Text key={index} className="text-clinical-teal dark:text-teal-400 text-[14px] font-bold mt-3 mb-1 uppercase tracking-wider font-sans">{line.replace('### ', '')}</Text>;
+        return <Text key={index} className="text-accent-primary text-[14px] font-bold mt-3 mb-1 uppercase tracking-wider font-sans">{line.replace('### ', '')}</Text>;
       } else if (line.trim() === '---') {
-        return <View key={index} className="h-[1px] bg-border-subtle dark:bg-slate-800 my-4" />;
+        return <View key={index} className="h-[1px] bg-white/10 my-4" />;
       } else if (line.startsWith('- ')) {
         return (
           <View key={index} className="flex-row pl-1 mb-1.5 pr-2">
-            <Text className="text-slate-400 dark:text-slate-500 mr-2 mt-0.5 font-bold font-sans">•</Text>
-            <Text className="text-slate-700 dark:text-slate-300 text-[14px] leading-[22px] flex-1 font-sans">
+            <Text className="text-text-secondary mr-2 mt-0.5 font-bold font-sans">•</Text>
+            <Text className="text-text-primary/90 text-[14px] leading-[22px] flex-1 font-sans">
                {line.substring(2)}
             </Text>
           </View>
@@ -49,22 +48,21 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
       } else {
         const parts = line.split(/(\*\*.*?\*\*|\[CIT-[a-zA-Z0-9-]+\])/g);
         return (
-          <Text key={index} className="text-slate-600 dark:text-slate-300 text-[14.5px] leading-[24px] mb-0.5 font-sans">
+          <Text key={index} className="text-text-primary/90 text-[14.5px] leading-[24px] mb-0.5 font-sans">
             {parts.map((part, i) => {
               if (part.startsWith('**') && part.endsWith('**')) {
-                return <Text key={i} className="font-bold text-navy dark:text-white font-sans">{part.slice(2, -2)}</Text>;
+                return <Text key={i} className="font-bold text-text-primary font-sans">{part.slice(2, -2)}</Text>;
               }
               if (part.startsWith('[CIT-') && part.endsWith(']')) {
-                const citationId = part.slice(1, -1); // removes brackets
+                const citationId = part.slice(1, -1);
                 const hasCitation = item.citations?.find(c => c.citationId === citationId);
                 if (hasCitation) {
                   return (
-                    <Text key={i} className="text-clinical-teal font-bold text-[11px] align-text-top bg-clinical-teal/10 px-1 py-0.5 rounded font-sans">
+                    <Text key={i} className="text-accent-primary font-bold text-[11px] align-text-top bg-accent-primary/10 px-1 py-0.5 rounded font-sans">
                       [{item.citations.findIndex(c => c.citationId === citationId) + 1}]
                     </Text>
                   );
                 }
-                // Hallucinated citation, render nothing
                 return null; 
               }
               return part;
@@ -82,7 +80,7 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
     >
       {isUser ? (
         <View 
-          className="bg-clinical-pine px-5 py-3.5 shadow-sm max-w-[85%]" 
+          className="bg-accent-primary px-5 py-3.5 shadow-sm max-w-[85%]"
           style={{ 
             borderTopLeftRadius: 24, 
             borderBottomLeftRadius: 24, 
@@ -90,15 +88,15 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
             borderBottomRightRadius: 8 
           }}
         >
-          <Text className="text-white text-[15px] font-medium leading-[22px] tracking-tight font-sans">{item.content}</Text>
-          <Text className="text-[10px] mt-1.5 self-end text-teal-100/70 font-semibold tracking-wider font-sans">
+          <Text className="text-text-inverse text-[15px] font-medium leading-[22px] tracking-tight font-sans">{item.content}</Text>
+          <Text className="text-[10px] mt-1.5 self-end text-text-inverse/70 font-semibold tracking-wider font-sans">
             {formatTime(item.createdAt)}
           </Text>
         </View>
       ) : (
         <View 
-          className={`p-5 shadow-sm border w-[95%] bg-surface dark:bg-slate-900 ${
-            isSafetyRefusal ? 'border-rose-400/50' : 'border-border-subtle dark:border-slate-800'
+          className={`p-5 shadow-sm border w-[95%] bg-surface-elevated ${
+            isSafetyRefusal ? 'border-accent-urgent/50' : 'border-white/10'
           }`}
           style={{
             borderTopRightRadius: 24, 
@@ -108,22 +106,22 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
           }}
         >
           {isMissingEvidence && !isSafetyRefusal && (
-            <View className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-xl p-3 mb-4">
-              <Text className="text-amber-800 dark:text-amber-400 text-[12px] font-bold">
+            <View className="bg-accent-warning/20 border border-accent-warning/50 rounded-xl p-3 mb-4">
+              <Text className="text-accent-warning text-[12px] font-bold">
                 ⚠ Limited Evidence Available
               </Text>
-              <Text className="text-amber-700 dark:text-amber-300 text-[12px] leading-4 mt-1">
+              <Text className="text-accent-warning/80 text-[12px] leading-4 mt-1">
                 This response was generated without specific textbook evidence from our primary sources.
               </Text>
             </View>
           )}
 
           {isSafetyRefusal && (
-            <View className="bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 rounded-xl p-3 mb-4">
-              <Text className="text-rose-800 dark:text-rose-400 text-[12px] font-bold uppercase tracking-wider">
+            <View className="bg-accent-urgent/20 border border-accent-urgent/50 rounded-xl p-3 mb-4">
+              <Text className="text-accent-urgent text-[12px] font-bold uppercase tracking-wider">
                 🚫 Safety Refusal
               </Text>
-              <Text className="text-rose-700 dark:text-rose-300 text-[12px] leading-4 mt-1">
+              <Text className="text-accent-urgent/80 text-[12px] leading-4 mt-1">
                 NurseAI cannot provide unverified clinical data or specific medical advice for a patient scenario.
               </Text>
             </View>
@@ -132,21 +130,21 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
           <View>{renderFormattedText(item.content)}</View>
 
           {item.completionStatus === 'TRUNCATED_TOKENS' && (
-            <View className="mt-4 border-t border-border-subtle dark:border-slate-800 pt-3">
-               <Text className="text-slate-500 text-[12px] italic">
+            <View className="mt-4 border-t border-white/10 pt-3">
+               <Text className="text-text-secondary text-[12px] italic">
                  Response stopped due to length limits.
                </Text>
             </View>
           )}
 
           {item.citations && item.citations.length > 0 && (
-            <View className="mt-5 pt-4 border-t border-border-subtle dark:border-slate-800">
-              <Text className="text-navy dark:text-white text-[12px] font-bold uppercase tracking-wider mb-3 font-sans">
+            <View className="mt-5 pt-4 border-t border-white/10">
+              <Text className="text-text-primary text-[12px] font-bold uppercase tracking-wider mb-3 font-sans">
                 Evidence Sources
               </Text>
               {item.citations.map((cit, idx) => (
                 <View key={cit.citationId} className="flex-row mb-3">
-                  <Text className="text-clinical-teal font-bold text-[13px] mr-2 mt-3 bg-clinical-teal/10 px-2 py-1 rounded font-sans">[{idx + 1}]</Text>
+                  <Text className="text-accent-primary font-bold text-[13px] mr-2 mt-3 bg-accent-primary/10 px-2 py-1 rounded font-sans">[{idx + 1}]</Text>
                   <View className="flex-1">
                     <CitationCard citation={cit} />
                   </View>
@@ -155,19 +153,19 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
             </View>
           )}
 
-          <Text className="text-[10px] mt-3 self-end text-slate-400 font-bold tracking-wider uppercase font-sans">
+          <Text className="text-[10px] mt-3 self-end text-text-secondary font-bold tracking-wider uppercase font-sans">
             {formatTime(item.createdAt)}
           </Text>
 
           {/* FEEDBACK */}
-          <View className="flex-row mt-4 gap-2 pt-3 border-t border-border-subtle dark:border-slate-800">
+          <View className="flex-row mt-4 gap-2 pt-3 border-t border-white/10">
             <TouchableOpacity
               disabled={!!feedbackMap[item.id]}
               onPress={() => onFeedback("helpful")}
               activeOpacity={0.6}
-              className={`${feedbackMap[item.id] ? 'opacity-40' : 'opacity-100'} bg-warm-bg dark:bg-slate-950 border border-border-subtle dark:border-slate-800 py-1.5 rounded-full px-4`}
+              className={`${feedbackMap[item.id] ? 'opacity-40' : 'opacity-100'} bg-black/20 border border-white/10 py-1.5 rounded-full px-4`}
             >
-              <Text className="text-[12px] text-slate-600 dark:text-slate-300 font-bold tracking-wide font-sans">
+              <Text className="text-[12px] text-text-secondary font-bold tracking-wide font-sans">
                 {feedbackMap[item.id] === "helpful" ? "✅ Helpful" : "👍 Helpful"}
               </Text>
             </TouchableOpacity>
@@ -176,9 +174,9 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
               disabled={!!feedbackMap[item.id]}
               onPress={() => onFeedback("not_helpful")}
               activeOpacity={0.6}
-              className={`${feedbackMap[item.id] ? 'opacity-40' : 'opacity-100'} bg-warm-bg dark:bg-slate-950 border border-border-subtle dark:border-slate-800 py-1.5 rounded-full px-4`}
+              className={`${feedbackMap[item.id] ? 'opacity-40' : 'opacity-100'} bg-black/20 border border-white/10 py-1.5 rounded-full px-4`}
             >
-              <Text className="text-[12px] text-slate-600 dark:text-slate-300 font-bold tracking-wide font-sans">
+              <Text className="text-[12px] text-text-secondary font-bold tracking-wide font-sans">
                 {feedbackMap[item.id] === "not_helpful" ? "❌ Not Helpful" : "👎 Unhelpful"}
               </Text>
             </TouchableOpacity>

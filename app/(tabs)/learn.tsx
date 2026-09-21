@@ -61,7 +61,7 @@ export default function LearnScreen() {
 
   return (
     <AppScreen scrollable edges={["top"]}>
-      <AppHeader title="Learn" subtitle="Clinical knowledge library" />
+      <AppHeader title="Learn" subtitle="Clinical knowledge library" showHome />
 
       {/* ── Continue Learning ─────────────────────────────────────────── */}
       {!isSearching && continueSubject && continueTopic && (
