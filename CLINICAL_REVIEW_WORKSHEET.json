@@ -1,0 +1,3362 @@
+{
+  "generatedAt": "2026-12-30T16:25:07.032Z",
+  "notice": "REVIEW ONLY — Do NOT promote verificationStatus without qualified human clinical review.",
+  "topics": [
+    {
+      "id": "topic_medical_surgical_nursing_cardiovascular",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "Cardiovascular",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_medical_surgical_nursing_respiratory",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "Respiratory",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_medical_surgical_nursing_renal",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "Renal",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_medical_surgical_nursing_neurology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "Neurology",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_medical_surgical_nursing_endocrine",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "Endocrine",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_medical_surgical_nursing_gi",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "GI",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_medical_surgical_nursing_emergency",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "Emergency",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_medical_surgical_nursing_oncology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "name": "Oncology",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_fundamentals_of_nursing_infection_control",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "name": "Infection Control",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_fundamentals_of_nursing_nursing_procedures",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "name": "Nursing Procedures",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_fundamentals_of_nursing_patient_safety",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "name": "Patient Safety",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_fundamentals_of_nursing_vital_signs",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "name": "Vital Signs",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_fundamentals_of_nursing_cpr_bls",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "name": "CPR/BLS",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_fundamentals_of_nursing_communication",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "name": "Communication",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_obstetrics_gynaecology_antenatal",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "name": "Antenatal",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_obstetrics_gynaecology_labour",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "name": "Labour",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_obstetrics_gynaecology_complications",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "name": "Complications",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_obstetrics_gynaecology_newborn_care",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "name": "Newborn Care",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_obstetrics_gynaecology_family_planning",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "name": "Family Planning",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pediatric_nursing_growth_development",
+      "subjectId": "subj_pediatric_nursing",
+      "name": "Growth Development",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pediatric_nursing_neonatal",
+      "subjectId": "subj_pediatric_nursing",
+      "name": "Neonatal",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pediatric_nursing_diseases",
+      "subjectId": "subj_pediatric_nursing",
+      "name": "Diseases",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pediatric_nursing_immunization",
+      "subjectId": "subj_pediatric_nursing",
+      "name": "Immunization",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_community_health_nursing_epidemiology",
+      "subjectId": "subj_community_health_nursing",
+      "name": "Epidemiology",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_community_health_nursing_national_programs",
+      "subjectId": "subj_community_health_nursing",
+      "name": "National Programs",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_community_health_nursing_prevention",
+      "subjectId": "subj_community_health_nursing",
+      "name": "Prevention",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_community_health_nursing_demography",
+      "subjectId": "subj_community_health_nursing",
+      "name": "Demography",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pharmacology_emergency_drugs",
+      "subjectId": "subj_pharmacology",
+      "name": "Emergency Drugs",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pharmacology_antibiotics",
+      "subjectId": "subj_pharmacology",
+      "name": "Antibiotics",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pharmacology_endocrine_drugs",
+      "subjectId": "subj_pharmacology",
+      "name": "Endocrine Drugs",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pharmacology_cvs_drugs",
+      "subjectId": "subj_pharmacology",
+      "name": "CVS Drugs",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pharmacology_calculations",
+      "subjectId": "subj_pharmacology",
+      "name": "Calculations",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_pharmacology_antidotes",
+      "subjectId": "subj_pharmacology",
+      "name": "Antidotes",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_psychiatric_nursing_disorders",
+      "subjectId": "subj_psychiatric_nursing",
+      "name": "Disorders",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_psychiatric_nursing_communication",
+      "subjectId": "subj_psychiatric_nursing",
+      "name": "Communication",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_psychiatric_nursing_therapies",
+      "subjectId": "subj_psychiatric_nursing",
+      "name": "Therapies",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_psychiatric_nursing_mental_health_acts",
+      "subjectId": "subj_psychiatric_nursing",
+      "name": "Mental Health Acts",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nursing_management_leadership",
+      "subjectId": "subj_nursing_management",
+      "name": "Leadership",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nursing_management_administration",
+      "subjectId": "subj_nursing_management",
+      "name": "Administration",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nursing_management_budgeting",
+      "subjectId": "subj_nursing_management",
+      "name": "Budgeting",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nursing_management_research",
+      "subjectId": "subj_nursing_management",
+      "name": "Research",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nursing_management_statistics",
+      "subjectId": "subj_nursing_management",
+      "name": "Statistics",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_anatomy_bones",
+      "subjectId": "subj_anatomy",
+      "name": "Bones",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_anatomy_cns",
+      "subjectId": "subj_anatomy",
+      "name": "CNS",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_anatomy_cvs",
+      "subjectId": "subj_anatomy",
+      "name": "CVS",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_anatomy_respiratory",
+      "subjectId": "subj_anatomy",
+      "name": "Respiratory",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_anatomy_abdomen",
+      "subjectId": "subj_anatomy",
+      "name": "Abdomen",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_physiology_blood",
+      "subjectId": "subj_physiology",
+      "name": "Blood",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_physiology_renal",
+      "subjectId": "subj_physiology",
+      "name": "Renal",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_physiology_endocrine",
+      "subjectId": "subj_physiology",
+      "name": "Endocrine",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_physiology_neuro",
+      "subjectId": "subj_physiology",
+      "name": "Neuro",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_physiology_reproductive",
+      "subjectId": "subj_physiology",
+      "name": "Reproductive",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nutrition_vitamins",
+      "subjectId": "subj_nutrition",
+      "name": "Vitamins",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nutrition_deficiency",
+      "subjectId": "subj_nutrition",
+      "name": "Deficiency",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nutrition_therapeutic_diet",
+      "subjectId": "subj_nutrition",
+      "name": "Therapeutic Diet",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_nutrition_macronutrients",
+      "subjectId": "subj_nutrition",
+      "name": "Macronutrients",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_microbiology_organisms",
+      "subjectId": "subj_microbiology",
+      "name": "Organisms",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_microbiology_sterilization",
+      "subjectId": "subj_microbiology",
+      "name": "Sterilization",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_microbiology_immunology",
+      "subjectId": "subj_microbiology",
+      "name": "Immunology",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_microbiology_infections",
+      "subjectId": "subj_microbiology",
+      "name": "Infections",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_general_aptitude_reasoning",
+      "subjectId": "subj_general_aptitude",
+      "name": "Reasoning",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_general_aptitude_quant",
+      "subjectId": "subj_general_aptitude",
+      "name": "Quant",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_general_aptitude_gk",
+      "subjectId": "subj_general_aptitude",
+      "name": "GK",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    },
+    {
+      "id": "topic_general_aptitude_current_affairs",
+      "subjectId": "subj_general_aptitude",
+      "name": "Current Affairs",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Taxonomy"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "topicId": "topic_medical_surgical_nursing_cardiovascular",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_cardiovascular_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_cardiovascular",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "topicId": "topic_medical_surgical_nursing_respiratory",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_respiratory_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_respiratory",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_renal_definition",
+      "topicId": "topic_medical_surgical_nursing_renal",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_renal_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_renal",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "topicId": "topic_medical_surgical_nursing_neurology",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_neurology_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_neurology",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "topicId": "topic_medical_surgical_nursing_endocrine",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_endocrine_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_endocrine",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_gi_definition",
+      "topicId": "topic_medical_surgical_nursing_gi",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_gi_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_gi",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "topicId": "topic_medical_surgical_nursing_emergency",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_emergency_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_emergency",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_oncology_definition",
+      "topicId": "topic_medical_surgical_nursing_oncology",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_medical_surgical_nursing_oncology_nursing_management",
+      "topicId": "topic_medical_surgical_nursing_oncology",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+      "topicId": "topic_fundamentals_of_nursing_infection_control",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_infection_control_nursing_management",
+      "topicId": "topic_fundamentals_of_nursing_infection_control",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "topicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_nursing_procedures_nursing_management",
+      "topicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "topicId": "topic_fundamentals_of_nursing_patient_safety",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_patient_safety_nursing_management",
+      "topicId": "topic_fundamentals_of_nursing_patient_safety",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_vital_signs_definition",
+      "topicId": "topic_fundamentals_of_nursing_vital_signs",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_vital_signs_nursing_management",
+      "topicId": "topic_fundamentals_of_nursing_vital_signs",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_cpr_bls_definition",
+      "topicId": "topic_fundamentals_of_nursing_cpr_bls",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_cpr_bls_nursing_management",
+      "topicId": "topic_fundamentals_of_nursing_cpr_bls",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_communication_definition",
+      "topicId": "topic_fundamentals_of_nursing_communication",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_fundamentals_of_nursing_communication_nursing_management",
+      "topicId": "topic_fundamentals_of_nursing_communication",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "topicId": "topic_obstetrics_gynaecology_antenatal",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_antenatal_nursing_management",
+      "topicId": "topic_obstetrics_gynaecology_antenatal",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_labour_definition",
+      "topicId": "topic_obstetrics_gynaecology_labour",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_labour_nursing_management",
+      "topicId": "topic_obstetrics_gynaecology_labour",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_complications_definition",
+      "topicId": "topic_obstetrics_gynaecology_complications",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_complications_nursing_management",
+      "topicId": "topic_obstetrics_gynaecology_complications",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_newborn_care_definition",
+      "topicId": "topic_obstetrics_gynaecology_newborn_care",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_newborn_care_nursing_management",
+      "topicId": "topic_obstetrics_gynaecology_newborn_care",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_family_planning_definition",
+      "topicId": "topic_obstetrics_gynaecology_family_planning",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_obstetrics_gynaecology_family_planning_nursing_management",
+      "topicId": "topic_obstetrics_gynaecology_family_planning",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_growth_development_definition",
+      "topicId": "topic_pediatric_nursing_growth_development",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_growth_development_nursing_management",
+      "topicId": "topic_pediatric_nursing_growth_development",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_neonatal_definition",
+      "topicId": "topic_pediatric_nursing_neonatal",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_neonatal_nursing_management",
+      "topicId": "topic_pediatric_nursing_neonatal",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_diseases_definition",
+      "topicId": "topic_pediatric_nursing_diseases",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_diseases_nursing_management",
+      "topicId": "topic_pediatric_nursing_diseases",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_immunization_definition",
+      "topicId": "topic_pediatric_nursing_immunization",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pediatric_nursing_immunization_nursing_management",
+      "topicId": "topic_pediatric_nursing_immunization",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_epidemiology_definition",
+      "topicId": "topic_community_health_nursing_epidemiology",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_epidemiology_nursing_management",
+      "topicId": "topic_community_health_nursing_epidemiology",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_national_programs_definition",
+      "topicId": "topic_community_health_nursing_national_programs",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_national_programs_nursing_management",
+      "topicId": "topic_community_health_nursing_national_programs",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_prevention_definition",
+      "topicId": "topic_community_health_nursing_prevention",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_prevention_nursing_management",
+      "topicId": "topic_community_health_nursing_prevention",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_demography_definition",
+      "topicId": "topic_community_health_nursing_demography",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_community_health_nursing_demography_nursing_management",
+      "topicId": "topic_community_health_nursing_demography",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_emergency_drugs_definition",
+      "topicId": "topic_pharmacology_emergency_drugs",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_emergency_drugs_nursing_management",
+      "topicId": "topic_pharmacology_emergency_drugs",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_antibiotics_definition",
+      "topicId": "topic_pharmacology_antibiotics",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_antibiotics_nursing_management",
+      "topicId": "topic_pharmacology_antibiotics",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_endocrine_drugs_definition",
+      "topicId": "topic_pharmacology_endocrine_drugs",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_endocrine_drugs_nursing_management",
+      "topicId": "topic_pharmacology_endocrine_drugs",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_cvs_drugs_definition",
+      "topicId": "topic_pharmacology_cvs_drugs",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_cvs_drugs_nursing_management",
+      "topicId": "topic_pharmacology_cvs_drugs",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_calculations_definition",
+      "topicId": "topic_pharmacology_calculations",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_calculations_nursing_management",
+      "topicId": "topic_pharmacology_calculations",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_antidotes_definition",
+      "topicId": "topic_pharmacology_antidotes",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_pharmacology_antidotes_nursing_management",
+      "topicId": "topic_pharmacology_antidotes",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_disorders_definition",
+      "topicId": "topic_psychiatric_nursing_disorders",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_disorders_nursing_management",
+      "topicId": "topic_psychiatric_nursing_disorders",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_communication_definition",
+      "topicId": "topic_psychiatric_nursing_communication",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_communication_nursing_management",
+      "topicId": "topic_psychiatric_nursing_communication",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_therapies_definition",
+      "topicId": "topic_psychiatric_nursing_therapies",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_therapies_nursing_management",
+      "topicId": "topic_psychiatric_nursing_therapies",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_mental_health_acts_definition",
+      "topicId": "topic_psychiatric_nursing_mental_health_acts",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_psychiatric_nursing_mental_health_acts_nursing_management",
+      "topicId": "topic_psychiatric_nursing_mental_health_acts",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_leadership_definition",
+      "topicId": "topic_nursing_management_leadership",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_leadership_nursing_management",
+      "topicId": "topic_nursing_management_leadership",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_administration_definition",
+      "topicId": "topic_nursing_management_administration",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_administration_nursing_management",
+      "topicId": "topic_nursing_management_administration",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_budgeting_definition",
+      "topicId": "topic_nursing_management_budgeting",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_budgeting_nursing_management",
+      "topicId": "topic_nursing_management_budgeting",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_research_definition",
+      "topicId": "topic_nursing_management_research",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_research_nursing_management",
+      "topicId": "topic_nursing_management_research",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_statistics_definition",
+      "topicId": "topic_nursing_management_statistics",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nursing_management_statistics_nursing_management",
+      "topicId": "topic_nursing_management_statistics",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_bones_definition",
+      "topicId": "topic_anatomy_bones",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_bones_nursing_management",
+      "topicId": "topic_anatomy_bones",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_cns_definition",
+      "topicId": "topic_anatomy_cns",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_cns_nursing_management",
+      "topicId": "topic_anatomy_cns",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_cvs_definition",
+      "topicId": "topic_anatomy_cvs",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_cvs_nursing_management",
+      "topicId": "topic_anatomy_cvs",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_respiratory_definition",
+      "topicId": "topic_anatomy_respiratory",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_respiratory_nursing_management",
+      "topicId": "topic_anatomy_respiratory",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_abdomen_definition",
+      "topicId": "topic_anatomy_abdomen",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_anatomy_abdomen_nursing_management",
+      "topicId": "topic_anatomy_abdomen",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_blood_definition",
+      "topicId": "topic_physiology_blood",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_blood_nursing_management",
+      "topicId": "topic_physiology_blood",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_renal_definition",
+      "topicId": "topic_physiology_renal",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_renal_nursing_management",
+      "topicId": "topic_physiology_renal",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_endocrine_definition",
+      "topicId": "topic_physiology_endocrine",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_endocrine_nursing_management",
+      "topicId": "topic_physiology_endocrine",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_neuro_definition",
+      "topicId": "topic_physiology_neuro",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_neuro_nursing_management",
+      "topicId": "topic_physiology_neuro",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_reproductive_definition",
+      "topicId": "topic_physiology_reproductive",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_physiology_reproductive_nursing_management",
+      "topicId": "topic_physiology_reproductive",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_vitamins_definition",
+      "topicId": "topic_nutrition_vitamins",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_vitamins_nursing_management",
+      "topicId": "topic_nutrition_vitamins",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_deficiency_definition",
+      "topicId": "topic_nutrition_deficiency",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_deficiency_nursing_management",
+      "topicId": "topic_nutrition_deficiency",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_therapeutic_diet_definition",
+      "topicId": "topic_nutrition_therapeutic_diet",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_therapeutic_diet_nursing_management",
+      "topicId": "topic_nutrition_therapeutic_diet",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_macronutrients_definition",
+      "topicId": "topic_nutrition_macronutrients",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_nutrition_macronutrients_nursing_management",
+      "topicId": "topic_nutrition_macronutrients",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_organisms_definition",
+      "topicId": "topic_microbiology_organisms",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_organisms_nursing_management",
+      "topicId": "topic_microbiology_organisms",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_sterilization_definition",
+      "topicId": "topic_microbiology_sterilization",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_sterilization_nursing_management",
+      "topicId": "topic_microbiology_sterilization",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_immunology_definition",
+      "topicId": "topic_microbiology_immunology",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_immunology_nursing_management",
+      "topicId": "topic_microbiology_immunology",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_infections_definition",
+      "topicId": "topic_microbiology_infections",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_microbiology_infections_nursing_management",
+      "topicId": "topic_microbiology_infections",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_reasoning_definition",
+      "topicId": "topic_general_aptitude_reasoning",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_reasoning_nursing_management",
+      "topicId": "topic_general_aptitude_reasoning",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_quant_definition",
+      "topicId": "topic_general_aptitude_quant",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_quant_nursing_management",
+      "topicId": "topic_general_aptitude_quant",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_gk_definition",
+      "topicId": "topic_general_aptitude_gk",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_gk_nursing_management",
+      "topicId": "topic_general_aptitude_gk",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_current_affairs_definition",
+      "topicId": "topic_general_aptitude_current_affairs",
+      "title": "Definition & Overview",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    },
+    {
+      "id": "concept_topic_general_aptitude_current_affairs_nursing_management",
+      "topicId": "topic_general_aptitude_current_affairs",
+      "title": "Nursing Care & Interventions",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "NurseAI Knowledge Backbone Seed"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pq_05_community_pdf_1",
+      "conceptId": "concept_topic_community_health_nursing_immunization_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "05_Community.pdf.pdf"
+    },
+    {
+      "id": "pq_05_community_pdf_2",
+      "conceptId": "concept_topic_community_health_nursing_infection_control_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "05_Community.pdf.pdf"
+    },
+    {
+      "id": "pq_05_community_pdf_3",
+      "conceptId": "concept_topic_community_health_nursing_immunization_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "05_Community.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_1",
+      "conceptId": "concept_topic_fundamentals_of_nursing_procedures_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_2",
+      "conceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_3",
+      "conceptId": "concept_topic_fundamentals_of_nursing_drug_administration_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_4",
+      "conceptId": "concept_topic_fundamentals_of_nursing_anatomy_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_5",
+      "conceptId": "concept_topic_fundamentals_of_nursing_cpr_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_6",
+      "conceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_7",
+      "conceptId": "concept_topic_fundamentals_of_nursing_hygiene_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_8",
+      "conceptId": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_9",
+      "conceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_10",
+      "conceptId": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_11",
+      "conceptId": "concept_topic_fundamentals_of_nursing_poisoning_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_12",
+      "conceptId": "concept_topic_fundamentals_of_nursing_iv_fluids_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_13",
+      "conceptId": "concept_topic_fundamentals_of_nursing_procedures_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_14",
+      "conceptId": "concept_topic_fundamentals_of_nursing_cpr_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_15",
+      "conceptId": "concept_topic_fundamentals_of_nursing_hemodynamic_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_17",
+      "conceptId": "concept_topic_fundamentals_of_nursing_bandaging_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_18",
+      "conceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_19",
+      "conceptId": "concept_topic_fundamentals_of_nursing_catheterization_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_20",
+      "conceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_21",
+      "conceptId": "concept_topic_fundamentals_of_nursing_oxygen_therapy_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_22",
+      "conceptId": "concept_topic_fundamentals_of_nursing_wound_care_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_23",
+      "conceptId": "concept_topic_fundamentals_of_nursing_bmw_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_24",
+      "conceptId": "concept_topic_fundamentals_of_nursing_iv_fluids_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_25",
+      "conceptId": "concept_topic_fundamentals_of_nursing_mobility_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_26",
+      "conceptId": "concept_topic_fundamentals_of_nursing_catheterization_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_27",
+      "conceptId": "concept_topic_fundamentals_of_nursing_ot_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_28",
+      "conceptId": "concept_topic_fundamentals_of_nursing_computers_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_29",
+      "conceptId": "concept_topic_fundamentals_of_nursing_hygiene_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_31",
+      "conceptId": "concept_topic_fundamentals_of_nursing_administration_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_32",
+      "conceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_35",
+      "conceptId": "concept_topic_fundamentals_of_nursing_preop_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_39",
+      "conceptId": "concept_topic_fundamentals_of_nursing_statistics_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_40",
+      "conceptId": "concept_topic_fundamentals_of_nursing_preop_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_43",
+      "conceptId": "concept_topic_fundamentals_of_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_58",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_60",
+      "conceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_61",
+      "conceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_62",
+      "conceptId": "concept_topic_fundamentals_of_nursing_sutures_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_63",
+      "conceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_64",
+      "conceptId": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_65",
+      "conceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_66",
+      "conceptId": "concept_topic_fundamentals_of_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_69",
+      "conceptId": "concept_topic_fundamentals_of_nursing_iv_therapy_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_70",
+      "conceptId": "concept_topic_fundamentals_of_nursing_medication_admin_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_71",
+      "conceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_72",
+      "conceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_73",
+      "conceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_76",
+      "conceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_81",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_82",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_83",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_85",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_86",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_87",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_88",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_89",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_90",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_91",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_92",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_93",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_94",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_02_fundamentals_pdf_95",
+      "conceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "02_Fundamentals.pdf.pdf"
+    },
+    {
+      "id": "pq_08_mixedpyq_pdf_1",
+      "conceptId": "concept_topic_fundamentals_of_nursing_fluid_and_electrolytes_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "08_MixedPYQ.pdf.pdf"
+    },
+    {
+      "id": "pq_07_gk_pdf_1",
+      "conceptId": "concept_topic_general_aptitude_international_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "07_GK.pdf.pdf"
+    },
+    {
+      "id": "pq_07_gk_pdf_3",
+      "conceptId": "concept_topic_general_aptitude_sociology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "07_GK.pdf.pdf"
+    },
+    {
+      "id": "pq_07_gk_pdf_4",
+      "conceptId": "concept_topic_general_aptitude_current_affairs_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "07_GK.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_1",
+      "conceptId": "concept_topic_medical_surgical_nursing_musculoskeletal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_2",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_3",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_4",
+      "conceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_5",
+      "conceptId": "concept_topic_medical_surgical_nursing_dermatology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_6",
+      "conceptId": "concept_topic_medical_surgical_nursing_renal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_8",
+      "conceptId": "concept_topic_medical_surgical_nursing_dermatology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_9",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_10",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_11",
+      "conceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_12",
+      "conceptId": "concept_topic_medical_surgical_nursing_burns_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_13",
+      "conceptId": "concept_topic_medical_surgical_nursing_renal_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_14",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_15",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_16",
+      "conceptId": "concept_topic_medical_surgical_nursing_trauma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_17",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_18",
+      "conceptId": "concept_topic_medical_surgical_nursing_trauma_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_19",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_20",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_21",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_22",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_23",
+      "conceptId": "concept_topic_medical_surgical_nursing_burns_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_24",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_25",
+      "conceptId": "concept_topic_medical_surgical_nursing_immunization_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_26",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_nursing_management",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_27",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_28",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_29",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_30",
+      "conceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_31",
+      "conceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_38",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_39",
+      "conceptId": "concept_topic_medical_surgical_nursing_ophthalmology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_40",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_41",
+      "conceptId": "concept_topic_medical_surgical_nursing_procedures_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_42",
+      "conceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_43",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_44",
+      "conceptId": "concept_topic_medical_surgical_nursing_burns_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_45",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_46",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_47",
+      "conceptId": "concept_topic_medical_surgical_nursing_oncology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_48",
+      "conceptId": "concept_topic_medical_surgical_nursing_renal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_49",
+      "conceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_50",
+      "conceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_51",
+      "conceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_52",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_53",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_54",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_55",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_56",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_57",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_58",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_59",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_60",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_61",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_62",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_63",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_64",
+      "conceptId": "concept_topic_medical_surgical_nursing_surgical_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_65",
+      "conceptId": "concept_topic_medical_surgical_nursing_trauma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_66",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_67",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_68",
+      "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_69",
+      "conceptId": "concept_topic_medical_surgical_nursing_oncology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_70",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_71",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_72",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_74",
+      "conceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_75",
+      "conceptId": "concept_topic_medical_surgical_nursing_respiratory_nursing_management",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_76",
+      "conceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_77",
+      "conceptId": "concept_topic_medical_surgical_nursing_surgical_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_78",
+      "conceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_79",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_80",
+      "conceptId": "concept_topic_medical_surgical_nursing_renal_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_81",
+      "conceptId": "concept_topic_medical_surgical_nursing_gi_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_82",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_83",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_85",
+      "conceptId": "concept_topic_medical_surgical_nursing_gi_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_87",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_90",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_92",
+      "conceptId": "concept_topic_medical_surgical_nursing_respiratory_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_94",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_96",
+      "conceptId": "concept_topic_medical_surgical_nursing_hematology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_99",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_101",
+      "conceptId": "concept_topic_medical_surgical_nursing_fluids_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_103",
+      "conceptId": "concept_topic_medical_surgical_nursing_renal_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_105",
+      "conceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_106",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_107",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_109",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_110",
+      "conceptId": "concept_topic_medical_surgical_nursing_surgical_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_132",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_140",
+      "conceptId": "concept_topic_medical_surgical_nursing_anesthesia_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_147",
+      "conceptId": "concept_topic_medical_surgical_nursing_nutrition_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_148",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_149",
+      "conceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_152",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_154",
+      "conceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_160",
+      "conceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_163",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_164",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_165",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_166",
+      "conceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_167",
+      "conceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_168",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_169",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_170",
+      "conceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_171",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_172",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_173",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_174",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_175",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_177",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_178",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_01_medicalsurgical_pdf_179",
+      "conceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "01_MedicalSurgical.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_1",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_2",
+      "conceptId": "concept_topic_obstetrics_gynaecology_labour_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_3",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_4",
+      "conceptId": "concept_topic_obstetrics_gynaecology_neonatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_5",
+      "conceptId": "concept_topic_obstetrics_gynaecology_postnatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_6",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_7",
+      "conceptId": "concept_topic_obstetrics_gynaecology_emergency_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_8",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_9",
+      "conceptId": "concept_topic_obstetrics_gynaecology_family_planning_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_10",
+      "conceptId": "concept_topic_obstetrics_gynaecology_family_planning_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_11",
+      "conceptId": "concept_topic_obstetrics_gynaecology_family_planning_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_12",
+      "conceptId": "concept_topic_obstetrics_gynaecology_postpartum_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_13",
+      "conceptId": "concept_topic_obstetrics_gynaecology_labour_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_14",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_15",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_16",
+      "conceptId": "concept_topic_obstetrics_gynaecology_family_planning_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_17",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_23",
+      "conceptId": "concept_topic_obstetrics_gynaecology_physiology_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_24",
+      "conceptId": "concept_topic_obstetrics_gynaecology_labor_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_25",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_29",
+      "conceptId": "concept_topic_obstetrics_gynaecology_disorders_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_30",
+      "conceptId": "concept_topic_obstetrics_gynaecology_family_planning_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_31",
+      "conceptId": "concept_topic_obstetrics_gynaecology_assessment_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_32",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_33",
+      "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_03_obg_pdf_34",
+      "conceptId": "concept_topic_obstetrics_gynaecology_postpartum_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "03_OBG.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_1",
+      "conceptId": "concept_topic_pediatric_nursing_gi_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_2",
+      "conceptId": "concept_topic_pediatric_nursing_neonatal_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_3",
+      "conceptId": "concept_topic_pediatric_nursing_neuro_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_4",
+      "conceptId": "concept_topic_pediatric_nursing_growth_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_5",
+      "conceptId": "concept_topic_pediatric_nursing_growth_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_6",
+      "conceptId": "concept_topic_pediatric_nursing_neonatal_nursing_management",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_7",
+      "conceptId": "concept_topic_pediatric_nursing_procedures_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_9",
+      "conceptId": "concept_topic_pediatric_nursing_neonatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_12",
+      "conceptId": "concept_topic_pediatric_nursing_immunization_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_13",
+      "conceptId": "concept_topic_pediatric_nursing_gi_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_14",
+      "conceptId": "concept_topic_pediatric_nursing_respiratory_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_15",
+      "conceptId": "concept_topic_pediatric_nursing_neonatal_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_17",
+      "conceptId": "concept_topic_pediatric_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_04_pediatric_pdf_26",
+      "conceptId": "concept_topic_pediatric_nursing_infectious_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "04_Pediatric.pdf.pdf"
+    },
+    {
+      "id": "pq_06_psychiatry_pdf_1",
+      "conceptId": "concept_topic_psychiatric_nursing_grief_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "06_Psychiatry.pdf.pdf"
+    },
+    {
+      "id": "pq_06_psychiatry_pdf_2",
+      "conceptId": "concept_topic_psychiatric_nursing_substance_abuse_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "06_Psychiatry.pdf.pdf"
+    },
+    {
+      "id": "pq_06_psychiatry_pdf_3",
+      "conceptId": "concept_topic_psychiatric_nursing_dementia_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "06_Psychiatry.pdf.pdf"
+    },
+    {
+      "id": "pq_06_psychiatry_pdf_4",
+      "conceptId": "concept_topic_psychiatric_nursing_thought_process_definition",
+      "mode": "CASE_RECOGNITION",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "06_Psychiatry.pdf.pdf"
+    },
+    {
+      "id": "pq_06_psychiatry_pdf_5",
+      "conceptId": "concept_topic_psychiatric_nursing_cognitive_definition",
+      "mode": "MCQ",
+      "status": "REVIEW_REQUIRED",
+      "reviewedBy": null,
+      "source": "06_Psychiatry.pdf.pdf"
+    }
+  ]
+}
