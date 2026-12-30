@@ -1,5 +1,6 @@
 import axios from "axios";
 import { auth } from "../../firebase";
+import { getApiUrl } from "../config";
 
 export type CompletionState = 
   | "COMPLETE" 
@@ -52,8 +53,7 @@ export const fetchAskAIV2 = async (messages: any[], mode: string): Promise<Struc
     throw new Error("Failed to retrieve auth token");
   }
 
-  // TODO: Make base URL configurable for dev vs prod. Hardcoded here to match existing askai.tsx pattern.
-  const response = await axios.post("https://nursesai.onrender.com/ask-v2", {
+  const response = await axios.post(getApiUrl("/ask-v2"), {
     messages,
     mode,
   }, { 

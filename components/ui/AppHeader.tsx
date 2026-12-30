@@ -10,6 +10,7 @@
 import React from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
+import { MaterialIcons } from "@expo/vector-icons";
 import { IconSymbol } from "./icon-symbol";
 
 interface AppHeaderProps {
@@ -47,6 +48,10 @@ export function AppHeader({
     router.replace("/(tabs)" as any);
   };
 
+  const handleProfile = () => {
+    router.push("/profile" as any);
+  };
+
   return (
     <View className="mb-4">
       {showBack && (
@@ -57,7 +62,7 @@ export function AppHeader({
           accessibilityRole="button"
           accessibilityLabel={`Go back to ${backText}`}
         >
-          <Text className="text-clinical-blue dark:text-sky-400 font-semibold text-sm">
+          <Text className="text-clinical-teal font-semibold text-sm">
             ← {backText}
           </Text>
         </TouchableOpacity>
@@ -65,11 +70,11 @@ export function AppHeader({
 
       <View className="flex-row items-center justify-between">
         <View className="flex-1 mr-2">
-          <Text className="text-navy dark:text-slate-50 text-2xl font-bold tracking-tight">
+          <Text className="text-navy text-2xl font-bold tracking-tight">
             {title}
           </Text>
           {subtitle && (
-            <Text className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 leading-4">
+            <Text className="text-slate-body text-xs mt-0.5 leading-4">
               {subtitle}
             </Text>
           )}
@@ -77,16 +82,27 @@ export function AppHeader({
 
         <View className="flex-row items-center gap-2">
           {showHome && (
-            <TouchableOpacity
-              onPress={handleHome}
-              activeOpacity={0.7}
-              className="flex-row items-center bg-surface dark:bg-slate-800 border border-border-subtle dark:border-slate-700 px-3 py-1.5 rounded-xl min-h-[44px] min-w-[44px] justify-center"
-              accessibilityRole="button"
-              accessibilityLabel="Go to Home"
-            >
-              <IconSymbol name="house.fill" size={15} color="#2563EB" />
-              <Text className="text-slate-700 dark:text-slate-300 text-xs font-semibold ml-1.5">Home</Text>
-            </TouchableOpacity>
+            <>
+              <TouchableOpacity
+                onPress={handleHome}
+                activeOpacity={0.7}
+                className="flex-row items-center bg-surface border border-border-subtle px-3 py-1.5 rounded-xl min-h-[44px] min-w-[44px] justify-center"
+                accessibilityRole="button"
+                accessibilityLabel="Go to Home"
+              >
+                <IconSymbol name="house.fill" size={15} color="#4EDEA3" />
+                <Text className="text-navy text-xs font-semibold ml-1.5">Home</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleProfile}
+                activeOpacity={0.7}
+                className="flex-row items-center bg-surface border border-border-subtle px-2.5 py-1.5 rounded-xl min-h-[44px] min-w-[44px] justify-center"
+                accessibilityRole="button"
+                accessibilityLabel="Open Profile and Settings"
+              >
+                <MaterialIcons name="person" size={18} color="#58B8FF" />
+              </TouchableOpacity>
+            </>
           )}
           {rightAction && <View>{rightAction}</View>}
         </View>

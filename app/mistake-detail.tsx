@@ -7,6 +7,7 @@ import { knowledgeRepository } from "../data/knowledge/repository";
 import { AppScreen } from "../components/ui/AppScreen";
 import { AppHeader } from "../components/ui/AppHeader";
 import { PrimaryButton } from "../components/ui/PrimaryButton";
+import { AuthRequiredState } from "../components/ui/AuthRequiredState";
 
 export default function MistakeDetailScreen() {
   const { conceptId } = useLocalSearchParams<{ conceptId: string }>();
@@ -14,7 +15,17 @@ export default function MistakeDetailScreen() {
   const { uid: userId } = useAuth();
 
   if (!userId || !conceptId) {
-    return null;
+    return (
+      <AuthRequiredState
+        title="Mistake Detail"
+        message={
+          !userId
+            ? "Please sign in to review your mistake details."
+            : "No concept was selected for mistake review."
+        }
+        showBack
+      />
+    );
   }
 
   // 1. Fetch mistake record deterministically

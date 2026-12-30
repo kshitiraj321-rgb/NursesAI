@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
 import { collection, getDocs, limit, orderBy, query } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { db } from "../firebase";
+import { useAuth } from "./AuthContext";
 
 export interface TopicStat {
   accuracy: number;
@@ -49,17 +49,10 @@ const defaultContextValue: IntelligenceContextValue = {
 export const IntelligenceContext = createContext<IntelligenceContextValue>(defaultContextValue);
 
 export function IntelligenceProvider({ children }: { children: React.ReactNode }) {
+  const { uid } = useAuth();
   const [data, setData] = useState<IntelligenceData>(defaultData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
-
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
-      setUid(user?.uid ?? null);
-    });
-    return unsub;
-  }, []);
 
   const refresh = useCallback(async () => {
     if (!uid) {

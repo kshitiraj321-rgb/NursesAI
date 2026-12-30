@@ -11,6 +11,7 @@ import {
   PrimaryButton,
   Pill,
 } from "../../components/ui";
+import { AuthRequiredState } from "../../components/ui/AuthRequiredState";
 import { ModeCard } from "../../components/practice/ModeCard";
 
 interface ModeDefinition {
@@ -54,7 +55,7 @@ const PRACTICE_MODES: ModeDefinition[] = [
 
 export default function PracticeScreen() {
   const { uid: userId } = useAuth();
-  if (!userId) return null;
+  if (!userId) return <AuthRequiredState title="Practice" />;
   const activeMistakes = practiceRepository.getActiveMistakes(userId);
 
   const handleLaunchMode = (mode: PracticeMode) => {

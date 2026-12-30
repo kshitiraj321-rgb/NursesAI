@@ -2,7 +2,10 @@ import axios from "axios";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { getAuth } from "firebase/auth";
 import { collection, doc, increment, serverTimestamp, setDoc, getDoc, writeBatch, query, where, getDocs, limit } from "firebase/firestore";
-import { generateMistakeId } from "../utils/hash";
+import { buildLegacyMistakeDoc, generateMistakeId } from "../utils/hash";
+import { parseValidatedQuizArray } from "../utils/api/quizParser";
+import { getApiUrl } from "../utils/config";
+import { updateRetention, type RetentionState } from "../data/practice/retention";
 import { useCallback, useEffect, useState, useRef, useMemo } from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,7 +18,6 @@ import { getManifest, isQuizReadyPyq, loadAllPyq, getQuestionsForTopic } from ".
 import type { PyqRecord } from "../data/pyq/types";
 
 type TopicParam = { id?: string; name: string };
-const API_URL = process.env.EXPO_PUBLIC_API_URL || "https://nursesai.onrender.com";
 
 const toQuizQuestion = (q: PyqRecord): QuizQuestion => ({
   question: q.question,
@@ -149,10 +151,8 @@ export default function QuizScreen() {
       if (!token) throw new Error("Auth token missing");
 
       const prompt = `Generate 5 MCQ questions for ${parsedTopic.name} for nursing exam. Return ONLY JSON array.\n[\n  {\n    "question": "",\n    "options": ["", "", "", ""],\n    "answer": ""\n  }\n]\nTopic: ${parsedTopic.name}`;
-      const response = await axios.post(`${API_URL}/ask`, { messages: [{ role: "user", content: prompt }], mode: "quiz" }, { headers: { Authorization: `Bearer ${token}` } });
-      let cleaned = String(response.data.answer || "").trim();
-      if (!cleaned.endsWith("]")) cleaned = cleaned.substring(0, cleaned.lastIndexOf("}") + 1) + "]";
-      setQuestions(JSON.parse(cleaned) as QuizQuestion[]);
+      const response = await axios.post(getApiUrl("/ask"), { messages: [{ role: "user", content: prompt }], mode: "quiz" }, { headers: { Authorization: `Bearer ${token}` } });
+      setQuestions(parseValidatedQuizArray(String(response.data.answer || "")));
     } catch (err) {
       console.log("Quiz error:", err);
       setQuestions([]);
@@ -212,46 +212,46 @@ export default function QuizScreen() {
 
       const metaRef = doc(db, "users", user.uid, "meta", "retention");
       const metaSnap = await getDoc(metaRef);
-      const todayString = new Date().toISOString().split("T")[0];
+      const { next: nextMeta } = updateRetention(
+        metaSnap.exists() ? (metaSnap.data() as Partial<RetentionState>) : null,
+        {
+          activityId: safeTopicId,
+          progressDelta: questions.length,
+        }
+      );
 
-      let metaData = metaSnap.exists() ? metaSnap.data() : { dailyGoal: 10, todayProgress: 0, lastActiveDate: todayString, streak: 0, completedToday: {} as Record<string, boolean> };
-      const lastActive = String(metaData.lastActiveDate || todayString);
-
-      if (lastActive !== todayString) {
-        const diffDays = Math.floor((new Date(todayString).getTime() - new Date(lastActive).getTime()) / (1000 * 3600 * 24));
-        if (diffDays > 1) metaData.streak = 0;
-        metaData.todayProgress = 0;
-        metaData.completedToday = {};
-        metaData.lastActiveDate = todayString;
-      }
-
-      if (!metaData.completedToday[safeTopicId]) {
-        const previousProgress = metaData.todayProgress;
-        metaData.todayProgress += questions.length;
-        metaData.completedToday[safeTopicId] = true;
-        if (previousProgress < metaData.dailyGoal && metaData.todayProgress >= metaData.dailyGoal) metaData.streak += 1;
-      }
-
-      batch.set(metaRef, metaData, { merge: true });
+      batch.set(metaRef, nextMeta);
 
       if (mistakes && mistakes.length > 0) {
-        mistakes.forEach((m) => {
-          const mId = generateMistakeId(m.topic || fallbackTopic, m.question);
-          const mRef = doc(db, "users", user.uid, "mistakeBank", mId);
-          const mData = { ...m };
-          if (mData.year === undefined) delete mData.year;
-          if (mData.explanation === undefined) delete mData.explanation;
+        const mistakeEntries = await Promise.all(
+          mistakes.map(async (m) => {
+            const mId = generateMistakeId(m.topic || fallbackTopic, m.question);
+            const mRef = doc(db, "users", user.uid, "mistakeBank", mId);
+            const existingSnap = await getDoc(mRef);
+            return { m, mRef, isExisting: existingSnap.exists() };
+          })
+        );
 
-          batch.set(mRef, {
-            ...mData,
-            sourceType: typeParam,
-            subject: parsedTopic.name || "General",
-            topic: m.topic || fallbackTopic,
-            mastered: false,
-            mistakeCount: increment(1),
-            lastFailedAt: serverTimestamp(),
-            createdAt: serverTimestamp() // merge:true will not overwrite existing createdAt
-          }, { merge: true });
+        mistakeEntries.forEach(({ m, mRef, isExisting }) => {
+          batch.set(
+            mRef,
+            buildLegacyMistakeDoc(
+              {
+                question: m.question,
+                options: m.options,
+                answer: m.answer,
+                explanation: m.explanation,
+                year: m.year,
+                sourceType: typeParam,
+                subject: parsedTopic.name || "General",
+                topic: m.topic || fallbackTopic,
+                mistakeCountIncrement: increment(1),
+                serverTimestampValue: serverTimestamp(),
+              },
+              isExisting
+            ),
+            { merge: true }
+          );
         });
       }
 

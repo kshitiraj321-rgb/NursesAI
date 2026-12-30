@@ -29,6 +29,11 @@ export interface PracticeQuestion {
   options: string[];          // 4 options (or 2 for binary Concept Check)
   correctOptionIndex: number; // 0..3
   explanation: string;        // Verified clinical rationale for correct answer
+  /**
+   * Optional distractor-only explanations keyed by explicit incorrect `optionIndex`.
+   * Kept optional so existing 227 historical items remain untouched.
+   */
+  incorrectOptionExplanations?: { optionIndex: number; explanation: string }[];
   mnemonicId?: string;        // Associated mnemonic for recall reinforcement
   meta: ContentMeta;          // Inherits Trust Layer verification status
 }

@@ -19,3 +19,50 @@ export const generateMistakeId = (topic: string, question: string) => {
   const hash = cyrb53(question).toString(36);
   return `${safeTopic}_${hash}`;
 };
+
+export interface LegacyMistakeDocInput {
+  question: string;
+  options: string[];
+  answer: string;
+  explanation?: string;
+  year?: number | string;
+  topic: string;
+  sourceType: string;
+  subject: string;
+  mistakeCountIncrement: unknown;
+  serverTimestampValue: unknown;
+}
+
+/**
+ * Pure builder for legacy `users/{uid}/mistakeBank/{hash}` merge writes.
+ * Only sets `createdAt` when `isExisting` is false so original `createdAt` /
+ * `firstFailedAt` is never overwritten on subsequent failed attempts.
+ */
+export const buildLegacyMistakeDoc = (
+  data: LegacyMistakeDocInput,
+  isExisting: boolean
+): Record<string, unknown> => {
+  const payload: Record<string, unknown> = {
+    question: data.question,
+    options: data.options,
+    answer: data.answer,
+    sourceType: data.sourceType,
+    subject: data.subject,
+    topic: data.topic,
+    mastered: false,
+    mistakeCount: data.mistakeCountIncrement,
+    lastFailedAt: data.serverTimestampValue,
+  };
+
+  if (data.explanation !== undefined) {
+    payload.explanation = data.explanation;
+  }
+  if (data.year !== undefined) {
+    payload.year = data.year;
+  }
+  if (!isExisting) {
+    payload.createdAt = data.serverTimestampValue;
+  }
+
+  return payload;
+};

@@ -14,24 +14,23 @@ import { HapticTab } from "@/components/haptic-tab";
 export default function TabLayout() {
   return (
     <Tabs
-      initialRouteName="learn"
+      initialRouteName="index"
       screenOptions={{
         headerShown: false,
         tabBarButton: (props) => <HapticTab {...props} />,
         tabBarStyle: {
-          backgroundColor: "#FFFFFF",
-          borderTopColor: "#E5E9F0",
+          backgroundColor: "#0F1923",
+          borderTopColor: "#2B3B48",
           borderTopWidth: 1,
           height: 80,
           paddingBottom: 10,
           elevation: 0,
-          // Subtle shadow for depth without glow
-          shadowColor: "#0E1E3A",
-          shadowOffset: { width: 0, height: -1 },
-          shadowOpacity: 0.04,
-          shadowRadius: 4,
+          shadowColor: "#000000",
+          shadowOffset: { width: 0, height: -2 },
+          shadowOpacity: 0.25,
+          shadowRadius: 6,
         },
-        tabBarActiveTintColor: "#0F766E", // clinical-pine
+        tabBarActiveTintColor: "#4EDEA3",
         tabBarInactiveTintColor: "#94A3B8",
         tabBarHideOnKeyboard: true,
         tabBarLabelStyle: {
@@ -41,6 +40,17 @@ export default function TabLayout() {
         },
       }}
     >
+      {/* HOME — Primary landing dashboard (ADR-001) */}
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Home",
+          tabBarIcon: ({ color }) => (
+            <IconSymbol name="house.fill" size={24} color={color} />
+          ),
+        }}
+      />
+
       {/* LEARN — Knowledge Backbone: Subject → Topic → Concept */}
       <Tabs.Screen
         name="learn"
@@ -74,15 +84,7 @@ export default function TabLayout() {
         }}
       />
 
-      {/* HOME — Preserved as accessible route, hidden from tab bar */}
-      <Tabs.Screen
-        name="index"
-        options={{
-          href: null,
-        }}
-      />
-
-      {/* ASK AI — Preserved as accessible route, hidden from tab bar */}
+      {/* ASK AI — Accessible via Home and contextual actions, hidden from tab bar */}
       <Tabs.Screen
         name="askai"
         options={{
@@ -90,7 +92,7 @@ export default function TabLayout() {
         }}
       />
 
-      {/* PROGRESS — Preserved as accessible route, hidden from tab bar */}
+      {/* PROGRESS — Accessible via Home, Practice, and Profile, hidden from tab bar */}
       <Tabs.Screen
         name="progress"
         options={{

@@ -7,12 +7,13 @@ import { MistakeListItem } from "../components/practice/MistakeListItem";
 import { AppScreen } from "../components/ui/AppScreen";
 import { AppHeader } from "../components/ui/AppHeader";
 import { Pill } from "../components/ui/Pill";
+import { AuthRequiredState } from "../components/ui/AuthRequiredState";
 
 export default function MistakeBankScreen() {
   const router = useRouter();
   const { uid: userId } = useAuth();
   
-  if (!userId) return null;
+  if (!userId) return <AuthRequiredState title="Mistake Bank" showBack />;
   const activeMistakes = practiceRepository.getActiveMistakes(userId);
   const allMistakes = practiceRepository.getAllMistakes(userId);
   const resolvedCount = allMistakes.filter((m) => m.status === "RESOLVED").length;

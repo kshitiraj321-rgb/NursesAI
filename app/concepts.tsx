@@ -12,6 +12,7 @@ import {
   PrimaryButton,
   Pill,
 } from "../components/ui";
+import { AuthRequiredState } from "../components/ui/AuthRequiredState";
 
 /**
  * Concepts Screen — SLICE 2 Redesign
@@ -25,7 +26,7 @@ export default function ConceptsScreen() {
   const router = useRouter();
   const { uid: userId } = useAuth();
 
-  if (!userId) return null;
+  if (!userId) return <AuthRequiredState title="Concepts" showBack />;
 
   const topic = topicId ? knowledgeRepository.getTopicById(topicId) : undefined;
   const concepts = topicId ? knowledgeRepository.getConceptsForTopic(topicId) : [];

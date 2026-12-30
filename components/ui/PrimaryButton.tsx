@@ -63,6 +63,7 @@ export function PrimaryButton({
       activeScale={0.98}
       className={`p-4 rounded-full items-center flex-row justify-center min-h-[54px] ${getVariantStyle()}`}
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: disabled || loading }}
     >
       {loading ? (

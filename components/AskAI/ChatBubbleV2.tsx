@@ -163,6 +163,8 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
               disabled={!!feedbackMap[item.id]}
               onPress={() => onFeedback("helpful")}
               activeOpacity={0.6}
+              accessibilityRole="button"
+              accessibilityLabel="Mark response as helpful"
               className={`${feedbackMap[item.id] ? 'opacity-40' : 'opacity-100'} bg-black/20 border border-white/10 py-1.5 rounded-full px-4`}
             >
               <Text className="text-[12px] text-text-secondary font-bold tracking-wide font-sans">
@@ -174,6 +176,8 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
               disabled={!!feedbackMap[item.id]}
               onPress={() => onFeedback("not_helpful")}
               activeOpacity={0.6}
+              accessibilityRole="button"
+              accessibilityLabel="Mark response as unhelpful"
               className={`${feedbackMap[item.id] ? 'opacity-40' : 'opacity-100'} bg-black/20 border border-white/10 py-1.5 rounded-full px-4`}
             >
               <Text className="text-[12px] text-text-secondary font-bold tracking-wide font-sans">

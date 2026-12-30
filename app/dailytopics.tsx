@@ -13,17 +13,20 @@ import {
 import ConfettiCannon from "react-native-confetti-cannon";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { auth, db } from "../firebase";
+import { parseValidatedQuizArray } from "../utils/api/quizParser";
+import { getApiUrl } from "../utils/config";
+import { updateRetention, type RetentionState } from "../data/practice/retention";
 
 import StreakPopup from "../components/DailyTopics/StreakPopup";
 import QuizView from "../components/Shared/QuizView";
 
 const logError = (label: string, error: unknown) => { console.log(`❌ [${label}]`, error); };
-const API_URL = process.env.EXPO_PUBLIC_API_URL || "https://nursesai.onrender.com";
 
 export default function DailyTopics() {
   const { topic: passedTopic } = useLocalSearchParams();
   const router = useRouter();
-  const topic = (passedTopic as string) || "Injection Techniques";
+  const resolvedPassedTopic = typeof passedTopic === "string" ? passedTopic : Array.isArray(passedTopic) ? passedTopic[0] || "" : "";
+  const topic = resolvedPassedTopic || "Injection Techniques";
 
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(true);
@@ -32,6 +35,7 @@ export default function DailyTopics() {
   const [completed, setCompleted] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const [streak, setStreak] = useState(0);
+  const [streakEarned, setStreakEarned] = useState(false);
   const [showStreak, setShowStreak] = useState(false);
   
   const scaleAnim = useState(new Animated.Value(0))[0];
@@ -46,18 +50,24 @@ export default function DailyTopics() {
   const [step, setStep] = useState(1);
   const [unlockedStep, setUnlockedStep] = useState(1);
 
-  const fetchTopic = useCallback(async () => {
+  const fetchTopic = useCallback(async (selectedTopic?: string) => {
+    const activeTopic = (selectedTopic || topic).trim();
     setLoading(true);
     try {
       const token = await auth.currentUser?.getIdToken();
       if (!token) throw new Error("Auth token missing");
 
-      const res = await axios.post(`${API_URL}/ask`, {
-        messages: [{ role: "user", content: topic }],
+      const res = await axios.post(getApiUrl("/ask"), {
+        messages: [{ role: "user", content: activeTopic }],
       }, { headers: { Authorization: `Bearer ${token}` } });
 
       if (!res.data.answer) throw new Error("No response");
-      setContent(res.data.answer);
+      const formatted = String(res.data.answer)
+        .replace(/\*\*/g, "")
+        .replace(/\n{2,}/g, "\n\n")
+        .replace(/- /g, "\n- ")
+        .trim();
+      setContent(formatted);
       setUnlockedStep(2);
     } catch (error) {
       console.log("FETCH ERROR:", error);
@@ -75,16 +85,14 @@ export default function DailyTopics() {
       const token = await auth.currentUser?.getIdToken();
       if (!token) throw new Error("Auth token missing");
 
-      const res = await axios.post(`${API_URL}/ask`, {
+      const res = await axios.post(getApiUrl("/ask"), {
         messages: [{
           role: "user",
           content: `Generate exactly 5 MCQ questions. Return ONLY valid JSON array. No text.\n[\n  {\n    "question": "",\n    "options": ["", "", "", ""],\n    "answer": ""\n  }\n]\nTopic: ${topic}`,
         }],
       }, { headers: { Authorization: `Bearer ${token}` } });
 
-      let cleaned = res.data.answer.trim();
-      if (!cleaned.endsWith("]")) cleaned = cleaned.substring(0, cleaned.lastIndexOf("}") + 1) + "]";
-      setQuestions(JSON.parse(cleaned));
+      setQuestions(parseValidatedQuizArray(String(res.data.answer || "")));
     } catch (error) {
       console.log("Quiz generation error:", error);
       setQuestions([]);
@@ -100,31 +108,21 @@ export default function DailyTopics() {
       if (user) {
         const metaRef = doc(db, "users", user.uid, "meta", "retention");
         const metaSnap = await getDoc(metaRef);
-        const todayString = new Date().toISOString().split("T")[0];
-
-        let metaData = metaSnap.exists() ? metaSnap.data() : { dailyGoal: 10, todayProgress: 0, lastActiveDate: todayString, streak: 0, completedToday: {} as Record<string, boolean> };
-        const lastActive = String(metaData.lastActiveDate || todayString);
-        
-        if (lastActive !== todayString) {
-          const diffDays = Math.floor((new Date(todayString).getTime() - new Date(lastActive).getTime()) / (1000 * 3600 * 24));
-          if (diffDays > 1) metaData.streak = 0;
-          metaData.todayProgress = 0;
-          metaData.completedToday = {};
-          metaData.lastActiveDate = todayString;
-        }
-
         const safeTopicId = topic.replace(/\//g, "-");
-        if (!metaData.completedToday[safeTopicId]) {
-          const previousProgress = metaData.todayProgress;
-          metaData.todayProgress += questions.length || 5;
-          metaData.completedToday[safeTopicId] = true;
-          if (previousProgress < metaData.dailyGoal && metaData.todayProgress >= metaData.dailyGoal) {
-            metaData.streak += 1;
-            setStreak(metaData.streak);
-            setShowStreak(true);
+        const { next: nextMeta, streakIncremented } = updateRetention(
+          metaSnap.exists() ? (metaSnap.data() as Partial<RetentionState>) : null,
+          {
+            activityId: safeTopicId,
+            progressDelta: questions.length || 5,
           }
+        );
+
+        if (streakIncremented) {
+          setStreak(nextMeta.streak);
+          setStreakEarned(true);
+          setShowStreak(true);
         }
-        await setDoc(metaRef, metaData, { merge: true });
+        await setDoc(metaRef, nextMeta);
       }
 
       let earnedXP = (score && score >= 4) ? 15 : (score && score >= 2) ? 10 : 5;
@@ -148,41 +146,16 @@ export default function DailyTopics() {
   };
 
   useEffect(() => {
-
-
-    const loadTopic = async (selectedTopic: string) => {
-      setLoading(true);
-      try {
-        const token = await auth.currentUser?.getIdToken();
-        if (!token) throw new Error("Auth token missing");
-
-        const res = await axios.post(`${API_URL}/ask`, {
-          messages: [{ role: "user", content: selectedTopic }],
-        }, { headers: { Authorization: `Bearer ${token}` } });
-
-        if (!res.data.answer) {
-          setContent("Our AI service is experiencing high demand. Please try reloading the topic!");
-          return;
-        }
-
-        const formatted = res.data.answer.replace(/\*\*/g, "").replace(/\n{2,}/g, "\n\n").replace(/- /g, "\n- ").trim();
-        setContent(formatted);
-        setUnlockedStep(2);
-      } catch (err) {
-        console.log(err);
-        setContent("Our AI service is experiencing high demand. Please try reloading the topic!");
-      } finally {
-        setLoading(false);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) {
+        void fetchTopic(resolvedPassedTopic || undefined);
       }
+    });
+    return () => {
+      active = false;
     };
-
-    if (passedTopic) {
-      loadTopic(passedTopic as string);
-    } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      fetchTopic();
-    }
-  }, [passedTopic, fetchTopic]);
+  }, [resolvedPassedTopic, fetchTopic]);
 
   const onQuizComplete = async (score: number) => {
     setFinalScore(score);
@@ -236,7 +209,7 @@ export default function DailyTopics() {
 
             {content.includes("high demand") ? (
               <TouchableOpacity
-                onPress={() => { if (passedTopic) { /* loadTopic is inside useEffect, we will use fetchTopic as a fallback */ fetchTopic(); } else fetchTopic(); }}
+                onPress={() => fetchTopic(topic)}
                 className="mt-4 p-4 bg-rose-50 dark:bg-rose-950/20 rounded-[20px] items-center border border-rose-200 dark:border-rose-900/50"
               >
                 <Text className="text-rose-700 dark:text-rose-400 font-bold font-sans">Retry Loading Topic 🔄</Text>
@@ -300,7 +273,14 @@ export default function DailyTopics() {
         )}
 
         {completed && (
-          <Text className="text-emerald-600 dark:text-emerald-400 mt-6 text-center text-lg font-bold font-sans">🎉 Topic Completed! +1 Streak</Text>
+          <View className="mt-6 items-center">
+            <Text className="text-emerald-600 dark:text-emerald-400 text-center text-lg font-bold font-sans">
+              {streakEarned ? "🎉 Topic Completed! +1 Streak" : "🎉 Topic Completed!"}
+            </Text>
+            <Text className="text-slate-500 dark:text-slate-400 text-center text-xs mt-1 font-sans">
+              Your streak and daily progress are saved. Session bonus XP is display-only for now.
+            </Text>
+          </View>
         )}
 
         {Object.keys(unlockedStep < 3 && step === 3 ? { a: 1 } : {}).map(() => (

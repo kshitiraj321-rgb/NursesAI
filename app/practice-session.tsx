@@ -1,7 +1,11 @@
 import React, { useState, useRef } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from "../firebase";
 import { practiceRepository } from "../data/practice/repository";
+import { updateRetention, type RetentionState } from "../data/practice/retention";
+import { computeElapsedSeconds, generateAttemptId } from "../data/practice/attemptUtils";
 import { knowledgeRepository } from "../data/knowledge/repository";
 import { useAuth } from "../context/AuthContext";
 import type { PracticeQuestion, PracticeMode } from "../data/types/practice";
@@ -15,6 +19,7 @@ import { AppScreen } from "../components/ui/AppScreen";
 import { ProgressBar } from "../components/ui/ProgressBar";
 import { PrimaryButton } from "../components/ui/PrimaryButton";
 import { BottomSheet } from "../components/ui/BottomSheet";
+import { AuthRequiredState } from "../components/ui/AuthRequiredState";
 
 export default function PracticeSessionScreen() {
   const { mode, topicId, conceptId, isReviewSession } = useLocalSearchParams<{
@@ -64,6 +69,8 @@ export default function PracticeSessionScreen() {
 
   // Immutable session start timestamp — captured once on mount
   const startedAt = useRef<string>(new Date().toISOString());
+  // Per-question start timestamp for elapsed time tracking
+  const questionStartMsRef = useRef<number>(0);
   // Idempotency guard: prevents double-submission on same question
   const [isSubmitting, setIsSubmitting] = useState(false);
   // Track which questions have already been submitted to prevent duplicate counter increments
@@ -72,9 +79,10 @@ export default function PracticeSessionScreen() {
   // Clear any stale result from a prior session before beginning
   React.useEffect(() => {
     practiceRepository.clearLatestSessionResult();
+    questionStartMsRef.current = Date.now();
   }, []);
 
-  if (!userId) return null;
+  if (!userId) return <AuthRequiredState title="Practice Session" showBack />;
 
   const currentQ = sessionQuestions[currentIndex];
   const topic = currentQ ? knowledgeRepository.getTopicById(currentQ.topicId) : undefined;
@@ -111,7 +119,7 @@ export default function PracticeSessionScreen() {
     }
 
     const result = await practiceRepository.recordAttempt({
-      id: `attempt_${crypto.randomUUID()}`,
+      id: generateAttemptId(),
       userId,
       questionId: currentQ.id,
       conceptId: currentQ.conceptId,
@@ -120,7 +128,7 @@ export default function PracticeSessionScreen() {
       selectedOptionIndex: selectedIndex,
       correctOptionIndex: currentQ.correctOptionIndex,
       isCorrect: correct,
-      timeSpentSeconds: 10,
+      timeSpentSeconds: computeElapsedSeconds(questionStartMsRef.current),
       attemptedAt: new Date().toISOString(),
     });
 
@@ -139,6 +147,7 @@ export default function PracticeSessionScreen() {
     const isLastQuestion = currentIndex + 1 >= sessionQuestions.length;
 
     if (!isLastQuestion) {
+      questionStartMsRef.current = Date.now();
       setCurrentIndex((i) => i + 1);
       return;
     }
@@ -168,6 +177,26 @@ export default function PracticeSessionScreen() {
     };
 
     practiceRepository.setLatestSessionResult(sessionResult);
+
+    // Idempotent retention update for canonical Gen 2 practice completion.
+    // Same-day `activityId` deduplication prevents duplicate daily progress or streak increments.
+    if (finalAttempted > 0) {
+      const activityScope = conceptId || topicId || (isReviewSession === "true" ? "spaced_review" : "general");
+      const activityId = `practice_${selectedMode}_${String(activityScope).replace(/\//g, "-")}`;
+      const metaRef = doc(db, "users", userId, "meta", "retention");
+      void getDoc(metaRef)
+        .then((metaSnap) => {
+          const { next } = updateRetention(
+            metaSnap.exists() ? (metaSnap.data() as Partial<RetentionState>) : null,
+            { activityId, progressDelta: finalAttempted }
+          );
+          return setDoc(metaRef, next);
+        })
+        .catch((err) => {
+          console.warn("Retention update skipped:", err);
+        });
+    }
+
     router.replace("/practice-results" as any);
   };
 

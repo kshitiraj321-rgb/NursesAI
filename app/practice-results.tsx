@@ -159,7 +159,12 @@ export default function PracticeResultsScreen() {
           <PrimaryButton
             label="Practice Again"
             variant="emerald"
-            onPress={() => router.replace("/(tabs)/practice" as any)}
+            onPress={() =>
+              router.replace({
+                pathname: "/practice-session" as any,
+                params: { mode },
+              })
+            }
           />
           <PrimaryButton
             label="Return to Practice Hub"

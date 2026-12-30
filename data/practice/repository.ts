@@ -37,7 +37,45 @@ let isHydrationComplete: boolean = false;
 let hydrationError: Error | null = null;
 let latestSessionResult: PracticeSessionResult | null = null;
 
+// Reactivity state (TD-17)
+let cacheVersion = 0;
+const listeners = new Set<() => void>();
+
+function notifyListeners(): void {
+  cacheVersion++;
+  listeners.forEach((listener) => {
+    try {
+      listener();
+    } catch {
+      // Isolate listener errors so other subscribers still receive updates
+    }
+  });
+}
+
+function resetStores(): void {
+  activeHydrationUserId = null;
+  isHydrationComplete = false;
+  hydrationError = null;
+  latestSessionResult = null;
+  attemptsStore.length = 0;
+  mistakeStore.clear();
+  masteryStore.clear();
+}
+
 export const practiceRepository = {
+  /** Subscribe to in-memory cache and hydration state mutations */
+  subscribe(listener: () => void): () => void {
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
+  },
+
+  /** Monotonic version counter incremented on every cache/hydration mutation */
+  getCacheVersion(): number {
+    return cacheVersion;
+  },
+
   /** Get the current hydration state for the progress UI */
   getHydrationState(userId: string) {
     if (activeHydrationUserId !== userId) {
@@ -247,7 +285,8 @@ export const practiceRepository = {
         }
       }
     }
-    
+
+    notifyListeners();
     return { updatedMastery: finalMastery, updatedMistake: finalMistake, persistenceError };
   },
 
@@ -287,18 +326,14 @@ export const practiceRepository = {
 
   /** Clear all module-level practice caches (for logout isolation) */
   clearLocalCache(): void {
-    activeHydrationUserId = null;
-    isHydrationComplete = false;
-    hydrationError = null;
-    latestSessionResult = null;
-    attemptsStore.length = 0;
-    mistakeStore.clear();
-    masteryStore.clear();
+    resetStores();
+    notifyListeners();
   },
 
   /** Store the ephemeral result of the most recently completed session */
   setLatestSessionResult(result: PracticeSessionResult): void {
     latestSessionResult = result;
+    notifyListeners();
   },
 
   /** Retrieve the ephemeral result of the most recently completed session */
@@ -309,22 +344,18 @@ export const practiceRepository = {
   /** Clear the ephemeral session result (called at the start of a new session) */
   clearLatestSessionResult(): void {
     latestSessionResult = null;
+    notifyListeners();
   },
 
   /** Hydrate modern practice state from Firestore */
   async loadUserProgress(userId: string): Promise<{ success: boolean; error?: Error }> {
     try {
+      // 1. Enforce cache isolation atomically before notifying LOADING
+      resetStores();
       activeHydrationUserId = userId;
       isHydrationComplete = false;
       hydrationError = null;
-
-      // 1. Enforce cache isolation
-      practiceRepository.clearLocalCache();
-      
-      // Re-assert active hydration token since clearLocalCache resets it
-      activeHydrationUserId = userId;
-      isHydrationComplete = false;
-      hydrationError = null;
+      notifyListeners();
 
       // 2. Query Mastery
       const masteryRef = collection(db, `users/${userId}/mastery`);
@@ -354,15 +385,17 @@ export const practiceRepository = {
       });
 
       isHydrationComplete = true;
+      notifyListeners();
       return { success: true };
     } catch (error) {
       // Only clear if this exact hydration context is still active.
       // If User B logged in, activeHydrationUserId is 'UserB' (or null if signed out),
       // so we must NOT wipe User B's cache due to User A's failed fetch.
       if (activeHydrationUserId === userId) {
-        practiceRepository.clearLocalCache();
+        resetStores();
         activeHydrationUserId = userId; // keep it marked as active for this user so we know it errored for them
         hydrationError = error instanceof Error ? error : new Error(String(error));
+        notifyListeners();
       }
       return { success: false, error: error instanceof Error ? error : new Error(String(error)) };
     }
@@ -413,5 +446,86 @@ export const practiceRepository = {
       action: "PRACTICE",
       reason: "No active mistakes or due reviews; continue practice."
     };
+  },
+
+  /**
+   * Explainable, canonical Gen 2 weak-concept ranking (Phase 8).
+   * Uses only real hydrated `mistakes` and `mastery` records for `userId`.
+   * Never fabricates mastery or reads legacy Gen 1 collections.
+   */
+  getRankedWeakConcepts(userId: string): {
+    conceptId: string;
+    topicId: string;
+    accuracy: number;
+    failureCount: number;
+    consecutiveCorrect: number;
+    reason: string;
+    score: number;
+  }[] {
+    const activeByConcept = new Map<string, MistakeRecord>();
+    for (const mistake of this.getActiveMistakes(userId)) {
+      activeByConcept.set(mistake.conceptId, mistake);
+    }
+
+    const ranked: {
+      conceptId: string;
+      topicId: string;
+      accuracy: number;
+      failureCount: number;
+      consecutiveCorrect: number;
+      reason: string;
+      score: number;
+    }[] = [];
+
+    const seen = new Set<string>();
+    for (const record of masteryStore.values()) {
+      if (record.userId !== userId) continue;
+      const activeMistake = activeByConcept.get(record.conceptId);
+      if (record.state !== "WEAK" && !activeMistake) continue;
+
+      seen.add(record.conceptId);
+      const accuracy =
+        record.totalAttempts > 0
+          ? Math.round((record.correctAttempts / record.totalAttempts) * 100)
+          : 0;
+      const failureCount = activeMistake?.failureCount ?? 0;
+      const score = failureCount * 20 + (100 - accuracy);
+      const reasons: string[] = [];
+      if (activeMistake) {
+        reasons.push(
+          `${failureCount} unresolved failure${failureCount === 1 ? "" : "s"}`
+        );
+      }
+      if (record.state === "WEAK") {
+        reasons.push(`weak mastery (${accuracy}% accuracy)`);
+      }
+
+      ranked.push({
+        conceptId: record.conceptId,
+        topicId: record.topicId,
+        accuracy,
+        failureCount,
+        consecutiveCorrect: record.consecutiveCorrect,
+        reason: reasons.join(" • ") || "Needs focused review",
+        score,
+      });
+    }
+
+    for (const mistake of activeByConcept.values()) {
+      if (seen.has(mistake.conceptId)) continue;
+      ranked.push({
+        conceptId: mistake.conceptId,
+        topicId: mistake.topicId,
+        accuracy: 0,
+        failureCount: mistake.failureCount,
+        consecutiveCorrect: mistake.consecutiveCorrect,
+        reason: `${mistake.failureCount} unresolved failure${mistake.failureCount === 1 ? "" : "s"}`,
+        score: mistake.failureCount * 20 + 100,
+      });
+    }
+
+    return ranked.sort((a, b) =>
+      b.score !== a.score ? b.score - a.score : a.conceptId.localeCompare(b.conceptId)
+    );
   }
 };

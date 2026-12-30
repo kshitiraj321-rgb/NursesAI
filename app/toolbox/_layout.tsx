@@ -6,15 +6,15 @@ export default function ToolboxLayout() {
     <Stack
       screenOptions={{
         headerStyle: {
-          backgroundColor: "#0B0F1A", // Quiet dark clinical header
+          backgroundColor: "#0F1923",
         },
-        headerTintColor: "#F8FAFC",
+        headerTintColor: "#E8F0F8",
         headerTitleStyle: {
           fontWeight: "700",
         },
         headerBackTitle: "Back",
         contentStyle: {
-          backgroundColor: "#0B0F1A",
+          backgroundColor: "#09141E",
         },
       }}
     >

@@ -1,11 +1,9 @@
 import "../global.css";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../firebase";
 import { IntelligenceProvider } from "../context/IntelligenceContext";
-import { AuthProvider } from "../context/AuthContext";
+import { AuthProvider, useAuth } from "../context/AuthContext";
 import { useFonts } from "expo-font";
 import {
   Inter_400Regular,
@@ -33,12 +31,36 @@ import {
 } from "@expo-google-fonts/playfair-display";
 
 SplashScreen.preventAutoHideAsync();
-export default function RootLayout() {
-  const [initializing, setInitializing] = useState(true);
-  const [user, setUser] = useState<any>(null);
+
+function RootNavigator({ fontsLoaded }: { fontsLoaded: boolean }) {
+  const { user, loading: initializing } = useAuth();
   const router = useRouter();
   const segments = useSegments();
 
+  useEffect(() => {
+    if (initializing || !fontsLoaded) return;
+
+    const inAuthGroup = segments[0] === "login";
+
+    if (!user && !inAuthGroup) {
+      router.replace("/login" as any);
+    } else if (user && inAuthGroup) {
+      router.replace("/(tabs)" as any);
+    }
+
+    SplashScreen.hideAsync();
+  }, [user, initializing, segments, fontsLoaded, router]);
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="login" />
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="topics" />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -58,34 +80,6 @@ export default function RootLayout() {
     PlayfairDisplay_700Bold,
   });
 
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      setUser(u);
-      if (initializing) setInitializing(false);
-    });
-    return unsub;
-  }, [initializing]);
-
-  useEffect(() => {
-    if (initializing) return;
-
-    // Only route if fonts are loaded and layout is mounted
-    if (fontsLoaded) {
-      const inAuthGroup = segments[0] === 'login';
-
-      if (!user && !inAuthGroup) {
-        // Redirect to the login page.
-        router.replace("/login" as any);
-      } else if (user && inAuthGroup) {
-        // Redirect away from the login page.
-        router.replace("/(tabs)" as any);
-      }
-      
-      // Hide splash screen when init is finished and fonts are loaded
-      SplashScreen.hideAsync();
-    }
-  }, [user, initializing, segments, fontsLoaded, router]);
-
   if (!fontsLoaded) {
     return null;
   }
@@ -93,11 +87,7 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <IntelligenceProvider>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="login" />
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="topics" />
-        </Stack>
+        <RootNavigator fontsLoaded={fontsLoaded} />
       </IntelligenceProvider>
     </AuthProvider>
   );
