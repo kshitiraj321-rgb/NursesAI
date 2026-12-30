@@ -18,6 +18,8 @@ export interface ImmutableProvenanceSnapshot {
   legalClearance: LegalClearance;
   verificationStatus: VerificationStatus;
   versionLifecycle: SourceVersionLifecycle;
+  expiresAt?: string;
+  publicationDate?: string;
   pyqAuthenticity?: PyqAuthenticity;
 }
 
@@ -59,10 +61,22 @@ export interface EvidenceState {
   safetyState: "SAFE" | "UNSAFE";
 }
 
+export interface RetrievalConflictMeta {
+  potentialConflict: boolean;
+  conflictNote?: string;
+}
+
+export interface RetrievalContextBundle {
+  results: RetrievalResult[];
+  potentialConflict?: boolean;
+  conflictNote?: string;
+}
+
 export interface ResponseEnvelope {
   answer: string;
   citations: CitationRecord[];
   isComplete: boolean;
   completionStatus: CompletionState;
   evidenceState: EvidenceState;
+  conflict?: RetrievalConflictMeta;
 }

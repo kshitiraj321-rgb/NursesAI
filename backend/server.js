@@ -4,8 +4,77 @@ import express from "express";
 import OpenAI from "openai";
 import admin from "firebase-admin";
 import { createAskV2Route } from "./askai/askV2Handler.ts";
+import { retrieveHybrid } from "./rag/hybridRetriever.ts";
+import { createFileKnowledgeStore } from "./rag/knowledgeStore.ts";
+import { isolateRetrievedEvidence } from "./rag/documentPipeline.ts";
+import {
+  createDistributedRateLimiter,
+  createRateLimiter,
+  createRequestTimeout,
+  createSafeLogger,
+  sanitizeErrorMessage,
+} from "./middleware/security.js";
+import { createUpstashRateLimitStore } from "./middleware/upstashRateLimitStore.js";
 
+const logger = createSafeLogger();
 dotenv.config();
+
+const apiRateLimiter =
+  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+    ? createDistributedRateLimiter({
+        store: createUpstashRateLimitStore(),
+        windowMs: 60_000,
+        maxRequests: 30,
+        failClosed: true,
+        logger,
+      })
+    : createRateLimiter();
+
+if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
+  logger.info("rate_limiter_initialized", { mode: "upstash_distributed" });
+} else {
+  logger.warn("rate_limiter_initialized", {
+    mode: "in_memory_single_instance_temporary",
+  });
+}
+
+// Connected persistent Knowledge Store (idempotent JSON adapter; swap for
+// Firestore/pgvector/Qdrant when approved).
+// Only CLEARED + PUBLISHED + CURRENT + non-expired chunks are ever returned
+// to AskAI V2 (`includeReviewRequired: false` strictly enforced).
+const knowledgeStore = createFileKnowledgeStore(
+  process.env.KNOWLEDGE_STORE_PATH || "./data/rag/knowledge-store.json"
+);
+
+function getApprovedAskV2Context(query) {
+  const response = retrieveHybrid(query, knowledgeStore.getAllChunks(), {
+    topK: 5,
+    includeReviewRequired: false,
+  });
+
+  const results = response.results.map(({ chunk }) => ({
+    chunkId: chunk.chunkId,
+    sourceId: chunk.sourceId,
+    text: isolateRetrievedEvidence([{ chunkId: chunk.chunkId, text: chunk.text }]),
+    provenance: {
+      sourceId: chunk.sourceId,
+      title: chunk.title,
+      sourceType: chunk.contentType,
+      url: chunk.sourceUrl,
+      legalClearance: chunk.legalClearance,
+      verificationStatus: chunk.verificationStatus,
+      versionLifecycle: chunk.versionLifecycle,
+      expiresAt: chunk.expiresAt,
+      publicationDate: chunk.publicationDate,
+    },
+  }));
+
+  return {
+    results,
+    potentialConflict: response.potentialConflict,
+    conflictNote: response.conflictNote,
+  };
+}
 
 if (process.env.FIREBASE_SERVICE_ACCOUNT) {
   try {
@@ -13,14 +82,14 @@ if (process.env.FIREBASE_SERVICE_ACCOUNT) {
     admin.initializeApp({
       credential: admin.credential.cert(serviceAccount)
     });
-    console.log("Firebase Admin initialized with FIREBASE_SERVICE_ACCOUNT");
+    logger.info("firebase_admin_initialized", { mode: "service_account" });
   } catch (err) {
-    console.error("Failed to parse FIREBASE_SERVICE_ACCOUNT:", err);
+    logger.error("firebase_service_account_parse_failed", { err });
     admin.initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || "nurseai-54b3b" });
   }
 } else {
   admin.initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || "nurseai-54b3b" });
-  console.log("Firebase Admin initialized with default credentials and explicit projectId");
+  logger.info("firebase_admin_initialized", { mode: "default_credentials" });
 }
 
 const verifyToken = async (req, res, next) => {
@@ -35,21 +104,22 @@ const verifyToken = async (req, res, next) => {
     req.user = decodedToken;
     next();
   } catch (error) {
-    console.error("Token verification failed:", error);
+    logger.warn("token_verification_failed", { error });
     return res.status(401).json({ error: "Unauthorized: Invalid token" });
   }
 };
-console.log("Server started...");
+logger.info("server_initializing");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(createRequestTimeout(30_000));
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
 });
 
-app.post("/ask", verifyToken, async (req, res) => {
+app.post("/ask", verifyToken, apiRateLimiter, async (req, res) => {
   try {
     const { messages, mode } = req.body;
 
@@ -181,11 +251,16 @@ Rules:
     res.json({ answer: aiText });
 
   } catch (err) {
-    console.error("SERVER ERROR:", err);
-    res.status(500).json({ error: err.message });
+    logger.error("ask_error", { err });
+    res.status(500).json({ error: sanitizeErrorMessage(err) });
   }
 });
 
-app.post("/ask-v2", verifyToken, createAskV2Route(openai));
+app.post(
+  "/ask-v2",
+  verifyToken,
+  apiRateLimiter,
+  createAskV2Route(openai, getApprovedAskV2Context)
+);
 
-app.listen(3000, () => console.log("Server running on port 3000"));
+app.listen(3000, () => logger.info("server_listening", { port: 3000 }));

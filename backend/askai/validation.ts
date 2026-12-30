@@ -7,13 +7,62 @@ import type {
 } from "./contracts.ts";
 
 /**
+ * Deterministically verifies whether a provenance snapshot is eligible for
+ * clinical retrieval and citation at the given point in time.
+ */
+export function isProvenanceEligible(
+  provenance: ImmutableProvenanceSnapshot | undefined,
+  now: Date = new Date()
+): { eligible: boolean; reason?: string } {
+  if (!provenance) {
+    return { eligible: false, reason: "Missing provenance metadata" };
+  }
+
+  if (
+    provenance.legalClearance !== "CLEARED" ||
+    provenance.verificationStatus !== "PUBLISHED"
+  ) {
+    return {
+      eligible: false,
+      reason: "Source is not legally cleared and published",
+    };
+  }
+
+  if (provenance.versionLifecycle !== "CURRENT") {
+    return {
+      eligible: false,
+      reason: `Source version lifecycle is not CURRENT (${provenance.versionLifecycle})`,
+    };
+  }
+
+  if (provenance.expiresAt !== undefined) {
+    const expiresAtMs = Date.parse(provenance.expiresAt);
+    if (Number.isNaN(expiresAtMs)) {
+      return {
+        eligible: false,
+        reason: "Source expiration timestamp is invalid",
+      };
+    }
+    if (expiresAtMs <= now.getTime()) {
+      return {
+        eligible: false,
+        reason: "Source has expired",
+      };
+    }
+  }
+
+  return { eligible: true };
+}
+
+/**
  * Validates a proposed citation against the current retrieval context.
  * This is a pure function that deterministically decides if a citation is valid.
  */
 export function validateCitationProposal(
   proposal: CitationProposal,
   retrievalContext: RetrievalResult[],
-  generateId: () => string
+  generateId: () => string,
+  now: Date = new Date()
 ): CitationValidationResult {
   // 1. Proposed Chunk ID exists in current retrieval context.
   const chunk = retrievalContext.find((c) => c.chunkId === proposal.chunkId);
@@ -26,14 +75,12 @@ export function validateCitationProposal(
 
   const { provenance } = chunk;
 
-  // 2. Source authorization is valid according to the supplied metadata.
-  if (
-    provenance.legalClearance !== "CLEARED" ||
-    provenance.verificationStatus !== "PUBLISHED"
-  ) {
+  // 2. Source authorization, lifecycle, and expiry are valid.
+  const eligibility = isProvenanceEligible(provenance, now);
+  if (!eligibility.eligible) {
     return {
       status: "INVALID",
-      reason: "Source is not legally cleared and published",
+      reason: eligibility.reason,
     };
   }
 
@@ -58,7 +105,8 @@ export function validateCitationProposal(
 export function processCitations(
   proposals: CitationProposal[],
   retrievalContext: RetrievalResult[],
-  generateId: () => string
+  generateId: () => string,
+  now: Date = new Date()
 ): CitationRecord[] {
   const records: CitationRecord[] = [];
   
@@ -66,7 +114,7 @@ export function processCitations(
     // 5. Citation proposal is structurally valid (has chunkId).
     if (!proposal.chunkId) continue;
     
-    const result = validateCitationProposal(proposal, retrievalContext, generateId);
+    const result = validateCitationProposal(proposal, retrievalContext, generateId, now);
     if (result.status === "VALID" && result.citationId && result.provenance) {
       records.push({
         citationId: result.citationId,

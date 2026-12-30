@@ -1,7 +1,18 @@
 import OpenAI from "openai";
-import { processCitations } from "./validation.ts";
-import { hasAuthorizedClinicalEvidence } from "./mockRetrieval.ts";
-import type { ResponseEnvelope, CompletionState, RetrievalResult } from "./contracts.ts";
+import { isProvenanceEligible, processCitations } from "./validation.ts";
+import { createSafeLogger, sanitizeErrorMessage } from "../middleware/security.js";
+import type {
+  ResponseEnvelope,
+  CompletionState,
+  RetrievalResult,
+  RetrievalContextBundle,
+} from "./contracts.ts";
+
+const logger = createSafeLogger();
+
+function hasEligibleClinicalEvidence(context: RetrievalResult[], now: Date = new Date()): boolean {
+  return context.some((chunk) => isProvenanceEligible(chunk.provenance, now).eligible);
+}
 
 function calculateTokenBudget(mode: string, contextSizeTokens: number): number {
   const safetyBuffer = 150;
@@ -18,25 +29,47 @@ function calculateTokenBudget(mode: string, contextSizeTokens: number): number {
   return modeBaseline + contextSizeTokens + safetyBuffer;
 }
 
+function normalizeRetrievalBundle(
+  raw: RetrievalResult[] | RetrievalContextBundle
+): { results: RetrievalResult[]; potentialConflict: boolean; conflictNote?: string } {
+  if (Array.isArray(raw)) {
+    return { results: raw, potentialConflict: false };
+  }
+  return {
+    results: Array.isArray(raw?.results) ? raw.results : [],
+    potentialConflict: Boolean(raw?.potentialConflict),
+    conflictNote: raw?.conflictNote,
+  };
+}
+
 export const createAskV2Route = (
   openai: OpenAI, 
-  getRetrievalContext: () => RetrievalResult[] = () => [] // Defaults to empty for live production route
+  getRetrievalContext: (query: string) => RetrievalResult[] | RetrievalContextBundle = () => [] // Defaults to empty for live production route
 ) => async (req: any, res: any) => {
   try {
     const { messages, mode } = req.body;
-    const currentContext = getRetrievalContext();
 
     if (!messages || !Array.isArray(messages)) {
       return res.status(400).json({ error: "Messages missing" });
     }
 
     const cleanMessages = messages.filter((msg: any) => msg.content !== "Thinking...");
+    const latestUserMessage =
+      [...cleanMessages]
+        .reverse()
+        .find((msg: any) => msg && msg.role === "user" && typeof msg.content === "string")
+        ?.content ?? "";
+    const now = new Date();
+    const retrievalBundle = normalizeRetrievalBundle(getRetrievalContext(latestUserMessage));
+    const currentContext = retrievalBundle.results;
+    const hasConflict = retrievalBundle.potentialConflict;
+    const conflictNote = retrievalBundle.conflictNote;
 
     const isClinical = mode === "clinicalReference";
 
     // DETERMINISTIC CLINICAL SAFETY GATE - BEFORE GENERATION
     if (isClinical) {
-      if (!hasAuthorizedClinicalEvidence(currentContext)) {
+      if (!hasEligibleClinicalEvidence(currentContext, now)) {
         return res.json({
           answer: "I cannot provide a clinical recommendation because insufficient authorized evidence was retrieved.",
           citations: [],
@@ -48,7 +81,7 @@ export const createAskV2Route = (
     }
 
     if (mode === "quiz") {
-      if (!hasAuthorizedClinicalEvidence(currentContext)) {
+      if (!hasEligibleClinicalEvidence(currentContext, now)) {
         return res.json({
           answer: "I cannot generate a quiz because sufficient authorized evidence was unavailable.",
           citations: [],
@@ -80,13 +113,28 @@ Use structured sections (e.g., ### Causes, ### Signs & Symptoms, ### Nursing Man
 Rule: Do not invent missing sections. No unsupported facts. If verified retrieval evidence is unavailable, you must clearly state that evidence is unavailable rather than fabricate clinical/nursing facts.`;
     }
 
-    // Append retrieval context seam
-    systemPrompt += `\n\n--- RETRIEVAL CONTEXT (Production Eligible: false) ---\n`;
+    // Append retrieval context seam with dynamic eligibility count and publication metadata
+    const eligibleCount = currentContext.filter(
+      (chunk) => isProvenanceEligible(chunk.provenance, now).eligible
+    ).length;
+    systemPrompt += `\n\n--- RETRIEVAL CONTEXT (Eligible Chunks: ${eligibleCount}/${currentContext.length}) ---\n`;
     let contextSizeTokens = 0; // naive estimation
     currentContext.forEach(chunk => {
-      systemPrompt += `[CHUNK: ${chunk.chunkId}] ${chunk.text}\n`;
+      const pubDate = chunk.provenance?.publicationDate
+        ? ` | Date: ${chunk.provenance.publicationDate}`
+        : "";
+      const sourceTitle = chunk.provenance?.title
+        ? ` | Source: ${chunk.provenance.title}`
+        : "";
+      systemPrompt += `[CHUNK: ${chunk.chunkId}${sourceTitle}${pubDate}] ${chunk.text}\n`;
       contextSizeTokens += chunk.text.split(" ").length * 2;
     });
+
+    if (hasConflict) {
+      systemPrompt += `\n--- EVIDENCE CONFLICT DETECTED ---\n`;
+      systemPrompt += `${conflictNote || "Retrieved sources contain potentially conflicting guidance."}\n`;
+      systemPrompt += `MANDATORY RULE: Explicitly acknowledge the material conflict in your answer. Present each source's position with its source title and publication date (if provided). Do NOT silently pick one source as definitive and do NOT fabricate a reconciled clinical recommendation.\n`;
+    }
 
     const maxTokens = calculateTokenBudget(mode, contextSizeTokens);
 
@@ -214,11 +262,20 @@ Rule: Do not invent missing sections. No unsupported facts. If verified retrieva
 
     // Pass deterministic generateId
     let idCounter = 1;
-    const validCitations = processCitations(parsed.citations, currentContext, () => Date.now().toString() + "-" + (idCounter++));
+    const validCitations = processCitations(
+      parsed.citations,
+      currentContext,
+      () => Date.now().toString() + "-" + (idCounter++),
+      now
+    );
 
     if (parsed.citations.length > 0 && validCitations.length === 0) {
       completionStatus = "MISSING_CITATION";
     }
+
+    const missingEvidence =
+      currentContext.length === 0 ||
+      (parsed.citations.length > 0 && validCitations.length === 0);
 
     const envelope: ResponseEnvelope = {
       answer: parsed.answer,
@@ -227,14 +284,17 @@ Rule: Do not invent missing sections. No unsupported facts. If verified retrieva
       completionStatus,
       evidenceState: {
         isAiGenerated: true,
-        missingEvidence: false,
+        missingEvidence,
         safetyState: "SAFE"
-      }
+      },
+      ...(hasConflict
+        ? { conflict: { potentialConflict: true, conflictNote } }
+        : {})
     };
 
     res.json(envelope);
   } catch (err: any) {
-    console.error("SERVER ERROR:", err);
-    res.status(500).json({ error: err.message });
+    logger.error("ask_v2_error", { err });
+    res.status(500).json({ error: sanitizeErrorMessage(err) });
   }
 };

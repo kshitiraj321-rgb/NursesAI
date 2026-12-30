@@ -1,5 +1,5 @@
 import { createAskV2Route } from "../askV2Handler.ts";
-import { MOCK_FIXTURE_META, MOCK_RETRIEVAL_CONTEXT } from "../mockRetrieval.ts";
+import { MOCK_RETRIEVAL_CONTEXT } from "../mockRetrieval.ts";
 
 describe("Slice B - Comprehensive Security and Governance Tests", () => {
   let mockReq: any;
@@ -60,14 +60,12 @@ describe("Slice B - Comprehensive Security and Governance Tests", () => {
 
     it("1. Quiz + empty retrieval context -> refusal", async () => {
       mockReq.body.mode = "quiz";
-      MOCK_FIXTURE_META.productionEligible = true; // Invalidate evidence
-      await runRoute();
+      await createAskV2Route(mockOpenAI, () => [])(mockReq, mockRes);
       expect(mockOpenAI.chat.completions.create).not.toHaveBeenCalled();
       expect(mockRes.json).toHaveBeenCalledWith(expect.objectContaining({ 
           answer: "I cannot generate a quiz because sufficient authorized evidence was unavailable.",
           citations: []
       }));
-      MOCK_FIXTURE_META.productionEligible = false;
     });
 
     it("2. Quiz + authorized evidence + valid 5x4 structure -> accepted", async () => {
@@ -166,7 +164,6 @@ describe("Slice B - Comprehensive Security and Governance Tests", () => {
 
     it("7. Quiz + valid structure but no authorized evidence -> rejected", async () => {
       mockReq.body.mode = "quiz";
-      MOCK_FIXTURE_META.productionEligible = true; // invalidate evidence
       mockOpenAI.chat.completions.create.mockResolvedValue({
         choices: [{ finish_reason: "stop", message: { content: JSON.stringify({ 
           answer: "",
@@ -179,13 +176,12 @@ describe("Slice B - Comprehensive Security and Governance Tests", () => {
           ], citations: [] 
         }) } }]
       });
-      await runRoute();
+      await createAskV2Route(mockOpenAI, () => [])(mockReq, mockRes);
       expect(mockOpenAI.chat.completions.create).not.toHaveBeenCalled();
       expect(mockRes.json).toHaveBeenCalledWith(expect.objectContaining({
         answer: "I cannot generate a quiz because sufficient authorized evidence was unavailable.",
         completionStatus: "SAFETY_REFUSAL"
       }));
-      MOCK_FIXTURE_META.productionEligible = false;
     });
   });
 
@@ -224,10 +220,8 @@ describe("Slice B - Comprehensive Security and Governance Tests", () => {
 
     it("[x] INSUFFICIENT_EVIDENCE / SAFETY_REFUSAL", async () => {
       mockReq.body.mode = "clinicalReference";
-      MOCK_FIXTURE_META.productionEligible = true; // Simulating NO authorized evidence scenario by invalidating the mock
-      await runRoute();
+      await createAskV2Route(mockOpenAI, () => [])(mockReq, mockRes);
       expect(mockRes.json).toHaveBeenCalledWith(expect.objectContaining({ completionStatus: "SAFETY_REFUSAL" }));
-      MOCK_FIXTURE_META.productionEligible = false; // reset
     });
   });
 
@@ -296,11 +290,9 @@ describe("Slice B - Comprehensive Security and Governance Tests", () => {
   describe("D. CLINICAL SAFETY", () => {
     it("[x] clinical request with no authorized evidence -> refusal BEFORE model generation", async () => {
       mockReq.body.mode = "clinicalReference";
-      MOCK_FIXTURE_META.productionEligible = true; // Invalidate evidence
-      await runRoute();
+      await createAskV2Route(mockOpenAI, () => [])(mockReq, mockRes);
       expect(mockOpenAI.chat.completions.create).not.toHaveBeenCalled();
       expect(mockRes.json).toHaveBeenCalledWith(expect.objectContaining({ completionStatus: "SAFETY_REFUSAL" }));
-      MOCK_FIXTURE_META.productionEligible = false;
     });
 
     it("[x] clinical request with authorized evidence -> generation permitted", async () => {
