@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword } from "firebase/auth";
+import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import {
   Text,
@@ -8,16 +9,24 @@ import {
   View,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { auth } from "../firebase";
 import { PrimaryButton } from "../components/ui/PrimaryButton";
 import { SecondaryButton } from "../components/ui/SecondaryButton";
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function isValidEmailFormat(value: string): boolean {
+  return EMAIL_PATTERN.test(value.trim());
+}
+
 export default function Login() {
   const [isLoginMode, setIsLoginMode] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -29,7 +38,8 @@ export default function Login() {
   };
 
   const toggleMode = () => {
-    setIsLoginMode(!isLoginMode);
+    setIsLoginMode((prev) => !prev);
+    setIsPasswordVisible(false);
     clearMessages();
   };
 
@@ -39,7 +49,7 @@ export default function Login() {
       setError("Please enter your email address.");
       return false;
     }
-    if (!email.includes("@")) {
+    if (!isValidEmailFormat(email)) {
       setError("Please enter a valid email address.");
       return false;
     }
@@ -102,7 +112,7 @@ export default function Login() {
       setError("Please enter your email address to reset your password.");
       return;
     }
-    if (!email.includes("@")) {
+    if (!isValidEmailFormat(email)) {
       setError("Please enter a valid email address.");
       return;
     }
@@ -127,10 +137,14 @@ export default function Login() {
 
   return (
     <SafeAreaView className="flex-1 bg-warm-bg dark:bg-slate-900">
-      <KeyboardAvoidingView 
+      <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1"
       >
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
+          keyboardShouldPersistTaps="handled"
+        >
         <View className="p-6 flex-1 justify-center max-w-md w-full self-center">
           <View className="mb-8">
             <Text className="text-clinical-pine dark:text-white text-3xl font-bold tracking-tight mb-2 font-sans">
@@ -144,7 +158,11 @@ export default function Login() {
           </View>
 
           {error && (
-            <View className="bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 rounded-lg p-3 mb-6">
+            <View
+              accessibilityRole="alert"
+              accessibilityLiveRegion="polite"
+              className="bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 rounded-lg p-3 mb-6"
+            >
               <Text className="text-rose-600 dark:text-rose-400 text-sm font-medium">
                 {error}
               </Text>
@@ -152,7 +170,10 @@ export default function Login() {
           )}
           
           {successMsg && (
-            <View className="bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 rounded-lg p-3 mb-6">
+            <View
+              accessibilityLiveRegion="polite"
+              className="bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 rounded-lg p-3 mb-6"
+            >
               <Text className="text-emerald-600 dark:text-emerald-400 text-sm font-medium">
                 {successMsg}
               </Text>
@@ -168,6 +189,7 @@ export default function Login() {
             </Text>
             <TextInput
               accessibilityLabelledBy="email-label"
+              accessibilityLabel="Email address"
               placeholder="Enter your email"
               placeholderTextColor="#94A3B8"
               value={email}
@@ -175,7 +197,10 @@ export default function Login() {
               className="bg-surface dark:bg-slate-800 text-navy dark:text-slate-50 p-4 rounded-2xl text-base border border-border-subtle dark:border-slate-700 min-h-[54px] font-sans"
               keyboardType="email-address"
               autoCapitalize="none"
+              autoCorrect={false}
               autoComplete="email"
+              textContentType="emailAddress"
+              returnKeyType="next"
               editable={!loading}
             />
           </View>
@@ -187,18 +212,44 @@ export default function Login() {
             >
               Password
             </Text>
-            <TextInput
-              accessibilityLabelledBy="password-label"
-              placeholder="Enter your password"
-              placeholderTextColor="#94A3B8"
-              secureTextEntry
-              value={password}
-              onChangeText={setPassword}
-              className="bg-surface dark:bg-slate-800 text-navy dark:text-slate-50 p-4 rounded-2xl text-base border border-border-subtle dark:border-slate-700 min-h-[54px] font-sans"
-              autoCapitalize="none"
-              autoComplete="password"
-              editable={!loading}
-            />
+            <View className="flex-row items-center bg-surface dark:bg-slate-800 rounded-2xl border border-border-subtle dark:border-slate-700 min-h-[54px]">
+              <TextInput
+                testID="password-input"
+                accessibilityLabelledBy="password-label"
+                accessibilityLabel="Password"
+                placeholder="Enter your password"
+                placeholderTextColor="#94A3B8"
+                secureTextEntry={!isPasswordVisible}
+                value={password}
+                onChangeText={setPassword}
+                className="flex-1 text-navy dark:text-slate-50 px-4 py-4 text-base font-sans"
+                autoCapitalize="none"
+                autoCorrect={false}
+                spellCheck={false}
+                autoComplete={isLoginMode ? "current-password" : "new-password"}
+                textContentType={isLoginMode ? "password" : "newPassword"}
+                returnKeyType="go"
+                onSubmitEditing={isLoginMode ? login : signup}
+                editable={!loading}
+              />
+              <TouchableOpacity
+                testID="toggle-password-visibility"
+                onPress={() => setIsPasswordVisible((prev) => !prev)}
+                disabled={loading}
+                accessibilityRole="button"
+                accessibilityLabel={isPasswordVisible ? "Hide password" : "Show password"}
+                accessibilityHint="Toggles password visibility"
+                accessibilityState={{ disabled: loading }}
+                className="w-12 h-12 items-center justify-center mr-1"
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+              >
+                <Ionicons
+                  name={isPasswordVisible ? "eye-off-outline" : "eye-outline"}
+                  size={22}
+                  color="#9FB0C3"
+                />
+              </TouchableOpacity>
+            </View>
             
             {isLoginMode && (
               <View className="items-end mt-2">
@@ -251,6 +302,7 @@ export default function Login() {
             )}
           </View>
         </View>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
