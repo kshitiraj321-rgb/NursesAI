@@ -1,0 +1,90 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function hasMatchingUserId(userId) {
+      return request.resource.data.userId == userId;
+    }
+
+    match /users/{userId} {
+      // Gen 2: append-only practice attempts (userId required, immutable)
+      match /attempts/{attemptId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && hasMatchingUserId(userId)
+          && request.resource.data.id is string
+          && request.resource.data.conceptId is string
+          && request.resource.data.isCorrect is bool;
+        allow update, delete: if false;
+      }
+
+      // Gen 2: mutable concept mistake records (userId & conceptId required and immutable)
+      match /mistakes/{conceptId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && hasMatchingUserId(userId)
+          && request.resource.data.conceptId == conceptId;
+        allow update: if isOwner(userId)
+          && hasMatchingUserId(userId)
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.conceptId == resource.data.conceptId;
+        allow delete: if false;
+      }
+
+      // Gen 2: mutable concept mastery records (userId & conceptId required and immutable)
+      match /mastery/{conceptId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && hasMatchingUserId(userId)
+          && request.resource.data.conceptId == conceptId;
+        allow update: if isOwner(userId)
+          && hasMatchingUserId(userId)
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.conceptId == resource.data.conceptId;
+        allow delete: if false;
+      }
+
+      // Shared retention doc (legacy/shared payload has no userId field)
+      match /meta/retention {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+
+      // Gen 1 append-only logs (payloads have no userId field)
+      match /quizResults/{resultId} {
+        allow read, create: if isOwner(userId);
+        allow update, delete: if false;
+      }
+
+      match /messages/{messageId} {
+        allow read, create: if isOwner(userId);
+        allow update, delete: if false;
+      }
+
+      match /feedback/{feedbackId} {
+        allow read, create: if isOwner(userId);
+        allow update, delete: if false;
+      }
+
+      // Gen 1 mutable docs (payloads have no userId field)
+      match /topicProgress/{topicId} {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+
+      match /mistakeBank/{mistakeId} {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+    }
+
+    // Explicit default deny for all other paths & unknown subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

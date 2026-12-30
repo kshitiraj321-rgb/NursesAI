@@ -46,3 +46,11 @@ backend/.env
 scratch/
 dataraw_pdfs/
 *.apk
+firestore-debug.log
+firebase-debug.log
+*.log
+data/rag/*.json
+data/rag/*.bak
+data/rag/*.lock
+data/rag/*.corrupt.*
+data/rag/*.tmp
