@@ -1,19 +1,25 @@
 # MIAA 2.0 — PERSISTENT EXECUTION STATE
 
 **Repository:** `E:\NursesAI` | **Branch:** `main` | **Updated:** 2026-12-31  
-**Baseline Commit:** `14b5e2b` | **Active Batch:** `B-001`, `B-002`, `B-003`
+**Baseline Prior Commit:** `515930a` | **Active Batch Verified:** `B-004`, `B-006`
 
-## Current Progress
-- Completed & pushed prior commits: `231ba8b` (M3 workflow), `e917214` (M3 final audit), `1676cbb` (M4–M10 engines/calculators/CPD), `14b5e2b` (Phase 2 UI integration & skill ledger).
-- Active fixes in this batch:
-  - `B-001`: Fixed missing `subjectId` on `recordAttempt` in `app/practice-session.tsx` + added `isAdaptiveSession="true"` wired to `practiceRepository.selectAdaptiveSessionQuestions`.
-  - `B-002`: Made Adaptive Study Plan cards actionable in `app/(tabs)/practice.tsx` (`Start Adaptive Session →` + per-recommendation buttons).
-  - `B-003`: Added discoverable navigation links in `app/settings.tsx` to Working Nurse CPD Hub and RBAC-gated Clinical Review Queue.
+## Completed & Verified Work
+- `B-001` (`515930a`): Fixed missing `subjectId` on `recordAttempt` + wired `isAdaptiveSession="true"` to M5 `selectAdaptiveQuestions`.
+- `B-002` (`515930a`): Made Adaptive Study Plan cards actionable in `app/(tabs)/practice.tsx`.
+- `B-003` (`515930a`): Added Settings links to Working Nurse CPD Hub and RBAC-gated Clinical Review Queue.
+- `B-004` (this commit): Implemented pure drift-free `data/practice/mockExamEngine.ts`, complete Expo UI `app/mock-exam.tsx` (setup, countdown, 5m/1m warnings, palette, mark-for-review, clear, manual confirm & timeout auto-submit, AsyncStorage recovery, summary breakdown, provenance counts, Gen 2 attempt emission), and Practice tab launch card.
+- `B-006` (this commit): Added `legalClearance?: "CLEARED" | "PENDING" | "RESTRICTED"` to `ReviewQuestionPreview` and enforced it in `assertLegalClearance`.
 
-## External Blockers (Preserved Honestly)
-- `B-008`: Staging Firestore credentials & Java runtime absent.
-- `B-009`: Android `adb`/physical device absent.
+## Latest Exact Validation Results
+- `npm test -- --silent`: **24 passed, 24 total suites; 305 passed, 305 total tests** (44.158 s)
+- `npx tsc --noEmit`: **0 errors** (exit code 0)
+- `npx eslint` on all B-004 & B-006 files: **0 errors, 0 warnings** (exit code 0)
+
+## Open External Blockers
+- `B-007`: Rendered RN component/E2E tests require `@testing-library/react-native` approval.
+- `B-008`: Live staging Firestore credentials & Java runtime absent.
+- `B-009`: Physical Android device/`adb` absent.
 - `B-010`: Qualified human clinical review pending (0 auto-published items).
 
-## Next Autonomous Task
-`B-004` — Timed NORCET Mock Exam Simulator mode (countdown timer, question navigation palette, summary breakdown, clear PYQ vs AI provenance tags).
+## Next Autonomous Candidate
+- `B-005` (Firestore subcollection scaling for M3 audit/version arrays) or expanding automated unit tests for `AC-M3-008`/`017`/`018` edge assertions noted in the M3 re-audit.

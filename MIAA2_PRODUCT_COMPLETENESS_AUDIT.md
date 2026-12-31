@@ -5,7 +5,7 @@
 | Domain | Status | Verified Capabilities | Remaining Gaps / Blockers |
 |---|---|---|---|
 | **A — Foundation** | COMPLETE (LOCAL) | Firebase Auth, Login, Profile, Settings, Error/Loading states, owner isolation | Physical Android device check (`adb` absent) |
-| **B — NORCET Prep** | COMPLETE (CORE) | 227-Q pattern engine, PYQ/Practice/Mistake Bank, Adaptive Session (`isAdaptiveSession=true`), `subjectId` recorded | Timed full mock exam simulator UX enhancement |
+| **B — NORCET Prep** | COMPLETE (CORE) | 227-Q pattern engine, PYQ/Practice/Mistake Bank, Adaptive Session (`isAdaptiveSession=true`), `subjectId` recorded, Timed Mock Exam Simulator (`app/mock-exam.tsx`) | Live rendered E2E tests (`@testing-library/react-native` absent) |
 | **C — Nursing Learning** | COMPLETE (CORE) | Subjects/Topics/Concepts/Mnemonics/Daily Topics | Expanded human-verified clinical content pending review |
 | **D — AskAI & RAG** | PASS WITH CONDITIONS | `/ask-v2`, PubMed adapter, hybrid retriever, 6 docs / 26 `REVIEW_REQUIRED` chunks, conflict handling | Staging Firestore creds & human clinical review pending |
 | **E — Student Intelligence** | COMPLETE (LOCAL) | M4 `performanceEngine.ts`, M5 `adaptiveEngine.ts`, wired to `Progress` & `Practice` | Gen 1 `quizResults` kept intentionally separate |

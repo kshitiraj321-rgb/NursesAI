@@ -166,6 +166,12 @@ function assertLegalClearance(item: ClinicalReviewItem): void {
       `Evidence legal clearance must be CLEARED before clinical approval or publication (current: ${item.evidence.legalClearance}).`
     );
   }
+  if (item.question?.legalClearance && item.question.legalClearance !== "CLEARED") {
+    throw new ReviewWorkflowError(
+      "LEGAL_CLEARANCE_REQUIRED",
+      `Question legal clearance must be CLEARED before clinical approval or publication (current: ${item.question.legalClearance}).`
+    );
+  }
 }
 
 function buildScopedIdempotencyKey(

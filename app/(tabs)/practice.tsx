@@ -246,8 +246,15 @@ export default function PracticeScreen() {
         </View>
       </View>
 
-      {/* Global Progress Dashboard Entry */}
-      <View className="mb-6">
+      {/* Global Progress Dashboard & Timed Mock Exam Entry */}
+      <View className="mb-6 gap-3">
+        <View className="bg-[#16212B] border border-[#4EDEA3]/40 rounded-xl overflow-hidden">
+          <PrimaryButton
+            label="⏱ Timed NORCET Mock Exam Simulator →"
+            variant="emerald"
+            onPress={() => router.push("/mock-exam" as any)}
+          />
+        </View>
         <View className="bg-surface dark:bg-slate-800 border border-border-subtle dark:border-slate-700 rounded-xl overflow-hidden">
           <PrimaryButton 
             label="📊 View Global Progress Dashboard →"

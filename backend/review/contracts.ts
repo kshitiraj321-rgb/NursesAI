@@ -74,6 +74,7 @@ export interface ReviewQuestionPreview {
   cognitiveLevel?: string;
   questionFormat?: string;
   origin: "AI_GENERATED" | "OFFICIAL_PYQ" | "HUMAN_AUTHORED";
+  legalClearance?: "CLEARED" | "PENDING" | "RESTRICTED";
 }
 
 export interface ReviewNote {
