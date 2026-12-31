@@ -7,6 +7,12 @@ import { createAskV2Route } from "./askai/askV2Handler.ts";
 import { retrieveHybrid } from "./rag/hybridRetriever.ts";
 import { createFileKnowledgeStore } from "./rag/knowledgeStore.ts";
 import { isolateRetrievedEvidence } from "./rag/documentPipeline.ts";
+import { createClinicalReviewService } from "./review/reviewService.ts";
+import { createReviewHandlers } from "./review/reviewHandler.ts";
+import {
+  buildReviewItemFromChunk,
+  createFileReviewStore,
+} from "./review/reviewStore.ts";
 import {
   createDistributedRateLimiter,
   createRateLimiter,
@@ -263,4 +269,37 @@ app.post(
   createAskV2Route(openai, getApprovedAskV2Context)
 );
 
-app.listen(3000, () => logger.info("server_listening", { port: 3000 }));
+// M3 — Human Clinical Review Workflow (RBAC-enforced, server-side claims only)
+const reviewStore = createFileReviewStore(
+  process.env.CLINICAL_REVIEW_STORE_PATH || "./data/rag/clinical-review-queue.json"
+);
+const reviewService = createClinicalReviewService(reviewStore);
+const reviewHandlers = createReviewHandlers(reviewService);
+
+// Seed review queue read-only from existing REVIEW_REQUIRED chunks (never auto-approves)
+// and await completion before accepting HTTP requests to avoid startup races.
+async function seedReviewQueue() {
+  for (const chunk of knowledgeStore.getAllChunks()) {
+    if (chunk.verificationStatus === "REVIEW_REQUIRED") {
+      try {
+        await reviewStore.seedItem(buildReviewItemFromChunk(chunk), "system-pubmed-ingestion");
+      } catch (err) {
+        logger.warn("review_queue_seed_failed", { chunkId: chunk.chunkId, err });
+      }
+    }
+  }
+}
+
+app.get("/review/queue", verifyToken, apiRateLimiter, reviewHandlers.listQueue);
+app.get("/review/items/:itemId", verifyToken, apiRateLimiter, reviewHandlers.getItemDetail);
+app.post("/review/items/:itemId/claim", verifyToken, apiRateLimiter, reviewHandlers.claimReview);
+app.post("/review/items/:itemId/notes", verifyToken, apiRateLimiter, reviewHandlers.addNote);
+app.post("/review/items/:itemId/revision", verifyToken, apiRateLimiter, reviewHandlers.requestRevision);
+app.post("/review/items/:itemId/resubmit", verifyToken, apiRateLimiter, reviewHandlers.resubmitForReview);
+app.post("/review/items/:itemId/reject", verifyToken, apiRateLimiter, reviewHandlers.rejectItem);
+app.post("/review/items/:itemId/approve", verifyToken, apiRateLimiter, reviewHandlers.approveItem);
+app.post("/review/items/:itemId/publish", verifyToken, apiRateLimiter, reviewHandlers.publishItem);
+
+seedReviewQueue().finally(() => {
+  app.listen(3000, () => logger.info("server_listening", { port: 3000 }));
+});
