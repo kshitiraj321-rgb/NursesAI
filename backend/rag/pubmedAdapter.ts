@@ -51,15 +51,35 @@ function parsePubMedXmlArticles(
       .join("\n\n");
 
     const pubYear = extractTag(block, "Year");
+    const journal = extractTag(block, "Title");
+    const doiMatch = block.match(/<ArticleId[^>]*IdType=["']doi["'][^>]*>([\s\S]*?)<\/ArticleId>/i);
+    const doi = doiMatch ? decodeXmlEntities(doiMatch[1].trim()) : undefined;
+    const authorMatches = block.match(/<Author[\s\S]*?<\/Author>/gi) || [];
+    const authors = authorMatches
+      .map((a) => `${extractTag(a, "ForeName")} ${extractTag(a, "LastName")}`.trim())
+      .filter(Boolean);
+
     if (!pmid || !title || !abstractText) continue;
+
+    const citationHeader = [
+      title,
+      authors.length > 0 ? `Authors: ${authors.join(", ")}` : "",
+      journal ? `Journal: ${journal}` : "",
+      doi ? `DOI: ${doi}` : "",
+      `PMID: ${pmid}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     docs.push({
       documentId: `pubmed_${pmid}`,
       sourceId: "SRC_NCBI_PUBMED",
       sourceUrl: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
-      organization: "National Library of Medicine (NIH) — PubMed",
+      organization: journal
+        ? `${journal} (indexed via NLM PubMed)`
+        : "National Library of Medicine (NIH) — PubMed",
       title,
-      text: `${title}\n\n${abstractText}`,
+      text: `${citationHeader}\n\n${abstractText}`,
       publicationDate: pubYear || undefined,
       retrievedAt,
       contentType: "abstract/pubmed",
@@ -129,6 +149,7 @@ export async function fetchPubMedArticles(
     timeoutMs?: number;
     maxRetries?: number;
     retryBaseDelayMs?: number;
+    apiEndpointOverride?: string;
   } = {}
 ): Promise<PubMedIngestionResult> {
   const retrievedAt = new Date().toISOString();
@@ -163,8 +184,9 @@ export async function fetchPubMedArticles(
   const timeoutMs = options.timeoutMs ?? 10_000;
   const maxRetries = options.maxRetries ?? 2;
   const retryBaseDelayMs = options.retryBaseDelayMs ?? 250;
+  const endpoint = (options.apiEndpointOverride ?? source.apiEndpoint).replace(/\/+$/, "");
 
-  const searchUrl = `${source.apiEndpoint}/esearch.fcgi?db=pubmed&retmode=json&retmax=${retmax}&term=${encodeURIComponent(trimmedTerm)}`;
+  const searchUrl = `${endpoint}/esearch.fcgi?db=pubmed&retmode=json&retmax=${retmax}&term=${encodeURIComponent(trimmedTerm)}`;
   const searchCheck = validateSourceUrl(searchUrl, source.allowedHosts);
   if (!searchCheck.allowed || !searchCheck.normalizedUrl) {
     return {
@@ -226,7 +248,7 @@ export async function fetchPubMedArticles(
       };
     }
 
-    const fetchUrl = `${source.apiEndpoint}/efetch.fcgi?db=pubmed&retmode=xml&id=${encodeURIComponent(idList.join(","))}`;
+    const fetchUrl = `${endpoint}/efetch.fcgi?db=pubmed&retmode=xml&id=${encodeURIComponent(idList.join(","))}`;
     const fetchCheck = validateSourceUrl(fetchUrl, source.allowedHosts);
     if (!fetchCheck.allowed || !fetchCheck.normalizedUrl) {
       return {
