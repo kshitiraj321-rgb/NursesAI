@@ -160,16 +160,22 @@ function pickAuthorRole(
 }
 
 function assertLegalClearance(item: ClinicalReviewItem): void {
+  if (!item.evidence && !item.question) {
+    throw new ReviewWorkflowError(
+      "LEGAL_CLEARANCE_REQUIRED",
+      "Item must carry evidence or question payload with CLEARED legalClearance before approval or publication."
+    );
+  }
   if (item.evidence && item.evidence.legalClearance !== "CLEARED") {
     throw new ReviewWorkflowError(
       "LEGAL_CLEARANCE_REQUIRED",
-      `Evidence legal clearance must be CLEARED before clinical approval or publication (current: ${item.evidence.legalClearance}).`
+      `Evidence legal clearance must be CLEARED before clinical approval or publication (current: ${String(item.evidence.legalClearance)}).`
     );
   }
-  if (item.question?.legalClearance && item.question.legalClearance !== "CLEARED") {
+  if (item.question && item.question.legalClearance !== "CLEARED") {
     throw new ReviewWorkflowError(
       "LEGAL_CLEARANCE_REQUIRED",
-      `Question legal clearance must be CLEARED before clinical approval or publication (current: ${item.question.legalClearance}).`
+      `Question legal clearance must be CLEARED before clinical approval or publication (current: ${String(item.question.legalClearance)}).`
     );
   }
 }

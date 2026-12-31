@@ -141,6 +141,7 @@ export function buildReviewItemFromQuestion(
       cognitiveLevel: c.cognitiveLevel,
       questionFormat: c.questionFormat,
       origin: "AI_GENERATED",
+      legalClearance: "PENDING",
     },
     hasConflict: false,
     notes: [],

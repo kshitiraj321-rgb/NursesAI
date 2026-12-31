@@ -334,26 +334,41 @@ export function restoreMockExamState(raw: string | null | undefined): MockExamSt
     if (
       !parsed ||
       typeof parsed.sessionId !== "string" ||
+      !parsed.sessionId.trim() ||
       typeof parsed.userId !== "string" ||
+      !parsed.userId.trim() ||
       typeof parsed.startedAtMs !== "number" ||
+      !Number.isFinite(parsed.startedAtMs) ||
       typeof parsed.durationMs !== "number" ||
+      !Number.isFinite(parsed.durationMs) ||
+      parsed.durationMs <= 0 ||
       !Array.isArray(parsed.questions) ||
+      parsed.questions.length === 0 ||
       typeof parsed.submitted !== "boolean"
     ) {
       return null;
     }
+    const maxIdx = parsed.questions.length - 1;
+    const rawIdx = typeof parsed.currentIndex === "number" && Number.isInteger(parsed.currentIndex)
+      ? parsed.currentIndex
+      : 0;
     return {
       sessionId: parsed.sessionId,
       userId: parsed.userId,
       startedAtMs: parsed.startedAtMs,
       durationMs: parsed.durationMs,
-      currentIndex: typeof parsed.currentIndex === "number" ? parsed.currentIndex : 0,
+      currentIndex: Math.max(0, Math.min(rawIdx, maxIdx)),
       questions: parsed.questions,
-      answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
+      answers: parsed.answers && typeof parsed.answers === "object" && !Array.isArray(parsed.answers)
+        ? parsed.answers
+        : {},
       markedForReview: Array.isArray(parsed.markedForReview) ? parsed.markedForReview : [],
       submitted: parsed.submitted,
       submissionReason: parsed.submissionReason,
-      submittedAtMs: parsed.submittedAtMs,
+      submittedAtMs:
+        typeof parsed.submittedAtMs === "number" && Number.isFinite(parsed.submittedAtMs)
+          ? parsed.submittedAtMs
+          : undefined,
     };
   } catch {
     return null;

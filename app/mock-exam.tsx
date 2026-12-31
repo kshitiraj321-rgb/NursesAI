@@ -41,6 +41,7 @@ export default function MockExamScreen() {
   const [questionCount, setQuestionCount] = useState<number>(10);
   const [examState, setExamState] = useState<MockExamState | null>(null);
   const [showPalette, setShowPalette] = useState(false);
+  const [showReviewList, setShowReviewList] = useState(false);
   const [tickNowMs, setTickNowMs] = useState<number>(0);
   const [recoveredNotice, setRecoveredNotice] = useState(false);
   const [persistedCount, setPersistedCount] = useState<number | null>(null);
@@ -57,8 +58,14 @@ export default function MockExamScreen() {
         if (!active) return;
         const restored = restoreMockExamState(raw);
         if (restored && restored.userId === userId && !restored.submitted) {
-          setExamState(restored);
-          setTickNowMs(Date.now());
+          const now = Date.now();
+          setTickNowMs(now);
+          if (getRemainingSeconds(restored, now) <= 0) {
+            // Expired while backgrounded/closed — finalize immediately
+            setExamState(submitMockExam(restored, "timeout", now));
+          } else {
+            setExamState(restored);
+          }
           setRecoveredNotice(true);
         }
       })
@@ -329,7 +336,12 @@ export default function MockExamScreen() {
           </Text>
         </View>
 
-        <View className="gap-2 mb-8">
+        <View className="gap-2 mb-5">
+          <PrimaryButton
+            label={showReviewList ? "Hide Answer Review" : "Review Answers & Explanations"}
+            variant="outline"
+            onPress={() => setShowReviewList((v) => !v)}
+          />
           <PrimaryButton
             label="View Progress & Intelligence →"
             variant="emerald"
@@ -341,9 +353,56 @@ export default function MockExamScreen() {
             onPress={() => {
               setExamState(null);
               setPersistedCount(null);
+              setShowReviewList(false);
             }}
           />
         </View>
+
+        {/* TD-MOCK-01: Post-submit answer-by-answer explanation review */}
+        {showReviewList && (
+          <View className="gap-3 mb-8">
+            {examState.questions.map((q, idx) => {
+              const sel = examState.answers[q.id];
+              const isRight = sel === q.correctOptionIndex;
+              const pLabel = deriveProvenanceLabel(q);
+              return (
+                <View
+                  key={q.id}
+                  className={`bg-[#16212B] rounded-2xl p-4 border ${
+                    sel === undefined
+                      ? "border-[#2A3F55]"
+                      : isRight
+                        ? "border-[#4EDEA3]/50"
+                        : "border-[#FFB4AB]/50"
+                  }`}
+                >
+                  <View className="flex-row items-center justify-between mb-1.5">
+                    <Text className="text-[#89CEFF] text-[10px] font-bold uppercase">
+                      Q{idx + 1} • {sel === undefined ? "Unanswered" : isRight ? "Correct" : "Incorrect"}
+                    </Text>
+                    <Pill label={pLabel.replace(/_/g, " ")} variant="info" size="sm" />
+                  </View>
+                  <Text className="text-[#D8E4F2] text-xs font-semibold leading-5 mb-2">
+                    {q.questionText}
+                  </Text>
+                  <Text className="text-[#94A3B8] text-[11px] mb-1">
+                    Your answer:{" "}
+                    {sel === undefined
+                      ? "None"
+                      : `${String.fromCharCode(65 + sel)}. ${q.options[sel] ?? "Invalid"}`}
+                  </Text>
+                  <Text className="text-[#4EDEA3] text-[11px] font-semibold mb-2">
+                    Correct: {String.fromCharCode(65 + q.correctOptionIndex)}.{" "}
+                    {q.options[q.correctOptionIndex]}
+                  </Text>
+                  <Text className="text-[#BBCABF] text-[11px] leading-4">
+                    Explanation: {q.explanation}
+                  </Text>
+                </View>
+              );
+            })}
+          </View>
+        )}
       </AppScreen>
     );
   }
