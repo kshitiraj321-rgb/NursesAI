@@ -1,11 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   listProfessionalModulesByCategory,
   type ProfessionalModule,
 } from "../../data/professional/cpdCatalog";
+import { useAuth } from "../../context/AuthContext";
 import { AppScreen } from "../../components/ui/AppScreen";
+import { AppHeader } from "../../components/ui/AppHeader";
 import { Pill } from "../../components/ui/Pill";
+
+const TOTAL_MODULES = listProfessionalModulesByCategory().length;
+
+function selfStudyKeyForUser(uid: string): string {
+  return `nurseai_cpd_self_study_${uid}`;
+}
 
 const CATEGORIES: ("ALL" | ProfessionalModule["category"])[] = [
   "ALL",
@@ -17,8 +26,40 @@ const CATEGORIES: ("ALL" | ProfessionalModule["category"])[] = [
 ];
 
 export default function ProfessionalHubScreen() {
+  const { uid } = useAuth();
+  const storageKey = selfStudyKeyForUser(uid || "guest");
   const [selectedCategory, setSelectedCategory] = useState<"ALL" | ProfessionalModule["category"]>("ALL");
   const [selectedModule, setSelectedModule] = useState<ProfessionalModule | null>(null);
+  const [reviewedIds, setReviewedIds] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    let active = true;
+    void AsyncStorage.getItem(storageKey)
+      .then((raw) => {
+        if (!active || !raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          setReviewedIds(parsed as Record<string, boolean>);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [storageKey]);
+
+  const toggleReviewed = useCallback(
+    (moduleId: string) => {
+      setReviewedIds((prev) => {
+        const next = { ...prev, [moduleId]: !prev[moduleId] };
+        void AsyncStorage.setItem(storageKey, JSON.stringify(next)).catch(() => {});
+        return next;
+      });
+    },
+    [storageKey]
+  );
+
+  const reviewedCount = listProfessionalModulesByCategory().filter((m) => reviewedIds[m.id]).length;
 
   const modules =
     selectedCategory === "ALL"
@@ -27,6 +68,29 @@ export default function ProfessionalHubScreen() {
 
   return (
     <AppScreen scrollable edges={["top", "bottom"]}>
+      <AppHeader
+        title="Working Nurse Hub"
+        subtitle="Personal Self-Study Log"
+        showBack
+      />
+
+      {/* Personal Self-Study Progress Banner */}
+      <View className="mb-4 bg-[#16212B] border border-[#1F3144] rounded-2xl p-4 flex-row items-center justify-between">
+        <View className="flex-1 mr-3">
+          <Text className="text-[#4EDEA3] text-[10px] font-bold uppercase tracking-wider mb-1 font-sans">
+            Personal Self-Study Log — Unaccredited Drafts (Not Statutory CNE/CPD)
+          </Text>
+          <Text className="text-[#D8E4F2] text-sm font-bold font-sans">
+            {reviewedCount} / {TOTAL_MODULES} reviewed
+          </Text>
+        </View>
+        <Pill
+          label={`${reviewedCount}/${TOTAL_MODULES}`}
+          variant={reviewedCount === TOTAL_MODULES ? "success" : "info"}
+          size="sm"
+        />
+      </View>
+
       {/* Governance Notice */}
       <View
         className="mb-5 bg-[#241A09] border border-[#D97706] rounded-2xl p-4"
@@ -82,28 +146,52 @@ export default function ProfessionalHubScreen() {
       <View className="gap-3 mb-5">
         {modules.map((mod) => {
           const isSelected = selectedModule?.id === mod.id;
+          const isReviewed = Boolean(reviewedIds[mod.id]);
           return (
             <TouchableOpacity
               key={mod.id}
               onPress={() => setSelectedModule(mod)}
               accessibilityRole="button"
-              accessibilityLabel={`Open details for ${mod.title}`}
+              accessibilityLabel={`Open details for ${mod.title}${isReviewed ? ", marked reviewed" : ""}`}
               className={`bg-[#16212B] rounded-2xl p-4 border ${
                 isSelected ? "border-[#4EDEA3]" : "border-[#1F3144]"
               }`}
             >
               <View className="flex-row items-center justify-between mb-1.5">
-                <Text className="text-[#89CEFF] text-[10px] font-bold uppercase tracking-wider">
+                <Text className="text-[#89CEFF] text-[10px] font-bold uppercase tracking-wider flex-1 mr-2">
                   {mod.category.replace(/_/g, " ")} • {mod.estimatedMinutes} min
                 </Text>
-                <Pill label="REVIEW REQUIRED" variant="warning" size="sm" />
+                <Pill
+                  label="REVIEW REQUIRED"
+                  variant="warning"
+                  size="sm"
+                />
               </View>
               <Text className="text-[#D8E4F2] text-sm font-bold mb-1 font-sans">
                 {mod.title}
               </Text>
-              <Text className="text-[#94A3B8] text-xs leading-5 font-sans">
+              <Text className="text-[#94A3B8] text-xs leading-5 font-sans mb-3">
                 {mod.summary}
               </Text>
+              <TouchableOpacity
+                onPress={() => toggleReviewed(mod.id)}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: isReviewed }}
+                accessibilityLabel={`Mark ${mod.title} as reviewed in personal self-study log`}
+                className={`self-start px-3 py-1.5 rounded-lg border ${
+                  isReviewed
+                    ? "bg-[#4EDEA3]/20 border-[#4EDEA3]"
+                    : "bg-[#09141E] border-[#2A3F55]"
+                }`}
+              >
+                <Text
+                  className={`text-[11px] font-bold ${
+                    isReviewed ? "text-[#4EDEA3]" : "text-[#D8E4F2]"
+                  }`}
+                >
+                  {isReviewed ? "✓ Reviewed (Self-Study)" : "Mark Reviewed"}
+                </Text>
+              </TouchableOpacity>
             </TouchableOpacity>
           );
         })}

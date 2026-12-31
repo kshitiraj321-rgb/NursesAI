@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { knowledgeRepository } from "../../data/knowledge/repository";
 import {
@@ -8,6 +9,9 @@ import {
   SectionHeader,
   AnimatedPressable,
 } from "../../components/ui";
+
+const LAST_TOPIC_KEY = "nurseai_learn_last_topic_id";
+const LAST_CONCEPT_KEY = "nurseai_learn_last_concept_id";
 
 /**
  * Learn Hub — SLICE 2 Redesign
@@ -18,28 +22,71 @@ import {
  */
 export default function LearnScreen() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [lastViewedTopicId, setLastViewedTopicId] = useState<string | null>(null);
+  const [lastViewedConceptId, setLastViewedConceptId] = useState<string | null>(null);
   const subjects = knowledgeRepository.getAllSubjects();
 
-  // Continue Learning — uses first available subject/topic/concept
-  const continueSubject = subjects.length > 0 ? subjects[0] : undefined;
+  useEffect(() => {
+    let active = true;
+    void Promise.all([
+      AsyncStorage.getItem(LAST_TOPIC_KEY),
+      AsyncStorage.getItem(LAST_CONCEPT_KEY),
+    ])
+      .then(([savedTopic, savedConcept]) => {
+        if (!active) return;
+        if (savedTopic) setLastViewedTopicId(savedTopic);
+        if (savedConcept) setLastViewedConceptId(savedConcept);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Continue Learning — uses persisted last-viewed topic/concept, falling back to [0]
+  const persistedTopic = lastViewedTopicId
+    ? knowledgeRepository.getTopicById(lastViewedTopicId)
+    : undefined;
+  const fallbackSubject = subjects.length > 0 ? subjects[0] : undefined;
+  const continueSubject = persistedTopic
+    ? knowledgeRepository.getSubjectById(persistedTopic.subjectId) ?? fallbackSubject
+    : fallbackSubject;
   const continueTopics = continueSubject
     ? knowledgeRepository.getTopicsForSubject(continueSubject.id)
     : [];
-  const continueTopic = continueTopics.length > 0 ? continueTopics[0] : undefined;
+  const continueTopic = persistedTopic ?? (continueTopics.length > 0 ? continueTopics[0] : undefined);
   const continueConcepts = continueTopic
     ? knowledgeRepository.getConceptsForTopic(continueTopic.id)
     : [];
-  const continueConcept = continueConcepts.length > 0 ? continueConcepts[0] : undefined;
+  const persistedConcept = lastViewedConceptId
+    ? continueConcepts.find((c) => c.id === lastViewedConceptId)
+    : undefined;
+  const continueConcept = persistedConcept ?? (continueConcepts.length > 0 ? continueConcepts[0] : undefined);
 
   const filteredSubjects = useMemo(() => {
     if (!searchQuery.trim()) return subjects;
     const q = searchQuery.toLowerCase();
-    return subjects.filter(
-      (s) =>
+    return subjects.filter((s) => {
+      const subjectMatches =
         s.displayName.toLowerCase().includes(q) ||
         s.name.toLowerCase().includes(q) ||
-        (s.description && s.description.toLowerCase().includes(q))
-    );
+        Boolean(s.description && s.description.toLowerCase().includes(q));
+      if (subjectMatches) return true;
+
+      const sTopics = knowledgeRepository.getTopicsForSubject(s.id);
+      return sTopics.some((t) => {
+        const topicMatches =
+          (t.displayName && t.displayName.toLowerCase().includes(q)) ||
+          t.name.toLowerCase().includes(q);
+        if (topicMatches) return true;
+        const tConcepts = knowledgeRepository.getConceptsForTopic(t.id);
+        return tConcepts.some(
+          (c) =>
+            c.title.toLowerCase().includes(q) ||
+            Boolean(c.content && c.content.toLowerCase().includes(q))
+        );
+      });
+    });
   }, [subjects, searchQuery]);
 
   const handleSelectSubject = (subjectId: string) => {
@@ -48,6 +95,10 @@ export default function LearnScreen() {
 
   const handleContinueLearning = () => {
     if (continueTopic && continueConcept) {
+      setLastViewedTopicId(continueTopic.id);
+      setLastViewedConceptId(continueConcept.id);
+      void AsyncStorage.setItem(LAST_TOPIC_KEY, continueTopic.id).catch(() => {});
+      void AsyncStorage.setItem(LAST_CONCEPT_KEY, continueConcept.id).catch(() => {});
       router.push({
         pathname: "/concept-detail",
         params: { topicId: continueTopic.id, conceptId: continueConcept.id },

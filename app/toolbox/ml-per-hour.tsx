@@ -17,6 +17,12 @@ export default function MLPerHourScreen() {
     setResult(res);
   };
 
+  const handleReset = () => {
+    setVolume("");
+    setTimeHours("");
+    setResult(null);
+  };
+
   return (
     <AppScreen scrollable edges={["top", "bottom"]}>
       {/* Header */}
@@ -45,6 +51,7 @@ export default function MLPerHourScreen() {
             keyboardType="numeric"
             value={volume}
             onChangeText={setVolume}
+            accessibilityLabel="Total infusion volume in milliliters"
           />
         </View>
 
@@ -59,23 +66,29 @@ export default function MLPerHourScreen() {
             keyboardType="numeric"
             value={timeHours}
             onChangeText={setTimeHours}
+            accessibilityLabel="Infusion time in hours"
           />
           <Text className="text-slate-500 dark:text-slate-400 text-xs mt-2 leading-5 font-sans">
             Tip: Enter decimals for partial hours (e.g. 0.5 = 30 min, 1.5 = 90 min).
           </Text>
         </View>
 
-        <View className="pt-3">
+        <View className="pt-3 gap-2">
           <PrimaryButton
             label="Calculate mL/hr Rate"
             onPress={handleCalculate}
+          />
+          <PrimaryButton
+            label="Reset"
+            variant="outline"
+            onPress={handleReset}
           />
         </View>
       </View>
 
       {/* Result Display */}
       {result && (
-        <View className="mb-6">
+        <View className="mb-6" accessibilityLiveRegion="polite">
           {!result.ok ? (
             <View className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 rounded-2xl p-4 shadow-sm">
               <Text className="text-rose-700 dark:text-rose-400 font-bold text-sm mb-1.5 font-sans">

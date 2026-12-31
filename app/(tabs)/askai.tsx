@@ -1,4 +1,5 @@
-import axios from "axios";
+import { Ionicons } from "@expo/vector-icons";
+import { isAxiosError } from "axios";
 import { useLocalSearchParams } from "expo-router";
 import {
   addDoc,
@@ -9,7 +10,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, Text, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Platform, Text, TouchableOpacity, View } from "react-native";
 import { auth, db } from "../../firebase";
 
 import AskAIHeader from "../../components/AskAI/AskAIHeader";
@@ -17,13 +18,35 @@ import ChatBubble from "../../components/AskAI/ChatBubble";
 import ChatBubbleV2 from "../../components/AskAI/ChatBubbleV2";
 import ChatInput from "../../components/AskAI/ChatInput";
 import TypingIndicator from "../../components/AskAI/TypingIndicator";
-import { searchPyq } from "../../data/pyq/repository";
 import { fetchAskAIV2 } from "../../utils/api/askaiV2";
-import { getApiUrl } from "../../utils/config";
 
-// CONTROLLED INTEGRATION FLAG: 
-// Set to true to test V2 locally. If V2 fails, it falls back to legacy /ask.
-const ENABLE_V2_ROUTING = true;
+const createMessageId = (suffix: string): string =>
+  `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${suffix}`;
+
+const getAskAIErrorMessage = (error: unknown): string => {
+  const status = isAxiosError(error)
+    ? error.response?.status
+    : (error as { response?: { status?: number }; statusCode?: number })?.response?.status ??
+      (error as { statusCode?: number })?.statusCode;
+  const code = isAxiosError(error)
+    ? error.code
+    : (error as { code?: string })?.code;
+  const rawMessage = error instanceof Error ? error.message.toLowerCase() : "";
+
+  if (status === 401 || status === 403) {
+    return "Authentication expired or access was denied. Please sign in again and retry.";
+  }
+  if (status === 429) {
+    return "Too many requests right now. Please wait a moment and tap Retry.";
+  }
+  if (code === "ECONNABORTED" || code === "ETIMEDOUT" || rawMessage.includes("timeout")) {
+    return "The request timed out while verifying clinical evidence. Please tap Retry.";
+  }
+  if (typeof status === "number" && status >= 500) {
+    return "The grounded AskAI service is temporarily unavailable. Please tap Retry in a moment.";
+  }
+  return "Unable to retrieve a verified response right now. Please tap Retry.";
+};
 
 const formatTime = (timestamp: any): string => {
   if (!timestamp) return "";
@@ -51,36 +74,57 @@ export default function AskAI() {
   const [selectedMode, setSelectedMode] = useState("summary");
   const [isTyping, setIsTyping] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [feedbackMap, setFeedbackMap] = useState<{ [key: string]: string }>({});
   const [showThanks, setShowThanks] = useState(false);
   const flatListRef = useRef<FlatList>(null);
   const intervalsRef = useRef<Set<ReturnType<typeof setInterval>>>(new Set());
+  const typewriterTargetsRef = useRef<Map<string, string>>(new Map());
   const isMountedRef = useRef(true);
   const feedbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { prompt } = useLocalSearchParams();
 
+  const clearTypewriterIntervals = useCallback((flushTargets = false) => {
+    intervalsRef.current.forEach((interval) => clearInterval(interval));
+    intervalsRef.current.clear();
+
+    if (flushTargets && typewriterTargetsRef.current.size > 0 && isMountedRef.current) {
+      const pending = new Map(typewriterTargetsRef.current);
+      typewriterTargetsRef.current.clear();
+      setMessages((prev) =>
+        prev.map((msg) => (pending.has(msg.id) ? { ...msg, content: pending.get(msg.id) } : msg))
+      );
+    } else {
+      typewriterTargetsRef.current.clear();
+    }
+  }, []);
+
   useEffect(() => {
     isMountedRef.current = true;
-    const intervals = intervalsRef.current;
     return () => {
       isMountedRef.current = false;
-      intervals.forEach((interval) => clearInterval(interval));
-      intervals.clear();
+      clearTypewriterIntervals(false);
       if (feedbackTimeoutRef.current) {
         clearTimeout(feedbackTimeoutRef.current);
         feedbackTimeoutRef.current = null;
       }
     };
-  }, []);
+  }, [clearTypewriterIntervals]);
+
+  useEffect(() => {
+    clearTypewriterIntervals(true);
+  }, [selectedMode, clearTypewriterIntervals]);
 
   const startTypewriter = useCallback((messageId: string, fullText: string) => {
     const safeText = typeof fullText === "string" ? fullText : String(fullText ?? "");
     let index = 0;
+    typewriterTargetsRef.current.set(messageId, safeText);
 
     const interval = setInterval(() => {
       if (!isMountedRef.current) {
         clearInterval(interval);
         intervalsRef.current.delete(interval);
+        typewriterTargetsRef.current.delete(messageId);
         return;
       }
 
@@ -93,19 +137,12 @@ export default function AskAI() {
       } else {
         clearInterval(interval);
         intervalsRef.current.delete(interval);
+        typewriterTargetsRef.current.delete(messageId);
       }
     }, 15);
 
     intervalsRef.current.add(interval);
   }, []);
-
-  const buildRetrievalContext = async (userQuery: string): Promise<string> => {
-    const hits = await searchPyq(userQuery);
-    const top = hits.slice(0, 5);
-    if (top.length === 0) return "";
-    const lines = top.map((h, i) => `${i + 1}. [${h.subject} > ${h.subCategory} > ${h.topic}] ${h.question}`);
-    return `\nUse these PYQ references if relevant:\n${lines.join("\n")}`;
-  };
 
   const handleFeedback = useCallback(async (messageId: string, type: string) => {
     try {
@@ -148,8 +185,8 @@ export default function AskAI() {
     if (!user) return;
 
     const userMessage = {
-      id: Date.now().toString(),
-      role: "user",
+      id: createMessageId("user"),
+      role: "user" as const,
       content: trimmed,
       mode: selectedMode,
     };
@@ -159,79 +196,40 @@ export default function AskAI() {
     setLoading(true);
     setIsTyping(true);
 
-    await addDoc(collection(db, "users", user.uid, "messages"), {
-      ...userMessage,
-      createdAt: serverTimestamp(),
-    });
-
     try {
-      const retrieval = await buildRetrievalContext(trimmed);
-      const enrichedMessage = { ...userMessage, content: `${trimmed}\n${retrieval}` };
-      const token = await user.getIdToken();
-      if (!token) throw new Error("Auth token missing");
+      await addDoc(collection(db, "users", user.uid, "messages"), {
+        ...userMessage,
+        createdAt: serverTimestamp(),
+      });
 
-      let v2Success = false;
+      const apiMessages = messages.filter(
+        (m) => !m.isError && (!m.mode || m.mode === selectedMode)
+      );
+      const structuredResult = await fetchAskAIV2([...apiMessages, userMessage], selectedMode);
+      const fullText = structuredResult.content;
 
-      if (ENABLE_V2_ROUTING) {
-        try {
-          const apiMessages = messages.filter((m) => m.mode === selectedMode);
-          const structuredResult = await fetchAskAIV2([...apiMessages, userMessage], selectedMode);
-          const fullText = structuredResult.content;
+      const aiMessage = {
+        ...structuredResult,
+        content: "", // reset for typewriter
+      };
 
-          const aiMessage = {
-            ...structuredResult,
-            content: "", // reset for typewriter
-          };
-
-          if (isMountedRef.current) {
-            setMessages((prev) => [...prev, aiMessage]);
-            startTypewriter(aiMessage.id, fullText);
-          }
-
-          await addDoc(collection(db, "users", user.uid, "messages"), {
-            ...structuredResult,
-            createdAt: serverTimestamp(),
-          });
-
-          v2Success = true;
-        } catch (v2Error) {
-          console.log("AskAI V2 failed, falling back to legacy /ask:", v2Error);
-        }
+      if (isMountedRef.current) {
+        setMessages((prev) => [...prev, aiMessage]);
+        startTypewriter(aiMessage.id, fullText);
       }
 
-      if (!v2Success) {
-        // LEGACY PATH (Fallback or default)
-        const response = await axios.post(getApiUrl("/ask"), {
-          messages: [...messages, enrichedMessage],
-          mode: selectedMode,
-        }, { headers: { Authorization: `Bearer ${token}` } });
-
-        const fullText = typeof response.data.answer === "string" ? response.data.answer : String(response.data.answer ?? "");
-
-        const aiMessage = {
-          id: Date.now().toString() + "-ai",
-          role: "assistant",
-          content: "",
-          mode: selectedMode,
-        };
-
-        if (isMountedRef.current) {
-          setMessages((prev) => [...prev, aiMessage]);
-          startTypewriter(aiMessage.id, fullText);
-        }
-
-        await addDoc(collection(db, "users", user.uid, "messages"), {
-          ...aiMessage,
-          content: fullText,
-          createdAt: serverTimestamp(),
-        });
-      }
+      await addDoc(collection(db, "users", user.uid, "messages"), {
+        ...structuredResult,
+        createdAt: serverTimestamp(),
+      });
     } catch (error) {
-      console.log("AskAI error:", error);
+      console.log("AskAI V2 error:", error);
       const errorMsg = {
-        id: Date.now().toString() + "-error",
-        role: "assistant",
-        content: "Our AI service is currently taking a quick nap or experiencing high demand. Please try asking again in a moment!",
+        id: createMessageId("error"),
+        role: "assistant" as const,
+        isError: true,
+        retryPrompt: trimmed,
+        content: getAskAIErrorMessage(error),
         mode: selectedMode,
       };
       if (isMountedRef.current) {
@@ -245,28 +243,72 @@ export default function AskAI() {
     }
   }, [messages, selectedMode, startTypewriter]);
 
+  const handleRetryErrorMessage = useCallback(
+    (errorMessageId: string, retryPrompt: string) => {
+      setMessages((prev) => prev.filter((msg) => msg.id !== errorMessageId));
+      void sendMessage(retryPrompt, false);
+    },
+    [sendMessage]
+  );
+
   const askAI = useCallback(() => {
     void sendMessage(question, true);
   }, [question, sendMessage]);
+
+  const loadMessages = useCallback(async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    try {
+      const q = query(collection(db, "users", user.uid, "messages"), orderBy("createdAt", "asc"));
+      const snapshot = await getDocs(q);
+      const loaded = snapshot.docs.map((doc: any) => ({
+        ...doc.data(),
+        id: doc.id,
+      }));
+      if (isMountedRef.current) {
+        setLoadError(null);
+        setMessages(loaded);
+      }
+    } catch (error) {
+      console.log("Failed to load AskAI messages:", error);
+      if (isMountedRef.current) {
+        setLoadError("Unable to load your conversation history. Please try again.");
+      }
+    }
+  }, []);
+
+  const handleRetryLoadMessages = useCallback(() => {
+    setLoadError(null);
+    void loadMessages();
+  }, [loadMessages]);
 
   useEffect(() => {
     const user = auth.currentUser;
     if (!user) return;
 
     let active = true;
-    const loadMessages = async () => {
-      const q = query(collection(db, "users", user.uid, "messages"), orderBy("createdAt", "asc"));
-      const snapshot = await getDocs(q);
-      const loaded = snapshot.docs.map((doc: any) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
-      if (active) {
-        setMessages(loaded);
+    const fetchInitialMessages = async () => {
+      try {
+        const q = query(collection(db, "users", user.uid, "messages"), orderBy("createdAt", "asc"));
+        const snapshot = await getDocs(q);
+        const loaded = snapshot.docs.map((doc: any) => ({
+          ...doc.data(),
+          id: doc.id,
+        }));
+        if (active && isMountedRef.current) {
+          setLoadError(null);
+          setMessages(loaded);
+        }
+      } catch (error) {
+        console.log("Failed to load AskAI messages:", error);
+        if (active && isMountedRef.current) {
+          setLoadError("Unable to load your conversation history. Please try again.");
+        }
       }
     };
 
-    loadMessages();
+    void fetchInitialMessages();
     return () => {
       active = false;
     };
@@ -296,7 +338,38 @@ export default function AskAI() {
   const renderMessage = useCallback(
     ({ item, index }: any) => {
       const isSameSender = filteredMessages[index - 1]?.role === item.role;
-      
+
+      if (item.isError) {
+        return (
+          <View
+            accessibilityRole="alert"
+            accessibilityLiveRegion="assertive"
+            className="mb-2 mt-3 w-[95%] self-start rounded-2xl border border-accent-urgent/50 bg-accent-urgent/15 p-4"
+          >
+            <View className="flex-row items-center gap-2 mb-1.5">
+              <Ionicons name="alert-circle" size={18} color="#F87171" accessibilityElementsHidden />
+              <Text className="text-accent-urgent text-[12px] font-bold uppercase tracking-wider font-sans">
+                Response Error
+              </Text>
+            </View>
+            <Text className="text-text-primary text-[14px] leading-[21px] font-sans">
+              {item.content}
+            </Text>
+            {item.retryPrompt ? (
+              <TouchableOpacity
+                onPress={() => handleRetryErrorMessage(item.id, item.retryPrompt)}
+                accessibilityRole="button"
+                accessibilityLabel="Retry last question"
+                className="mt-3 self-start flex-row items-center gap-1.5 rounded-full border border-accent-urgent/60 bg-black/20 px-4 py-1.5"
+              >
+                <Ionicons name="refresh" size={14} color="#FCA5A5" accessibilityElementsHidden />
+                <Text className="text-[12px] font-bold text-text-primary font-sans">Retry</Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
+        );
+      }
+
       if (item.apiVersion === "v2") {
         return (
           <ChatBubbleV2
@@ -319,7 +392,7 @@ export default function AskAI() {
         />
       );
     },
-    [filteredMessages, feedbackMap, handleFeedback]
+    [filteredMessages, feedbackMap, handleFeedback, handleRetryErrorMessage]
   );
 
   const loadingText = selectedMode === "summary" 
@@ -337,11 +410,35 @@ export default function AskAI() {
       <View className="flex-1">
         <AskAIHeader selectedMode={selectedMode} setSelectedMode={setSelectedMode} />
 
+        {loadError && (
+          <View
+            accessibilityRole="alert"
+            className="mx-3 mt-36 mb-2 flex-row items-center justify-between rounded-xl border border-accent-urgent/50 bg-accent-urgent/15 px-3 py-2.5"
+          >
+            <View className="flex-row items-center gap-2 flex-1 pr-2">
+              <Ionicons name="alert-circle" size={18} color="#F87171" accessibilityElementsHidden />
+              <Text className="text-text-primary text-[12px] font-sans flex-1">{loadError}</Text>
+            </View>
+            <TouchableOpacity
+              onPress={handleRetryLoadMessages}
+              accessibilityRole="button"
+              accessibilityLabel="Retry loading conversation history"
+              className="rounded-full border border-accent-urgent/60 bg-black/20 px-3 py-1"
+            >
+              <Text className="text-[12px] font-bold text-text-primary font-sans">Retry</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
         <FlatList
           ref={flatListRef}
           data={filteredMessages}
-          keyExtractor={(item, index) => item.id || index.toString()}
-          contentContainerStyle={{ padding: 12, paddingTop: 140, paddingBottom: 40 }}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={{
+            padding: 12,
+            paddingTop: loadError ? 12 : 140,
+            paddingBottom: 40,
+          }}
           renderItem={renderMessage}
           initialNumToRender={15}
           maxToRenderPerBatch={10}

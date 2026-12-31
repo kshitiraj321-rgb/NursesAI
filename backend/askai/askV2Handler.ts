@@ -10,6 +10,35 @@ import type {
 
 const logger = createSafeLogger();
 
+const ALLOWED_MESSAGE_ROLES = new Set(["user", "assistant"]);
+const MAX_MESSAGE_LENGTH = 4000;
+const OPENAI_TIMEOUT_MS = 25_000;
+
+function validateClientMessages(messages: unknown): { ok: true } | { ok: false; error: string } {
+  if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    return { ok: false, error: "Messages missing" };
+  }
+  for (const msg of messages) {
+    if (!msg || typeof msg !== "object") {
+      return { ok: false, error: "Invalid message entry" };
+    }
+    const candidate = msg as { role?: unknown; content?: unknown };
+    if (typeof candidate.role !== "string" || !ALLOWED_MESSAGE_ROLES.has(candidate.role)) {
+      return { ok: false, error: "Invalid message role: only 'user' and 'assistant' are allowed" };
+    }
+    if (typeof candidate.content !== "string") {
+      return { ok: false, error: "Message content must be a string" };
+    }
+    if (candidate.content.length > MAX_MESSAGE_LENGTH) {
+      return {
+        ok: false,
+        error: `Message content exceeds maximum length of ${MAX_MESSAGE_LENGTH} characters`,
+      };
+    }
+  }
+  return { ok: true };
+}
+
 function hasEligibleClinicalEvidence(context: RetrievalResult[], now: Date = new Date()): boolean {
   return context.some((chunk) => isProvenanceEligible(chunk.provenance, now).eligible);
 }
@@ -47,10 +76,11 @@ export const createAskV2Route = (
   getRetrievalContext: (query: string) => RetrievalResult[] | RetrievalContextBundle = () => [] // Defaults to empty for live production route
 ) => async (req: any, res: any) => {
   try {
-    const { messages, mode } = req.body;
+    const { messages, mode } = req.body ?? {};
 
-    if (!messages || !Array.isArray(messages)) {
-      return res.status(400).json({ error: "Messages missing" });
+    const validation = validateClientMessages(messages);
+    if (!validation.ok) {
+      return res.status(400).json({ error: validation.error });
     }
 
     const cleanMessages = messages.filter((msg: any) => msg.content !== "Thinking...");
@@ -190,16 +220,19 @@ Rule: Do not invent missing sections. No unsupported facts. If verified retrieva
       }
     };
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4.1-mini",
-      temperature: 0.3,
-      max_tokens: maxTokens,
-      messages: [
-        { role: "system", content: systemPrompt },
-        ...cleanMessages.slice(-6)
-      ],
-      response_format: responseFormatSchema,
-    });
+    const response = await openai.chat.completions.create(
+      {
+        model: "gpt-4.1-mini",
+        temperature: 0.3,
+        max_tokens: maxTokens,
+        messages: [
+          { role: "system", content: systemPrompt },
+          ...cleanMessages.slice(-6)
+        ],
+        response_format: responseFormatSchema,
+      },
+      { timeout: OPENAI_TIMEOUT_MS }
+    );
 
     const finishReason = response.choices[0].finish_reason;
     const aiText = response.choices[0].message.content || "";
@@ -277,6 +310,11 @@ Rule: Do not invent missing sections. No unsupported facts. If verified retrieva
       currentContext.length === 0 ||
       (parsed.citations.length > 0 && validCitations.length === 0);
 
+    const isSummaryOrFull = !mode || mode === "summary" || mode === "fullAnswer";
+    if (isSummaryOrFull && currentContext.length === 0 && completionStatus === "COMPLETE") {
+      completionStatus = "INSUFFICIENT_EVIDENCE";
+    }
+
     const envelope: ResponseEnvelope = {
       answer: parsed.answer,
       citations: validCitations,
@@ -285,7 +323,7 @@ Rule: Do not invent missing sections. No unsupported facts. If verified retrieva
       evidenceState: {
         isAiGenerated: true,
         missingEvidence,
-        safetyState: "SAFE"
+        safetyState: missingEvidence ? "UNSAFE" : "SAFE"
       },
       ...(hasConflict
         ? { conflict: { potentialConflict: true, conflictNote } }

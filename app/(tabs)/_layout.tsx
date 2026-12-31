@@ -4,12 +4,12 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { HapticTab } from "@/components/haptic-tab";
 
 /**
- * Tab Layout — SLICE 1 Light-First Design Foundation
+ * Tab Layout — Dark Obsidian & Clinical Mint Design Foundation
  *
  * Three Certified Pillars: Learn (book) · Practice (target) · Toolbox (stethoscope)
  *
- * Design: white tab bar, professional blue active state, muted inactive.
- * Matches the light-first clinical aesthetic established in SLICE 1.
+ * Design: obsidian slate tab bar (#0F1923), clinical mint active state (#4EDEA3),
+ * muted slate inactive (#94A3B8).
  */
 export default function TabLayout() {
   return (

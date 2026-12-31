@@ -2,12 +2,14 @@ import React from "react";
 import { View, Text, ScrollView, ActivityIndicator } from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import { practiceRepository } from "../../data/practice/repository";
+import { usePracticeStoreVersion } from "../../hooks/usePracticeStoreVersion";
 import { AppScreen } from "../../components/ui/AppScreen";
 import { AppHeader } from "../../components/ui/AppHeader";
 import { Pill } from "../../components/ui/Pill";
 
 export default function ProgressScreen() {
   const { uid: userId } = useAuth();
+  usePracticeStoreVersion();
 
   if (!userId) {
     return (
@@ -188,8 +190,8 @@ export default function ProgressScreen() {
               {snapshot.repeatedMistakes.length}
             </Text>
           </View>
-          <Text className="text-slate-400 dark:text-slate-500 text-[10px] mt-2">
-            Source boundary: {snapshot.sourceBoundary} (separate from legacy quizResults).
+          <Text className="text-slate-400 dark:text-slate-500 text-[10px] mt-2 leading-4">
+            Source boundary: {snapshot.sourceBoundary}. Legacy Gen 1 quiz sessions are tracked separately from Gen 2 Mastery.
           </Text>
         </View>
 

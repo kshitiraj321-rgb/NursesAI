@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "seed_cc_01_medical_surgical_nursing_cardiovascular",
+    "conceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+    "topicId": "topic_medical_surgical_nursing_cardiovascular",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Cardiovascular?",
+    "options": [
+      "Medical-Surgical Nursing",
+      "Fundamentals of Nursing",
+      "Obstetrics & Gynaecology",
+      "Pediatric Nursing"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Cardiovascular is a key clinical topic within Medical-Surgical Nursing. Key takeaways: Core concept in Medical-Surgical Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_02_fundamentals_of_nursing_infection_control",
+    "conceptId": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+    "topicId": "topic_fundamentals_of_nursing_infection_control",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Infection Control?",
+    "options": [
+      "CPR/BLS is a key clinical topic within Fundamentals of Nursing.",
+      "Infection Control is a key clinical topic within Fundamentals of Nursing.",
+      "Communication is a key clinical topic within Fundamentals of Nursing.",
+      "Antenatal is a key clinical topic within Obstetrics & Gynaecology."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source summary for Infection Control: Infection Control is a key clinical topic within Fundamentals of Nursing. Key takeaways: Core concept in Fundamentals of Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_fundamentals_of_nursing_infection_control_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_03_obstetrics_gynaecology_antenatal",
+    "conceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+    "topicId": "topic_obstetrics_gynaecology_antenatal",
+    "subjectId": "subj_obstetrics_gynaecology",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Antenatal?",
+    "options": [
+      "Pharmacology",
+      "Psychiatric Nursing",
+      "Obstetrics & Gynaecology",
+      "Nursing Management"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Antenatal is a key clinical topic within Obstetrics & Gynaecology. Key takeaways: Core concept in Obstetrics & Gynaecology; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_04_pediatric_nursing_growth_development",
+    "conceptId": "concept_topic_pediatric_nursing_growth_development_definition",
+    "topicId": "topic_pediatric_nursing_growth_development",
+    "subjectId": "subj_pediatric_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Growth Development?",
+    "options": [
+      "Endocrine Drugs is a key clinical topic within Pharmacology.",
+      "CVS Drugs is a key clinical topic within Pharmacology.",
+      "Calculations is a key clinical topic within Pharmacology.",
+      "Growth Development is a key clinical topic within Pediatric Nursing."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source summary for Growth Development: Growth Development is a key clinical topic within Pediatric Nursing. Key takeaways: Core concept in Pediatric Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_pediatric_nursing_growth_development_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_05_community_health_nursing_epidemiology",
+    "conceptId": "concept_topic_community_health_nursing_epidemiology_definition",
+    "topicId": "topic_community_health_nursing_epidemiology",
+    "subjectId": "subj_community_health_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Epidemiology?",
+    "options": [
+      "Community Health Nursing",
+      "Physiology",
+      "Nutrition",
+      "Microbiology"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Epidemiology is a key clinical topic within Community Health Nursing. Key takeaways: Core concept in Community Health Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_community_health_nursing_epidemiology_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_06_pharmacology_emergency_drugs",
+    "conceptId": "concept_topic_pharmacology_emergency_drugs_definition",
+    "topicId": "topic_pharmacology_emergency_drugs",
+    "subjectId": "subj_pharmacology",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Emergency Drugs?",
+    "options": [
+      "CNS is a key clinical topic within Anatomy.",
+      "Emergency Drugs is a key clinical topic within Pharmacology.",
+      "CVS is a key clinical topic within Anatomy.",
+      "Respiratory is a key clinical topic within Anatomy."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source summary for Emergency Drugs: Emergency Drugs is a key clinical topic within Pharmacology. Key takeaways: Core concept in Pharmacology; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_pharmacology_emergency_drugs_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_07_psychiatric_nursing_disorders",
+    "conceptId": "concept_topic_psychiatric_nursing_disorders_definition",
+    "topicId": "topic_psychiatric_nursing_disorders",
+    "subjectId": "subj_psychiatric_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Disorders?",
+    "options": [
+      "Medical-Surgical Nursing",
+      "Fundamentals of Nursing",
+      "Psychiatric Nursing",
+      "Obstetrics & Gynaecology"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Disorders is a key clinical topic within Psychiatric Nursing. Key takeaways: Core concept in Psychiatric Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_psychiatric_nursing_disorders_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_08_nursing_management_leadership",
+    "conceptId": "concept_topic_nursing_management_leadership_definition",
+    "topicId": "topic_nursing_management_leadership",
+    "subjectId": "subj_nursing_management",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Leadership?",
+    "options": [
+      "Infections is a key clinical topic within Microbiology.",
+      "Reasoning is a key clinical topic within General Aptitude.",
+      "Quant is a key clinical topic within General Aptitude.",
+      "Leadership is a key clinical topic within Nursing Management."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source summary for Leadership: Leadership is a key clinical topic within Nursing Management. Key takeaways: Core concept in Nursing Management; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_nursing_management_leadership_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_09_anatomy_bones",
+    "conceptId": "concept_topic_anatomy_bones_definition",
+    "topicId": "topic_anatomy_bones",
+    "subjectId": "subj_anatomy",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Bones?",
+    "options": [
+      "Anatomy",
+      "Community Health Nursing",
+      "Pharmacology",
+      "Psychiatric Nursing"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Bones is a key clinical topic within Anatomy. Key takeaways: Core concept in Anatomy; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_anatomy_bones_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_10_physiology_blood",
+    "conceptId": "concept_topic_physiology_blood_definition",
+    "topicId": "topic_physiology_blood",
+    "subjectId": "subj_physiology",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Blood?",
+    "options": [
+      "Vital Signs is a key clinical topic within Fundamentals of Nursing.",
+      "Blood is a key clinical topic within Physiology.",
+      "CPR/BLS is a key clinical topic within Fundamentals of Nursing.",
+      "Communication is a key clinical topic within Fundamentals of Nursing."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source summary for Blood: Blood is a key clinical topic within Physiology. Key takeaways: Core concept in Physiology; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_physiology_blood_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_11_nutrition_vitamins",
+    "conceptId": "concept_topic_nutrition_vitamins_definition",
+    "topicId": "topic_nutrition_vitamins",
+    "subjectId": "subj_nutrition",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Vitamins?",
+    "options": [
+      "Anatomy",
+      "Physiology",
+      "Nutrition",
+      "Microbiology"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Vitamins is a key clinical topic within Nutrition. Key takeaways: Core concept in Nutrition; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_nutrition_vitamins_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_12_microbiology_organisms",
+    "conceptId": "concept_topic_microbiology_organisms_definition",
+    "topicId": "topic_microbiology_organisms",
+    "subjectId": "subj_microbiology",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Organisms?",
+    "options": [
+      "Demography is a key clinical topic within Community Health Nursing.",
+      "Emergency Drugs is a key clinical topic within Pharmacology.",
+      "Antibiotics is a key clinical topic within Pharmacology.",
+      "Organisms is a key clinical topic within Microbiology."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source summary for Organisms: Organisms is a key clinical topic within Microbiology. Key takeaways: Core concept in Microbiology; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_microbiology_organisms_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_13_general_aptitude_reasoning",
+    "conceptId": "concept_topic_general_aptitude_reasoning_definition",
+    "topicId": "topic_general_aptitude_reasoning",
+    "subjectId": "subj_general_aptitude",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Reasoning?",
+    "options": [
+      "General Aptitude",
+      "Medical-Surgical Nursing",
+      "Fundamentals of Nursing",
+      "Obstetrics & Gynaecology"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Reasoning is a key clinical topic within General Aptitude. Key takeaways: Core concept in General Aptitude; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_general_aptitude_reasoning_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_14_medical_surgical_nursing_respiratory",
+    "conceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+    "topicId": "topic_medical_surgical_nursing_respiratory",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Respiratory?",
+    "options": [
+      "Statistics is a key clinical topic within Nursing Management.",
+      "Respiratory is a key clinical topic within Medical-Surgical Nursing.",
+      "Bones is a key clinical topic within Anatomy.",
+      "CNS is a key clinical topic within Anatomy."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source summary for Respiratory: Respiratory is a key clinical topic within Medical-Surgical Nursing. Key takeaways: Core concept in Medical-Surgical Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_medical_surgical_nursing_respiratory_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_15_fundamentals_of_nursing_nursing_procedures",
+    "conceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+    "topicId": "topic_fundamentals_of_nursing_nursing_procedures",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Nursing Procedures?",
+    "options": [
+      "Pediatric Nursing",
+      "Community Health Nursing",
+      "Fundamentals of Nursing",
+      "Pharmacology"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Nursing Procedures is a key clinical topic within Fundamentals of Nursing. Key takeaways: Core concept in Fundamentals of Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_16_obstetrics_gynaecology_labour",
+    "conceptId": "concept_topic_obstetrics_gynaecology_labour_definition",
+    "topicId": "topic_obstetrics_gynaecology_labour",
+    "subjectId": "subj_obstetrics_gynaecology",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Labour?",
+    "options": [
+      "Quant is a key clinical topic within General Aptitude.",
+      "GK is a key clinical topic within General Aptitude.",
+      "Current Affairs is a key clinical topic within General Aptitude.",
+      "Labour is a key clinical topic within Obstetrics & Gynaecology."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source summary for Labour: Labour is a key clinical topic within Obstetrics & Gynaecology. Key takeaways: Core concept in Obstetrics & Gynaecology; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_obstetrics_gynaecology_labour_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_17_pediatric_nursing_neonatal",
+    "conceptId": "concept_topic_pediatric_nursing_neonatal_definition",
+    "topicId": "topic_pediatric_nursing_neonatal",
+    "subjectId": "subj_pediatric_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Neonatal?",
+    "options": [
+      "Pediatric Nursing",
+      "Nursing Management",
+      "Anatomy",
+      "Physiology"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Neonatal is a key clinical topic within Pediatric Nursing. Key takeaways: Core concept in Pediatric Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_pediatric_nursing_neonatal_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_18_community_health_nursing_national_programs",
+    "conceptId": "concept_topic_community_health_nursing_national_programs_definition",
+    "topicId": "topic_community_health_nursing_national_programs",
+    "subjectId": "subj_community_health_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches National Programs?",
+    "options": [
+      "CPR/BLS is a key clinical topic within Fundamentals of Nursing.",
+      "National Programs is a key clinical topic within Community Health Nursing.",
+      "Communication is a key clinical topic within Fundamentals of Nursing.",
+      "Antenatal is a key clinical topic within Obstetrics & Gynaecology."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source summary for National Programs: National Programs is a key clinical topic within Community Health Nursing. Key takeaways: Core concept in Community Health Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_community_health_nursing_national_programs_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_19_pharmacology_antibiotics",
+    "conceptId": "concept_topic_pharmacology_antibiotics_definition",
+    "topicId": "topic_pharmacology_antibiotics",
+    "subjectId": "subj_pharmacology",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Antibiotics?",
+    "options": [
+      "Microbiology",
+      "General Aptitude",
+      "Pharmacology",
+      "Medical-Surgical Nursing"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Antibiotics is a key clinical topic within Pharmacology. Key takeaways: Core concept in Pharmacology; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_pharmacology_antibiotics_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_20_psychiatric_nursing_communication",
+    "conceptId": "concept_topic_psychiatric_nursing_communication_definition",
+    "topicId": "topic_psychiatric_nursing_communication",
+    "subjectId": "subj_psychiatric_nursing",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Communication?",
+    "options": [
+      "Antibiotics is a key clinical topic within Pharmacology.",
+      "Endocrine Drugs is a key clinical topic within Pharmacology.",
+      "CVS Drugs is a key clinical topic within Pharmacology.",
+      "Communication is a key clinical topic within Psychiatric Nursing."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source summary for Communication: Communication is a key clinical topic within Psychiatric Nursing. Key takeaways: Core concept in Psychiatric Nursing; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_psychiatric_nursing_communication_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_21_nursing_management_administration",
+    "conceptId": "concept_topic_nursing_management_administration_definition",
+    "topicId": "topic_nursing_management_administration",
+    "subjectId": "subj_nursing_management",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Administration?",
+    "options": [
+      "Nursing Management",
+      "Obstetrics & Gynaecology",
+      "Pediatric Nursing",
+      "Community Health Nursing"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Administration is a key clinical topic within Nursing Management. Key takeaways: Core concept in Nursing Management; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_nursing_management_administration_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_22_anatomy_cns",
+    "conceptId": "concept_topic_anatomy_cns_definition",
+    "topicId": "topic_anatomy_cns",
+    "subjectId": "subj_anatomy",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches CNS?",
+    "options": [
+      "CVS is a key clinical topic within Anatomy.",
+      "CNS is a key clinical topic within Anatomy.",
+      "Respiratory is a key clinical topic within Anatomy.",
+      "Abdomen is a key clinical topic within Anatomy."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source summary for CNS: CNS is a key clinical topic within Anatomy. Key takeaways: Core concept in Anatomy; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_anatomy_cns_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_23_physiology_renal",
+    "conceptId": "concept_topic_physiology_renal_definition",
+    "topicId": "topic_physiology_renal",
+    "subjectId": "subj_physiology",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which nursing subject covers Renal?",
+    "options": [
+      "Psychiatric Nursing",
+      "Nursing Management",
+      "Physiology",
+      "Anatomy"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Renal is a key clinical topic within Physiology. Key takeaways: Core concept in Physiology; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_physiology_renal_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_cc_24_nutrition_deficiency",
+    "conceptId": "concept_topic_nutrition_deficiency_definition",
+    "topicId": "topic_nutrition_deficiency",
+    "subjectId": "subj_nutrition",
+    "mode": "CONCEPT_CHECK",
+    "questionText": "Which concept summary matches Deficiency?",
+    "options": [
+      "Infections is a key clinical topic within Microbiology.",
+      "Reasoning is a key clinical topic within General Aptitude.",
+      "Quant is a key clinical topic within General Aptitude.",
+      "Deficiency is a key clinical topic within Nutrition."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source summary for Deficiency: Deficiency is a key clinical topic within Nutrition. Key takeaways: Core concept in Nutrition; Essential for NCLEX/NORCET assessment.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/concepts.json#concept_topic_nutrition_deficiency_definition",
+      "source": "NurseAI Knowledge Backbone Seed",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_01_curated_fon_abg_1",
+    "conceptId": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+    "topicId": "topic_fundamentals_of_nursing_infection_control",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_abg_analysis_curated-fon-abg-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches ABG Analysis (CURATED-FON-ABG-1)?",
+    "options": [
+      "Perform Allen's Test before drawing ABG from the radial artery to confirm ulnar collateral circulation.",
+      "If an advanced airway (Intubation) is in place, give 1 breath every 6 seconds (10 breaths/min) without pausing compressions.",
+      "Ensure oxygen is applied FIRST if O2 sat < 90%.",
+      "Elevate Head of Bed (HOB) to 30 degrees to promote venous drainage."
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Source mnemonic CURATED-FON-ABG-1 (ABG Analysis — curated-fon-abg-1): Perform Allen's Test before drawing ABG from the radial artery to confirm ulnar collateral circulation.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_abg_analysis_curated-fon-abg-1 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_abg_analysis to topic_fundamentals_of_nursing_infection_control)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_02_curated_fon_blood_1",
+    "conceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+    "topicId": "topic_fundamentals_of_nursing_nursing_procedures",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_blood_transfusion_curated-fon-blood-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches Blood Transfusion (CURATED-FON-BLOOD-1)?",
+    "options": [
+      "Elevate Head of Bed (HOB) to 30 degrees to promote venous drainage.",
+      "Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood.",
+      "Diet: Restrict Sodium, Potassium, Phosphorus, and Fluids.",
+      "Adrenaline can cause severe tissue necrosis if extravasated."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source mnemonic CURATED-FON-BLOOD-1 (Blood Transfusion — curated-fon-blood-1): Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_blood_transfusion_curated-fon-blood-1 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_blood_transfusion to topic_fundamentals_of_nursing_nursing_procedures)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_03_curated_fon_cpr_1",
+    "conceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+    "topicId": "topic_fundamentals_of_nursing_patient_safety",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_cpr_and_bls_curated-fon-cpr-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches CPR and BLS (CURATED-FON-CPR-1)?",
+    "options": [
+      "Adrenaline can cause severe tissue necrosis if extravasated.",
+      "Two RNs must independently verify Insulin and Heparin doses.",
+      "If an advanced airway (Intubation) is in place, give 1 breath every 6 seconds (10 breaths/min) without pausing compressions.",
+      "Assess apical pulse for 1 full minute before administration."
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Source mnemonic CURATED-FON-CPR-1 (CPR and BLS — curated-fon-cpr-1): If an advanced airway (Intubation) is in place, give 1 breath every 6 seconds (10 breaths/min) without pausing compressions.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_cpr_and_bls_curated-fon-cpr-1 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_cpr_and_bls to topic_fundamentals_of_nursing_patient_safety)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_04_curated_msn_mi_1",
+    "conceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+    "topicId": "topic_medical_surgical_nursing_neurology",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_myocardial_infarction_curated-msn-mi-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches Myocardial Infarction (CURATED-MSN-MI-1)?",
+    "options": [
+      "Assess apical pulse for 1 full minute before administration.",
+      "Perform Allen's Test before drawing ABG from the radial artery to confirm ulnar collateral circulation.",
+      "Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood.",
+      "Ensure oxygen is applied FIRST if O2 sat < 90%."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source mnemonic CURATED-MSN-MI-1 (Myocardial Infarction — curated-msn-mi-1): Ensure oxygen is applied FIRST if O2 sat < 90%.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_myocardial_infarction_curated-msn-mi-1 (remapped from orphaned mnemonic topicId=topic_medical_surgical_nursing_myocardial_infarction to topic_medical_surgical_nursing_neurology)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_05_curated_msn_icp_1",
+    "conceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+    "topicId": "topic_medical_surgical_nursing_endocrine",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_increased_icp_curated-msn-icp-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches Increased ICP (CURATED-MSN-ICP-1)?",
+    "options": [
+      "Elevate Head of Bed (HOB) to 30 degrees to promote venous drainage.",
+      "Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood.",
+      "If an advanced airway (Intubation) is in place, give 1 breath every 6 seconds (10 breaths/min) without pausing compressions.",
+      "Ensure oxygen is applied FIRST if O2 sat < 90%."
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Source mnemonic CURATED-MSN-ICP-1 (Increased ICP — curated-msn-icp-1): Elevate Head of Bed (HOB) to 30 degrees to promote venous drainage.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_increased_icp_curated-msn-icp-1 (remapped from orphaned mnemonic topicId=topic_medical_surgical_nursing_increased_icp to topic_medical_surgical_nursing_endocrine)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_06_curated_msn_ckd_1",
+    "conceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+    "topicId": "topic_medical_surgical_nursing_gi",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_chronic_kidney_disease_curated-msn-ckd-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches Chronic Kidney Disease (CURATED-MSN-CKD-1)?",
+    "options": [
+      "Ensure oxygen is applied FIRST if O2 sat < 90%.",
+      "Diet: Restrict Sodium, Potassium, Phosphorus, and Fluids.",
+      "Elevate Head of Bed (HOB) to 30 degrees to promote venous drainage.",
+      "Adrenaline can cause severe tissue necrosis if extravasated."
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source mnemonic CURATED-MSN-CKD-1 (Chronic Kidney Disease — curated-msn-ckd-1): Diet: Restrict Sodium, Potassium, Phosphorus, and Fluids.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_chronic_kidney_disease_curated-msn-ckd-1 (remapped from orphaned mnemonic topicId=topic_medical_surgical_nursing_chronic_kidney_disease to topic_medical_surgical_nursing_gi)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_07_curated_pharm_emerg_1",
+    "conceptId": "concept_topic_pharmacology_emergency_drugs_definition",
+    "topicId": "topic_pharmacology_emergency_drugs",
+    "subjectId": "subj_pharmacology",
+    "mnemonicId": "mnem_topic_pharmacology_emergency_drugs_curated-pharm-emerg-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches Emergency Drugs (CURATED-PHARM-EMERG-1)?",
+    "options": [
+      "Diet: Restrict Sodium, Potassium, Phosphorus, and Fluids.",
+      "Two RNs must independently verify Insulin and Heparin doses.",
+      "Adrenaline can cause severe tissue necrosis if extravasated.",
+      "Assess apical pulse for 1 full minute before administration."
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Source mnemonic CURATED-PHARM-EMERG-1 (Emergency Drugs — curated-pharm-emerg-1): Adrenaline can cause severe tissue necrosis if extravasated.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_pharmacology_emergency_drugs_curated-pharm-emerg-1 (exact foreign-key match)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_08_curated_pharm_highalert_1",
+    "conceptId": "concept_topic_pharmacology_antibiotics_definition",
+    "topicId": "topic_pharmacology_antibiotics",
+    "subjectId": "subj_pharmacology",
+    "mnemonicId": "mnem_topic_pharmacology_high_alert_medications_curated-pharm-highalert-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches High-Alert Medications (CURATED-PHARM-HIGHALERT-1)?",
+    "options": [
+      "Assess apical pulse for 1 full minute before administration.",
+      "Perform Allen's Test before drawing ABG from the radial artery to confirm ulnar collateral circulation.",
+      "Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood.",
+      "Two RNs must independently verify Insulin and Heparin doses."
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source mnemonic CURATED-PHARM-HIGHALERT-1 (High-Alert Medications — curated-pharm-highalert-1): Two RNs must independently verify Insulin and Heparin doses.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_pharmacology_high_alert_medications_curated-pharm-highalert-1 (remapped from orphaned mnemonic topicId=topic_pharmacology_high_alert_medications to topic_pharmacology_antibiotics)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_09_curated_pharm_digoxin_1",
+    "conceptId": "concept_topic_pharmacology_endocrine_drugs_definition",
+    "topicId": "topic_pharmacology_endocrine_drugs",
+    "subjectId": "subj_pharmacology",
+    "mnemonicId": "mnem_topic_pharmacology_digoxin_toxicity_curated-pharm-digoxin-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which recall cue matches Digoxin Toxicity (CURATED-PHARM-DIGOXIN-1)?",
+    "options": [
+      "Assess apical pulse for 1 full minute before administration.",
+      "Perform Allen's Test before drawing ABG from the radial artery to confirm ulnar collateral circulation.",
+      "Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood.",
+      "If an advanced airway (Intubation) is in place, give 1 breath every 6 seconds (10 breaths/min) without pausing compressions."
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Source mnemonic CURATED-PHARM-DIGOXIN-1 (Digoxin Toxicity — curated-pharm-digoxin-1): Assess apical pulse for 1 full minute before administration.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_pharmacology_digoxin_toxicity_curated-pharm-digoxin-1 (remapped from orphaned mnemonic topicId=topic_pharmacology_digoxin_toxicity to topic_pharmacology_endocrine_drugs)",
+      "source": "quickLearnNotes.json",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_10_02_fundamentals_pdf_32",
+    "conceptId": "concept_topic_fundamentals_of_nursing_vital_signs_definition",
+    "topicId": "topic_fundamentals_of_nursing_vital_signs",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_vital_signs_02-fundamentals-pdf-32",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 02-FUNDAMENTALS-PDF-32?",
+    "options": [
+      "Heart Failure",
+      "Vital Signs",
+      "Shock",
+      "ABG Analysis"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source mnemonic 02-FUNDAMENTALS-PDF-32 is titled \"Vital Signs — 02-fundamentals-pdf-32\". Recorded hint: Nursing priority around assess: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_vital_signs_02-fundamentals-pdf-32 (exact foreign-key match)",
+      "source": "02_Fundamentals.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_11_01_medicalsurgical_pdf_23",
+    "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+    "topicId": "topic_medical_surgical_nursing_emergency",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_emergency_01-medicalsurgical-pdf-23",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which study hint is recorded for 01-MEDICALSURGICAL-PDF-23 (Emergency)?",
+    "options": [
+      "Two RNs must independently verify Insulin and Heparin doses.",
+      "Assess apical pulse for 1 full minute before administration.",
+      "Nursing priority around assess: apply standard protocol and patient safety checks.",
+      "Apply ABCs, reassess vitals, and document response to intervention."
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Source mnemonic 01-MEDICALSURGICAL-PDF-23: Eliminate distractors by matching the stem keyword to the most specific clinical cue. Hint: Nursing priority around assess: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_emergency_01-medicalsurgical-pdf-23 (exact foreign-key match)",
+      "source": "01_MedicalSurgical.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_12_01_medicalsurgical_pdf_170",
+    "conceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+    "topicId": "topic_medical_surgical_nursing_gi",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_gi_01-medicalsurgical-pdf-170",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 01-MEDICALSURGICAL-PDF-170?",
+    "options": [
+      "CPR and BLS",
+      "Myocardial Infarction",
+      "Increased ICP",
+      "GI"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source mnemonic 01-MEDICALSURGICAL-PDF-170 is titled \"GI — 01-medicalsurgical-pdf-170\". Recorded hint: Apply ABCs, reassess vitals, and document response to intervention.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_gi_01-medicalsurgical-pdf-170 (exact foreign-key match)",
+      "source": "01_MedicalSurgical.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_13_02_fundamentals_pdf_29",
+    "conceptId": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+    "topicId": "topic_fundamentals_of_nursing_infection_control",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_bathing_02-fundamentals-pdf-29",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which study hint is recorded for 02-FUNDAMENTALS-PDF-29 (Bathing)?",
+    "options": [
+      "Nursing priority around nurse: apply standard protocol and patient safety checks.",
+      "Assess apical pulse for 1 full minute before administration.",
+      "Apply ABCs, reassess vitals, and document response to intervention.",
+      "Nursing priority around assess: apply standard protocol and patient safety checks."
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Source mnemonic 02-FUNDAMENTALS-PDF-29: Eliminate distractors by matching the stem keyword to the most specific clinical cue. Hint: Nursing priority around nurse: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_bathing_02-fundamentals-pdf-29 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_bathing to topic_fundamentals_of_nursing_infection_control)",
+      "source": "02_Fundamentals.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_14_02_fundamentals_pdf_69",
+    "conceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+    "topicId": "topic_fundamentals_of_nursing_nursing_procedures",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_complications_02-fundamentals-pdf-69",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 02-FUNDAMENTALS-PDF-69?",
+    "options": [
+      "Emergency Drugs",
+      "Complications",
+      "High-Alert Medications",
+      "Digoxin Toxicity"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source mnemonic 02-FUNDAMENTALS-PDF-69 is titled \"Complications — 02-fundamentals-pdf-69\". Recorded hint: Nursing priority around position: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_complications_02-fundamentals-pdf-69 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_complications to topic_fundamentals_of_nursing_nursing_procedures)",
+      "source": "02_Fundamentals.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_15_02_fundamentals_pdf_28",
+    "conceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+    "topicId": "topic_fundamentals_of_nursing_patient_safety",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_hardware_02-fundamentals-pdf-28",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which study hint is recorded for 02-FUNDAMENTALS-PDF-28 (Hardware)?",
+    "options": [
+      "Nursing priority around administer: apply standard protocol and patient safety checks.",
+      "Nursing priority around safety: apply standard protocol and patient safety checks.",
+      "Nursing priority around monitor: apply standard protocol and patient safety checks.",
+      "Perform Allen's Test before drawing ABG from the radial artery to confirm ulnar collateral circulation."
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Source mnemonic 02-FUNDAMENTALS-PDF-28: Eliminate distractors by matching the stem keyword to the most specific clinical cue. Hint: Nursing priority around monitor: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_hardware_02-fundamentals-pdf-28 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_hardware to topic_fundamentals_of_nursing_patient_safety)",
+      "source": "02_Fundamentals.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_16_02_fundamentals_pdf_70",
+    "conceptId": "concept_topic_fundamentals_of_nursing_vital_signs_definition",
+    "topicId": "topic_fundamentals_of_nursing_vital_signs",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_iv_push_02-fundamentals-pdf-70",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 02-FUNDAMENTALS-PDF-70?",
+    "options": [
+      "Emergency",
+      "GI",
+      "Bathing",
+      "IV Push"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source mnemonic 02-FUNDAMENTALS-PDF-70 is titled \"IV Push — 02-fundamentals-pdf-70\". Recorded hint: Nursing priority around administer: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_iv_push_02-fundamentals-pdf-70 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_iv_push to topic_fundamentals_of_nursing_vital_signs)",
+      "source": "02_Fundamentals.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_17_02_fundamentals_pdf_6",
+    "conceptId": "concept_topic_fundamentals_of_nursing_cpr_bls_definition",
+    "topicId": "topic_fundamentals_of_nursing_cpr_bls",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_who_checklist_02-fundamentals-pdf-6",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which study hint is recorded for 02-FUNDAMENTALS-PDF-6 (WHO Checklist)?",
+    "options": [
+      "Nursing priority around safety: apply standard protocol and patient safety checks.",
+      "Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood.",
+      "If an advanced airway (Intubation) is in place, give 1 breath every 6 seconds (10 breaths/min) without pausing compressions.",
+      "Nursing priority around priority: apply standard protocol and patient safety checks."
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Source mnemonic 02-FUNDAMENTALS-PDF-6: This is a negative stem question; identify the outlier option after validating the true statements first. Hint: Nursing priority around safety: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_who_checklist_02-fundamentals-pdf-6 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_who_checklist to topic_fundamentals_of_nursing_cpr_bls)",
+      "source": "02_Fundamentals.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_18_01_medicalsurgical_pdf_16",
+    "conceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+    "topicId": "topic_medical_surgical_nursing_respiratory",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_atls_01-medicalsurgical-pdf-16",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 01-MEDICALSURGICAL-PDF-16?",
+    "options": [
+      "Hardware",
+      "ATLS",
+      "IV Push",
+      "WHO Checklist"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source mnemonic 01-MEDICALSURGICAL-PDF-16 is titled \"ATLS — 01-medicalsurgical-pdf-16\". Recorded hint: Nursing priority around priority: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_atls_01-medicalsurgical-pdf-16 (remapped from orphaned mnemonic topicId=topic_medical_surgical_nursing_atls to topic_medical_surgical_nursing_respiratory)",
+      "source": "01_MedicalSurgical.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_19_05_community_pdf_3",
+    "conceptId": "concept_topic_community_health_nursing_prevention_definition",
+    "topicId": "topic_community_health_nursing_prevention",
+    "subjectId": "subj_community_health_nursing",
+    "mnemonicId": "mnem_topic_community_health_nursing_uip_05-community-pdf-3",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which study hint is recorded for 05-COMMUNITY-PDF-3 (UIP)?",
+    "options": [
+      "Nursing priority around monitor: apply standard protocol and patient safety checks.",
+      "Nursing priority around administer: apply standard protocol and patient safety checks.",
+      "Apply ABCs, reassess vitals, and document response to intervention.",
+      "Nursing priority around safety: apply standard protocol and patient safety checks."
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Source mnemonic 05-COMMUNITY-PDF-3: This is a negative stem question; identify the outlier option after validating the true statements first. Hint: Apply ABCs, reassess vitals, and document response to intervention.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_community_health_nursing_uip_05-community-pdf-3 (remapped from orphaned mnemonic topicId=topic_community_health_nursing_uip to topic_community_health_nursing_prevention)",
+      "source": "05_Community.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_20_02_fundamentals_pdf_10",
+    "conceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+    "topicId": "topic_fundamentals_of_nursing_nursing_procedures",
+    "subjectId": "subj_fundamentals_of_nursing",
+    "mnemonicId": "mnem_topic_fundamentals_of_nursing_hand_hygiene_02-fundamentals-pdf-10",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 02-FUNDAMENTALS-PDF-10?",
+    "options": [
+      "UIP",
+      "G20",
+      "Electrolytes",
+      "Hand Hygiene"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source mnemonic 02-FUNDAMENTALS-PDF-10 is titled \"Hand Hygiene — 02-fundamentals-pdf-10\". Recorded hint: Apply ABCs, reassess vitals, and document response to intervention.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_fundamentals_of_nursing_hand_hygiene_02-fundamentals-pdf-10 (remapped from orphaned mnemonic topicId=topic_fundamentals_of_nursing_hand_hygiene to topic_fundamentals_of_nursing_nursing_procedures)",
+      "source": "02_Fundamentals.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_21_07_gk_pdf_1",
+    "conceptId": "concept_topic_general_aptitude_reasoning_definition",
+    "topicId": "topic_general_aptitude_reasoning",
+    "subjectId": "subj_general_aptitude",
+    "mnemonicId": "mnem_topic_general_aptitude_g20_07-gk-pdf-1",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which study hint is recorded for 07-GK-PDF-1 (G20)?",
+    "options": [
+      "Apply ABCs, reassess vitals, and document response to intervention.",
+      "Nursing priority around safety: apply standard protocol and patient safety checks.",
+      "Perform Allen's Test before drawing ABG from the radial artery to confirm ulnar collateral circulation.",
+      "Use ONLY 0.9% Normal Saline (NS) to flush or hang with blood."
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Source mnemonic 07-GK-PDF-1: This is a negative stem question; identify the outlier option after validating the true statements first. Hint: Apply ABCs, reassess vitals, and document response to intervention.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_general_aptitude_g20_07-gk-pdf-1 (remapped from orphaned mnemonic topicId=topic_general_aptitude_g20 to topic_general_aptitude_reasoning)",
+      "source": "07_GK.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_22_01_medicalsurgical_pdf_14",
+    "conceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+    "topicId": "topic_medical_surgical_nursing_gi",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_electrolytes_01-medicalsurgical-pdf-14",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 01-MEDICALSURGICAL-PDF-14?",
+    "options": [
+      "Heart Failure",
+      "Electrolytes",
+      "Shock",
+      "ABG Analysis"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Source mnemonic 01-MEDICALSURGICAL-PDF-14 is titled \"Electrolytes — 01-medicalsurgical-pdf-14\". Recorded hint: Apply ABCs, reassess vitals, and document response to intervention.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_electrolytes_01-medicalsurgical-pdf-14 (remapped from orphaned mnemonic topicId=topic_medical_surgical_nursing_electrolytes to topic_medical_surgical_nursing_gi)",
+      "source": "01_MedicalSurgical.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_23_01_medicalsurgical_pdf_2",
+    "conceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+    "topicId": "topic_medical_surgical_nursing_emergency",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_heart_failure_01-medicalsurgical-pdf-2",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which study hint is recorded for 01-MEDICALSURGICAL-PDF-2 (Heart Failure)?",
+    "options": [
+      "Ensure oxygen is applied FIRST if O2 sat < 90%.",
+      "Elevate Head of Bed (HOB) to 30 degrees to promote venous drainage.",
+      "Nursing priority around position: apply standard protocol and patient safety checks.",
+      "Diet: Restrict Sodium, Potassium, Phosphorus, and Fluids."
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Source mnemonic 01-MEDICALSURGICAL-PDF-2: This is a negative stem question; identify the outlier option after validating the true statements first. Hint: Nursing priority around position: apply standard protocol and patient safety checks.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_heart_failure_01-medicalsurgical-pdf-2 (remapped from orphaned mnemonic topicId=topic_medical_surgical_nursing_heart_failure to topic_medical_surgical_nursing_emergency)",
+      "source": "01_MedicalSurgical.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  },
+  {
+    "id": "seed_mr_24_01_medicalsurgical_pdf_3",
+    "conceptId": "concept_topic_medical_surgical_nursing_oncology_definition",
+    "topicId": "topic_medical_surgical_nursing_oncology",
+    "subjectId": "subj_medical_surgical_nursing",
+    "mnemonicId": "mnem_topic_medical_surgical_nursing_shock_01-medicalsurgical-pdf-3",
+    "mode": "MNEMONIC_RECALL",
+    "questionText": "Which topic label corresponds to mnemonic 01-MEDICALSURGICAL-PDF-3?",
+    "options": [
+      "CPR and BLS",
+      "Myocardial Infarction",
+      "Increased ICP",
+      "Shock"
+    ],
+    "correctOptionIndex": 3,
+    "explanation": "Source mnemonic 01-MEDICALSURGICAL-PDF-3 is titled \"Shock — 01-medicalsurgical-pdf-3\". Recorded hint: Apply ABCs, reassess vitals, and document response to intervention.",
+    "meta": {
+      "verificationStatus": "REVIEW_REQUIRED",
+      "legalClearance": "PENDING",
+      "provenance": "data/knowledge/mnemonics.json#mnem_topic_medical_surgical_nursing_shock_01-medicalsurgical-pdf-3 (remapped from orphaned mnemonic topicId=topic_medical_surgical_nursing_shock to topic_medical_surgical_nursing_oncology)",
+      "source": "01_MedicalSurgical.pdf.pdf",
+      "version": 1,
+      "lastReviewedAt": "2026-12-31"
+    }
+  }
+]

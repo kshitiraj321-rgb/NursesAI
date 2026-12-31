@@ -48,6 +48,7 @@ export interface HomeScreenProps {
   testOverrides?: {
     intelligenceData?: Partial<IntelligenceData>;
     intelligenceLoading?: boolean;
+    intelligenceError?: string | null;
     masteryMetrics?: {
       mastered: number;
       improving: number;
@@ -85,7 +86,12 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
   }, [effectiveUser]);
 
   // ─── 2. REAL INTELLIGENCE CONTEXT BINDINGS ──────────────────────────────
-  const { data: realIntelligenceData, loading: realIntelligenceLoading } = useIntelligenceContext();
+  const {
+    data: realIntelligenceData,
+    loading: realIntelligenceLoading,
+    error: realIntelligenceError,
+    refresh: refreshIntelligence,
+  } = useIntelligenceContext();
 
   const intelligenceData = testOverrides?.intelligenceData
     ? { ...realIntelligenceData, ...testOverrides.intelligenceData }
@@ -95,8 +101,13 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
     ? testOverrides.intelligenceLoading
     : realIntelligenceLoading;
 
+  const intelligenceError = testOverrides?.intelligenceError !== undefined
+    ? testOverrides.intelligenceError
+    : realIntelligenceError;
+
   // ─── 3. AUTHORITATIVE STUDY STREAK (Firestore meta/retention) ───────────
   const [dbStreak, setDbStreak] = useState<number | null>(null);
+  const [streakError, setStreakError] = useState(false);
 
   useEffect(() => {
     if (!effectiveUser?.uid || testOverrides?.streak !== undefined) return;
@@ -107,6 +118,7 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
         const metaRef = doc(db, "users", effectiveUser.uid, "meta", "retention");
         const snap = await getDoc(metaRef);
         if (isMounted) {
+          setStreakError(false);
           if (snap.exists()) {
             const data = snap.data();
             const todayString = getTodayDateString();
@@ -120,7 +132,10 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
           }
         }
       } catch {
-        if (isMounted) setDbStreak(0);
+        if (isMounted) {
+          setDbStreak(null);
+          setStreakError(true);
+        }
       }
     };
 
@@ -324,6 +339,11 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
                   <Text style={styles.streakText}>Day {streak} Streak</Text>
                   <MaterialIcons name="local-fire-department" size={14} color={colors.warning} />
                 </View>
+              ) : streakError ? (
+                <View style={[styles.streakBadge, { backgroundColor: "rgba(251, 191, 36, 0.08)" }]}>
+                  <Text style={styles.streakText}>Streak unavailable</Text>
+                  <MaterialIcons name="cloud-off" size={13} color={colors.warning} />
+                </View>
               ) : (
                 <View style={[styles.streakBadge, { backgroundColor: "rgba(251, 191, 36, 0.08)" }]}>
                   <Text style={styles.streakText}>Day 1 • Start Streak</Text>
@@ -343,6 +363,24 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
             <MaterialIcons name="calendar-today" size={22} color={colors.onSurface} />
           </TouchableOpacity>
         </View>
+
+        {/* ─── INTELLIGENCE SYNC WARNING BANNER ─────────────────────────────── */}
+        {intelligenceError && (
+          <View style={styles.syncWarningBanner} accessibilityRole="alert">
+            <MaterialIcons name="warning-amber" size={16} color={colors.warning} />
+            <Text style={styles.syncWarningText} numberOfLines={2}>
+              Could not refresh analytics right now. Showing last available data.
+            </Text>
+            <TouchableOpacity
+              onPress={() => void refreshIntelligence()}
+              style={styles.syncRetryButton}
+              accessibilityRole="button"
+              accessibilityLabel="Retry refreshing analytics"
+            >
+              <Text style={styles.syncRetryText}>Retry</Text>
+            </TouchableOpacity>
+          </View>
+        )}
 
         {/* ─── 2. PRIMARY NEXT ACTION CARD (INTELLIGENCE-DRIVEN) ────────────── */}
         <View style={styles.heroCard}>
@@ -404,7 +442,7 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
           >
             <MaterialIcons name="play-arrow" size={20} color={colors.onPrimaryContainer} />
             <Text style={styles.primaryActionButtonText}>
-              {recommendedTopic ? "Resume Practice (6 min read)" : "Start Learning (5 min)"}
+              {recommendedTopic ? "Resume Practice Quiz" : "Start Learning (5 min)"}
             </Text>
           </TouchableOpacity>
         </View>
@@ -463,6 +501,44 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
               </View>
             </View>
           </View>
+        ) : mistakeError ? (
+          <View style={[styles.mistakeCard, { borderColor: "rgba(251, 191, 36, 0.35)" }]} accessibilityRole="alert">
+            <View style={styles.mistakeTopRow}>
+              <View style={[styles.mistakeIconBadge, { backgroundColor: "rgba(251, 191, 36, 0.14)" }]}>
+                <MaterialIcons name="warning-amber" size={20} color={colors.warning} />
+              </View>
+
+              <View style={styles.mistakeTextWrapper}>
+                <View style={styles.mistakeHeaderLine}>
+                  <Text style={styles.mistakeTitle}>Could not verify mistakes</Text>
+                  <View style={[styles.mistakePill, { backgroundColor: "rgba(251, 191, 36, 0.18)" }]}>
+                    <Text style={[styles.mistakePillText, { color: colors.warning }]}>Sync Issue</Text>
+                  </View>
+                </View>
+                <Text style={styles.mistakeSubtitle} numberOfLines={2}>
+                  Unable to sync mistake bank right now. Retry before assuming all clear.
+                </Text>
+              </View>
+            </View>
+
+            <View style={styles.mistakeBottomBar}>
+              <View style={styles.mistakeDecayInfo}>
+                <MaterialIcons name="cloud-off" size={15} color={colors.warning} />
+                <Text style={styles.mistakeDecayText}>Clinical Safeguard: Unverified</Text>
+              </View>
+
+              <TouchableOpacity
+                style={styles.mistakeReviewButton}
+                activeOpacity={0.8}
+                onPress={handleReviewMistakes}
+                accessibilityRole="button"
+                accessibilityLabel="Open mistake bank to retry sync"
+              >
+                <Text style={styles.mistakeReviewButtonText}>Retry</Text>
+                <MaterialIcons name="chevron-right" size={16} color={colors.primary} />
+              </TouchableOpacity>
+            </View>
+          </View>
         ) : (
           <View style={[styles.mistakeCard, { borderColor: "rgba(78, 222, 163, 0.25)" }]}>
             <View style={styles.mistakeTopRow}>
@@ -478,7 +554,7 @@ export default function HomeScreen({ user: propUser, onNavigateTab, testOverride
                   </View>
                 </View>
                 <Text style={styles.mistakeSubtitle} numberOfLines={1}>
-                  {mistakeError ? "Offline cache active • No pending weaknesses" : "No clinical errors pending review"}
+                  No clinical errors pending review
                 </Text>
               </View>
             </View>
@@ -920,6 +996,10 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
   avatarButton: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
     padding: 2,
   },
   avatarRing: {
@@ -1013,6 +1093,37 @@ const styles = StyleSheet.create({
     borderColor: colors.borderDefault,
   },
 
+  syncWarningBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: "rgba(251, 191, 36, 0.10)",
+    borderWidth: 1,
+    borderColor: "rgba(251, 191, 36, 0.35)",
+    borderRadius: radii.lg,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 12,
+  },
+  syncWarningText: {
+    flex: 1,
+    color: "#FDE68A",
+    fontSize: 12,
+    fontFamily: typography.fonts.bodyMedium,
+    lineHeight: 16,
+  },
+  syncRetryButton: {
+    minHeight: 36,
+    paddingHorizontal: 10,
+    justifyContent: "center",
+    borderRadius: radii.md,
+    backgroundColor: "rgba(251, 191, 36, 0.18)",
+  },
+  syncRetryText: {
+    color: colors.warning,
+    fontSize: 12,
+    fontFamily: typography.fonts.bodyBold,
+  },
   // ─── 2. Hero Action Card ────────────────────────────────────────────────
   heroCard: {
     backgroundColor: colors.surfaceContainer, // #16212B
@@ -1224,12 +1335,12 @@ const styles = StyleSheet.create({
     fontFamily: typography.fonts.bodyMedium,
   },
   mistakeReviewButton: {
-    minHeight: 38,
+    minHeight: 44,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: colors.surfaceContainerHigh,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 8,
     borderRadius: radii.md,
     gap: 3,
   },
@@ -1386,13 +1497,13 @@ const styles = StyleSheet.create({
     fontFamily: typography.fonts.bodyRegular,
   },
   focusTestButton: {
-    minHeight: 40,
+    minHeight: 44,
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     backgroundColor: colors.surfaceContainerHigh,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 8,
     borderRadius: radii.md,
   },
   focusTestButtonText: {

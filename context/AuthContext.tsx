@@ -99,8 +99,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     >
       {children}
       {loading && (
-        <View className="absolute inset-0 bg-slate-50 dark:bg-slate-900 justify-center items-center z-50 flex-1">
-          <ActivityIndicator size="large" color="#4F46E5" />
+        <View className="absolute inset-0 bg-[#09141E] justify-center items-center z-50 flex-1">
+          <ActivityIndicator size="large" color="#4EDEA3" />
         </View>
       )}
     </AuthContext.Provider>

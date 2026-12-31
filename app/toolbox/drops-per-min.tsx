@@ -24,6 +24,12 @@ export default function DropsPerMinScreen() {
     setResult(res);
   };
 
+  const handleReset = () => {
+    setRatePerHour("");
+    setDropFactor(20);
+    setResult(null);
+  };
+
   return (
     <AppScreen scrollable edges={["top", "bottom"]}>
       {/* Header */}
@@ -52,6 +58,7 @@ export default function DropsPerMinScreen() {
             keyboardType="numeric"
             value={ratePerHour}
             onChangeText={setRatePerHour}
+            accessibilityLabel="Infusion rate in milliliters per hour"
           />
         </View>
 
@@ -93,17 +100,22 @@ export default function DropsPerMinScreen() {
           </View>
         </View>
 
-        <View className="pt-3">
+        <View className="pt-3 gap-2">
           <PrimaryButton
             label="Calculate Drops/Min"
             onPress={handleCalculate}
+          />
+          <PrimaryButton
+            label="Reset"
+            variant="outline"
+            onPress={handleReset}
           />
         </View>
       </View>
 
       {/* Result Display */}
       {result && (
-        <View className="mb-6">
+        <View className="mb-6" accessibilityLiveRegion="polite">
           {!result.ok ? (
             <View className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 rounded-2xl p-4 shadow-sm">
               <Text className="text-rose-700 dark:text-rose-400 font-bold text-sm mb-1.5 font-sans">

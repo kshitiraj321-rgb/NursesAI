@@ -4,13 +4,21 @@
 
 | ID | Domain | Description | Priority | Status | Evidence / Next Action |
 |---|---|---|---|---|---|
-| `B-001` | B / E | Fix missing `subjectId` on `recordAttempt` in `app/practice-session.tsx` & add `isAdaptiveSession="true"` powered by M5 `selectAdaptiveQuestions` | P1 (Data Integrity) | **VERIFIED** | 23/23 Jest (300/300), 0 TS, 0 ESLint |
-| `B-002` | B / E | Make M5 Adaptive Study Plan recommendations actionable (direct concept/mode launch buttons) in `app/(tabs)/practice.tsx` | P1 (Core Journey) | **VERIFIED** | 23/23 Jest (300/300), 0 TS, 0 ESLint |
-| `B-003` | G / H | Add navigation entries in `app/settings.tsx` to Working Nurse CPD Hub and RBAC-gated Clinical Review Queue | P2 (Discoverability) | **VERIFIED** | 23/23 Jest (300/300), 0 TS, 0 ESLint |
-| `B-004` | B | Build full timed NORCET mock exam simulator mode with countdown timer, palette, mark-for-review, clear, manual/auto submit, recovery & subject/provenance breakdown | P2 (Feature) | **VERIFIED** | `data/practice/mockExamEngine.ts`, `app/mock-exam.tsx`, `__tests__/mock-exam-engine.test.ts` (24/24 Jest, 305/305) |
-| `B-005` | H | Migrate M3 Firestore audit/version arrays to subcollections before high-volume scale | P3 (Scale) | **READY** | Low urgency until staging enabled |
-| `B-006` | H | Add `legalClearance` field to `NORCET_QUESTION` review items & enforce on approve/publish | P3 (Governance) | **VERIFIED** | `backend/review/contracts.ts`, `reviewService.ts`, `__tests__/mock-exam-engine.test.ts` |
-| `B-007` | I | Add rendered RN component/E2E tests once `@testing-library/react-native` approved | P3 (Testing) | **BLOCKED** | Requires owner approval to install dependency |
-| `B-008` | H / I | Live staging Firestore & Java emulator security rules verification | P1 (External) | **BLOCKED** | Missing `FIREBASE_SERVICE_ACCOUNT`, `FIREBASE_PROJECT_ID`, and `java` |
-| `B-009` | I | Physical Android device validation via `adb` | P2 (External) | **BLOCKED** | `adb` / device absent |
-| `B-010` | H | Qualified human clinical review of 26 PubMed chunks, 227 questions, 6 CPD modules | P1 (Clinical) | **BLOCKED** | Requires qualified human reviewers |
+| `B-001` | B / E | Fix `subjectId` on `recordAttempt` & wire adaptive sessions | P1 | **VERIFIED** | 33/33 Jest (386/386), 0 TS |
+| `B-002` | B / E | Actionable M5 Adaptive Study Plan buttons in `practice.tsx` | P1 | **VERIFIED** | 33/33 Jest (386/386), 0 TS |
+| `B-003` | G / H | Settings links to CPD Hub & RBAC Clinical Review Queue | P2 | **VERIFIED** | 33/33 Jest (386/386), 0 TS |
+| `B-004` | B | Timed NORCET mock exam simulator + recovery + history + timing | P2 | **VERIFIED** | `mockExamEngine.ts`, `app/mock-exam.tsx` |
+| `B-005` | H | Migrate M3 audit/version arrays to subcollections + legacy backfill | P2 | **VERIFIED (LOCAL)** | `reviewStore.ts`, `backend-concurrency-and-migration.test.ts` |
+| `B-006` | H | Fail-closed `legalClearance` on review items | P2 | **VERIFIED** | `reviewService.ts`, `miaa2-security-and-mock-audit.test.ts` |
+| `TD-CONTENT-01` | B / C | Repair 161 orphaned `topicId`/`conceptId` mappings in 227-Q bank | P1 | **VERIFIED** | `QUESTION_MAPPING_AUDIT.json`, `question-bank-integrity.test.ts`, regenerated `NURSEAI_PATTERN_DATASET_PROFILE.json` |
+| `TD-CONTENT-02` | B / C | Populate `CONCEPT_CHECK` & `MNEMONIC_RECALL` modes (48 draft seeds) | P1 | **VERIFIED** | `modeSeeds.json` (24+24, `REVIEW_REQUIRED`/`PENDING`), `learning-modes.test.ts` |
+| `TD-RAG-LOCK-01` | D / H | Lockfile-serialized atomic `promoteChunk` in `knowledgeStore.ts` | P1 | **VERIFIED** | `knowledgeStore.ts`, `server.js`, `backend-concurrency-and-migration.test.ts` |
+| `TD-M3-TX-01` | H | Transactional `ftx.get(query)` reads for B-005 subcollections | P2 | **VERIFIED (LOCAL)** | `reviewStore.ts`, `backend-concurrency-and-migration.test.ts` |
+| `TD-HASH-01` | H | Strict 64-hex SHA-256 `contentHash` validation for new/ingested items | P2 | **VERIFIED** | `contracts.ts`, `reviewStore.ts`, `server.js` |
+| `TD-ASK-MIG-01` | D | Migrate `dailytopics.tsx` & `quiz.tsx` off legacy `/ask` to AskAI V2 | P1 | **VERIFIED** | `legacy-ask-migration.test.ts` (0 `/ask` calls remain) |
+| `TD-RELEASE-01` | I | Android blockedPermissions, `eas.json` staging profile, signing guide | P2 | **CONFIG READY** | `app.json`, `eas.json`, `docs/ANDROID_RELEASE_SIGNING_GUIDE.md` (owner keystore still needed) |
+| `B-007` | I | Rendered RN UI tests (`@testing-library/react-native`) | P3 | **BLOCKED** | Owner approval to install dependency |
+| `B-008` | H / I | Live staging Firestore & Java emulator security rules tests | P1 | **BLOCKED** | Missing staging credentials & `java` |
+| `B-009` | I | Physical Android device validation via `adb` | P2 | **BLOCKED** | `adb` / device absent |
+| `B-010` | H | Human clinical review (26 chunks, 227 Qs, 48 seeds, 6 CPD drafts) | P1 | **BLOCKED** | Requires qualified human reviewers |
+| `TD-M10-01` | I | Upstash Redis for multi-instance distributed rate limiting | P3 | **BLOCKED** | Missing Upstash credentials |

@@ -1,9 +1,10 @@
-import React, { useState, useRef } from "react";
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import React, { useState, useRef, useEffect } from "react";
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { practiceRepository } from "../data/practice/repository";
+import { usePracticeStoreVersion } from "../hooks/usePracticeStoreVersion";
 import { updateRetention, type RetentionState } from "../data/practice/retention";
 import { computeElapsedSeconds, generateAttemptId } from "../data/practice/attemptUtils";
 import { knowledgeRepository } from "../data/knowledge/repository";
@@ -32,17 +33,23 @@ export default function PracticeSessionScreen() {
   const router = useRouter();
 
   const { uid: userId } = useAuth();
+  // Subscribe to cache & hydration updates before computing session questions
+  usePracticeStoreVersion();
   const selectedMode = (mode as PracticeMode) || "MCQ";
+
+  const isHydrationGatedMode = isReviewSession === "true" || isAdaptiveSession === "true";
+  const hydrationState = userId ? practiceRepository.getHydrationState(userId) : null;
 
   // Query concept-anchored questions
   let sessionQuestions: PracticeQuestion[] = [];
   if (isAdaptiveSession === "true" && userId) {
-    sessionQuestions = practiceRepository
-      .selectAdaptiveSessionQuestions(userId, 10)
-      .map((entry) => entry.question);
+    if (hydrationState?.status === "HYDRATED") {
+      sessionQuestions = practiceRepository
+        .selectAdaptiveSessionQuestions(userId, 10)
+        .map((entry) => entry.question);
+    }
   } else if (isReviewSession === "true" && userId) {
-    const hydration = practiceRepository.getHydrationState(userId);
-    if (hydration.status === "HYDRATED") {
+    if (hydrationState?.status === "HYDRATED") {
       const dueConcepts = practiceRepository.getDueForReview(userId);
       for (const concept of dueConcepts) {
         const questions = practiceRepository.getQuestionsForConcept(concept.conceptId);
@@ -82,12 +89,52 @@ export default function PracticeSessionScreen() {
   const submittedQuestionIds = useRef<Set<string>>(new Set());
 
   // Clear any stale result from a prior session before beginning
-  React.useEffect(() => {
+  useEffect(() => {
     practiceRepository.clearLatestSessionResult();
     questionStartMsRef.current = Date.now();
   }, []);
 
   if (!userId) return <AuthRequiredState title="Practice Session" showBack />;
+
+  if (isHydrationGatedMode && (hydrationState?.status === "LOADING" || hydrationState?.status === "UNHYDRATED")) {
+    return (
+      <AppScreen edges={["top", "bottom"]}>
+        <View
+          className="flex-1 justify-center items-center px-4"
+          accessibilityRole="progressbar"
+          accessibilityLabel="Loading your practice history"
+        >
+          <ActivityIndicator size="large" color="#0F766E" />
+          <Text className="text-slate-500 dark:text-slate-400 mt-4 text-sm font-sans text-center">
+            Loading your mastery and review history...
+          </Text>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  if (isHydrationGatedMode && hydrationState?.status === "ERROR") {
+    return (
+      <AppScreen edges={["top", "bottom"]}>
+        <View className="flex-1 justify-center items-center px-4">
+          <View className="bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 p-6 rounded-2xl items-center w-full max-w-sm">
+            <Text className="text-rose-700 dark:text-rose-400 font-bold text-lg mb-2 text-center font-sans">
+              Data Unavailable
+            </Text>
+            <Text className="text-slate-600 dark:text-slate-400 text-sm mb-6 text-center leading-5 font-sans">
+              Could not load your practice history for this adaptive/review session. Please try again later.
+            </Text>
+            <View className="w-full">
+              <PrimaryButton
+                label="Return to Practice Hub"
+                onPress={() => router.replace("/(tabs)/practice" as any)}
+              />
+            </View>
+          </View>
+        </View>
+      </AppScreen>
+    );
+  }
 
   const currentQ = sessionQuestions[currentIndex];
   const topic = currentQ ? knowledgeRepository.getTopicById(currentQ.topicId) : undefined;
@@ -356,11 +403,21 @@ export default function PracticeSessionScreen() {
         title="AI Educational Explanation"
       >
         <ScrollView className="max-h-[500px]" showsVerticalScrollIndicator={false}>
-          {topic && (
+          {topic ? (
             <TeachMeView
               topic={topic}
               concept={knowledgeRepository.getConceptById(currentQ.conceptId)}
             />
+          ) : (
+            <View className="p-4 rounded-xl bg-surface dark:bg-slate-800 border border-border-subtle dark:border-slate-700">
+              <Text className="text-navy dark:text-white font-bold text-sm mb-1 font-sans">
+                Topic Explanation Unavailable
+              </Text>
+              <Text className="text-slate-500 dark:text-slate-400 text-xs leading-5 font-sans">
+                This question is not currently linked to a full study topic module (topic ID:{" "}
+                {currentQ.topicId || "unassigned"}). Use the explanation above or explore related subjects in Learn.
+              </Text>
+            </View>
           )}
         </ScrollView>
       </BottomSheet>

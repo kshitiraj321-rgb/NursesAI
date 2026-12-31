@@ -48,9 +48,28 @@ if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) 
 // Firestore/pgvector/Qdrant when approved).
 // Only CLEARED + PUBLISHED + CURRENT + non-expired chunks are ever returned
 // to AskAI V2 (`includeReviewRequired: false` strictly enforced).
-const knowledgeStore = createFileKnowledgeStore(
-  process.env.KNOWLEDGE_STORE_PATH || "./data/rag/knowledge-store.json"
-);
+const KNOWLEDGE_STORE_PATH =
+  process.env.KNOWLEDGE_STORE_PATH || "./data/rag/knowledge-store.json";
+const knowledgeStore = createFileKnowledgeStore(KNOWLEDGE_STORE_PATH);
+
+function promotePublishedChunk(item) {
+  if (!item || (item.itemType !== "KNOWLEDGE_CHUNK" && item.itemType !== "RAG_CHUNK")) {
+    return;
+  }
+  const chunkId = item.refId;
+  if (!chunkId) return;
+
+  try {
+    const promoted = knowledgeStore.promoteChunk(chunkId, "PUBLISHED");
+    if (!promoted) {
+      logger.warn("knowledge_chunk_promotion_not_found", { chunkId, itemId: item.itemId });
+      return;
+    }
+    logger.info("knowledge_chunk_promoted", { chunkId, itemId: item.itemId });
+  } catch (err) {
+    logger.error("knowledge_chunk_promotion_failed", { chunkId, itemId: item.itemId, err });
+  }
+}
 
 function getApprovedAskV2Context(query) {
   const response = retrieveHybrid(query, knowledgeStore.getAllChunks(), {
@@ -83,16 +102,19 @@ function getApprovedAskV2Context(query) {
 }
 
 if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+  let serviceAccount;
   try {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount)
-    });
-    logger.info("firebase_admin_initialized", { mode: "service_account" });
+    serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
   } catch (err) {
     logger.error("firebase_service_account_parse_failed", { err });
-    admin.initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || "nurseai-54b3b" });
+    throw new Error(
+      `FIREBASE_SERVICE_ACCOUNT is set but failed JSON.parse: ${err instanceof Error ? err.message : String(err)}`
+    );
   }
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount)
+  });
+  logger.info("firebase_admin_initialized", { mode: "service_account" });
 } else {
   admin.initializeApp({ projectId: process.env.FIREBASE_PROJECT_ID || "nurseai-54b3b" });
   logger.info("firebase_admin_initialized", { mode: "default_credentials" });
@@ -116,23 +138,84 @@ const verifyToken = async (req, res, next) => {
 };
 logger.info("server_initializing");
 
+const ALLOWED_MESSAGE_ROLES = new Set(["user", "assistant"]);
+const MAX_MESSAGE_LENGTH = 4000;
+
+function validateClientMessages(req, res, next) {
+  const { messages } = req.body ?? {};
+  if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    return res.status(400).json({ error: "Messages missing" });
+  }
+  for (const msg of messages) {
+    if (!msg || typeof msg !== "object") {
+      return res.status(400).json({ error: "Invalid message entry" });
+    }
+    if (typeof msg.role !== "string" || !ALLOWED_MESSAGE_ROLES.has(msg.role)) {
+      return res.status(400).json({
+        error: "Invalid message role: only 'user' and 'assistant' are allowed",
+      });
+    }
+    if (typeof msg.content !== "string") {
+      return res.status(400).json({ error: "Message content must be a string" });
+    }
+    if (msg.content.length > MAX_MESSAGE_LENGTH) {
+      return res.status(400).json({
+        error: `Message content exceeds maximum length of ${MAX_MESSAGE_LENGTH} characters`,
+      });
+    }
+  }
+  next();
+}
+
+const rawAllowedOrigins = process.env.CORS_ALLOWED_ORIGINS || "";
+const allowedOrigins = rawAllowedOrigins
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+const isProduction = process.env.NODE_ENV === "production";
+
+if (allowedOrigins.length === 0) {
+  if (isProduction) {
+    logger.warn("cors_no_allowlist_in_production", {
+      note: "Cross-origin browser requests denied until CORS_ALLOWED_ORIGINS is configured.",
+    });
+  } else {
+    logger.warn("cors_dev_fallback_enabled", {
+      note: "CORS_ALLOWED_ORIGINS unset in non-production; allowing origins for local dev.",
+    });
+  }
+}
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.length > 0) {
+      return callback(null, allowedOrigins.includes(origin));
+    }
+    if (isProduction) return callback(null, false);
+    return callback(null, true);
+  },
+};
+
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.use(cors(corsOptions));
+app.use(express.json({ limit: "64kb" }));
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (req.path === "/review" || req.path.startsWith("/review/")) {
+    res.setHeader("Cache-Control", "no-store");
+  }
+  next();
+});
 app.use(createRequestTimeout(30_000));
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
 });
 
-app.post("/ask", verifyToken, apiRateLimiter, async (req, res) => {
+app.post("/ask", verifyToken, apiRateLimiter, validateClientMessages, async (req, res) => {
   try {
     const { messages, mode } = req.body;
-
-    // ✅ Safety check
-    if (!messages || !Array.isArray(messages)) {
-      return res.status(400).json({ error: "Messages missing" });
-    }
 
     // ✅ Remove "Thinking..."
     const cleanMessages = messages.filter(
@@ -242,15 +325,18 @@ Rules:
 `;
     }
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4.1-mini",
-      temperature: 0.3,
-      max_tokens: 1500,
-      messages: [
-        { role: "system", content: systemPrompt },
-        ...cleanMessages.slice(-6)
-      ]
-    });
+    const response = await openai.chat.completions.create(
+      {
+        model: "gpt-4.1-mini",
+        temperature: 0.3,
+        max_tokens: 1500,
+        messages: [
+          { role: "system", content: systemPrompt },
+          ...cleanMessages.slice(-6)
+        ]
+      },
+      { timeout: 25_000 }
+    );
 
     let aiText = response.choices[0].message.content.trim();
 
@@ -266,6 +352,7 @@ app.post(
   "/ask-v2",
   verifyToken,
   apiRateLimiter,
+  validateClientMessages,
   createAskV2Route(openai, getApprovedAskV2Context)
 );
 
@@ -273,7 +360,9 @@ app.post(
 const reviewStore = createFileReviewStore(
   process.env.CLINICAL_REVIEW_STORE_PATH || "./data/rag/clinical-review-queue.json"
 );
-const reviewService = createClinicalReviewService(reviewStore);
+const reviewService = createClinicalReviewService(reviewStore, {
+  onPublished: promotePublishedChunk,
+});
 const reviewHandlers = createReviewHandlers(reviewService);
 
 // Seed review queue read-only from existing REVIEW_REQUIRED chunks (never auto-approves)
@@ -282,7 +371,9 @@ async function seedReviewQueue() {
   for (const chunk of knowledgeStore.getAllChunks()) {
     if (chunk.verificationStatus === "REVIEW_REQUIRED") {
       try {
-        await reviewStore.seedItem(buildReviewItemFromChunk(chunk), "system-pubmed-ingestion");
+        await reviewStore.seedItem(buildReviewItemFromChunk(chunk), "system-pubmed-ingestion", {
+          strictContentHash: true,
+        });
       } catch (err) {
         logger.warn("review_queue_seed_failed", { chunkId: chunk.chunkId, err });
       }

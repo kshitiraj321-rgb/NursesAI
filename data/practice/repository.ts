@@ -29,11 +29,15 @@ import {
 } from "../intelligence";
 
 import questionsData from "./questions.json";
+import modeSeedsData from "./modeSeeds.json";
 
 import { doc, runTransaction, collection, getDocs } from "firebase/firestore";
 import { db } from "../../firebase";
 
-const questions: PracticeQuestion[] = questionsData as PracticeQuestion[];
+const questions: PracticeQuestion[] = [
+  ...(questionsData as PracticeQuestion[]),
+  ...(modeSeedsData as PracticeQuestion[]),
+];
 
 // In-memory persistent state stores for local practice session tracking
 const attemptsStore: PracticeAttempt[] = [];

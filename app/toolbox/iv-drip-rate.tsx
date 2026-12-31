@@ -26,6 +26,13 @@ export default function IVDripRateScreen() {
     setResult(res);
   };
 
+  const handleReset = () => {
+    setVolume("");
+    setDropFactor(20);
+    setTime("");
+    setResult(null);
+  };
+
   return (
     <AppScreen scrollable edges={["top", "bottom"]}>
       {/* Tool Header & Description */}
@@ -55,6 +62,7 @@ export default function IVDripRateScreen() {
             keyboardType="numeric"
             value={volume}
             onChangeText={setVolume}
+            accessibilityLabel="Total infusion volume in milliliters"
           />
         </View>
 
@@ -109,21 +117,27 @@ export default function IVDripRateScreen() {
             keyboardType="numeric"
             value={time}
             onChangeText={setTime}
+            accessibilityLabel="Infusion duration in minutes"
           />
         </View>
 
-        {/* Action Button */}
-        <View className="pt-3">
+        {/* Action Buttons */}
+        <View className="pt-3 gap-2">
           <PrimaryButton
             label="Calculate Drip Rate"
             onPress={handleCalculate}
+          />
+          <PrimaryButton
+            label="Reset"
+            variant="outline"
+            onPress={handleReset}
           />
         </View>
       </View>
 
       {/* Validation Error or Calculation Result */}
       {result && (
-        <View className="mb-6">
+        <View className="mb-6" accessibilityLiveRegion="polite">
           {!result.ok ? (
             <View className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 rounded-2xl p-4 shadow-sm">
               <Text className="text-rose-700 dark:text-rose-400 font-bold text-sm mb-1.5 font-sans">

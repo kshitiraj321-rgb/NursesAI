@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { practiceRepository } from "../data/practice/repository";
 import { deriveProvenanceLabel } from "../data/intelligence/adaptiveEngine";
 import {
+  addQuestionTime,
   buildAttemptsFromMockExam,
   clearMockAnswer,
   createMockExamSession,
@@ -30,8 +31,22 @@ import { PrimaryButton } from "../components/ui/PrimaryButton";
 import { Pill } from "../components/ui/Pill";
 import { AuthRequiredState } from "../components/ui/AuthRequiredState";
 
+interface MockExamHistoryRecord {
+  sessionId: string;
+  completedAtIso: string;
+  correctCount: number;
+  totalQuestions: number;
+  scorePercent: number;
+  elapsedSeconds: number;
+  submissionReason: "manual" | "timeout";
+}
+
 function storageKeyForUser(userId: string): string {
   return `nurseai_mock_exam_${userId}`;
+}
+
+function historyKeyForUser(userId: string): string {
+  return `nurseai_mock_exam_history_${userId}`;
 }
 
 export default function MockExamScreen() {
@@ -45,9 +60,31 @@ export default function MockExamScreen() {
   const [tickNowMs, setTickNowMs] = useState<number>(0);
   const [recoveredNotice, setRecoveredNotice] = useState(false);
   const [persistedCount, setPersistedCount] = useState<number | null>(null);
+  const [localOnlyCount, setLocalOnlyCount] = useState<number>(0);
+  const [recentHistory, setRecentHistory] = useState<MockExamHistoryRecord[]>([]);
   const submittedLockRef = useRef(false);
+  const questionEnteredAtRef = useRef<number>(0);
 
   const availableQuestions = useMemo(() => practiceRepository.getAllQuestions(), []);
+
+  const loadHistory = useCallback(async (uid: string) => {
+    try {
+      const raw = await AsyncStorage.getItem(historyKeyForUser(uid));
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        setRecentHistory(parsed.slice(0, 10));
+      }
+    } catch {
+      // Ignore corrupt local history
+    }
+  }, []);
+
+  // Load recent mock exam history for this user
+  useEffect(() => {
+    if (!userId) return;
+    void loadHistory(userId);
+  }, [userId, loadHistory]);
 
   // Recover an interrupted active mock exam if saved locally for this user
   useEffect(() => {
@@ -60,6 +97,7 @@ export default function MockExamScreen() {
         if (restored && restored.userId === userId && !restored.submitted) {
           const now = Date.now();
           setTickNowMs(now);
+          questionEnteredAtRef.current = now;
           if (getRemainingSeconds(restored, now) <= 0) {
             // Expired while backgrounded/closed — finalize immediately
             setExamState(submitMockExam(restored, "timeout", now));
@@ -88,25 +126,73 @@ export default function MockExamScreen() {
     ).catch(() => {});
   }, [userId, examState]);
 
+  const flushCurrentQuestionTime = useCallback((state: MockExamState, nowMs: number): MockExamState => {
+    const q = state.questions[state.currentIndex];
+    if (!q || questionEnteredAtRef.current <= 0) return state;
+    const deltaSec = Math.max(0, (nowMs - questionEnteredAtRef.current) / 1000);
+    questionEnteredAtRef.current = nowMs;
+    return addQuestionTime(state, q.id, deltaSec);
+  }, []);
+
+  const handleNavigateTo = useCallback((nextIndex: number) => {
+    const now = Date.now();
+    const enteredAt = questionEnteredAtRef.current;
+    const deltaSec = enteredAt > 0 ? Math.max(0, (now - enteredAt) / 1000) : 0;
+    questionEnteredAtRef.current = now;
+    setExamState((prev) => {
+      if (!prev || prev.submitted) return prev;
+      const q = prev.questions[prev.currentIndex];
+      const withTime = q && deltaSec > 0 ? addQuestionTime(prev, q.id, deltaSec) : prev;
+      return navigateMockTo(withTime, nextIndex);
+    });
+  }, []);
+
   const finalizeSubmission = useCallback(
     async (current: MockExamState, reason: "manual" | "timeout") => {
       if (submittedLockRef.current || current.submitted) return;
       submittedLockRef.current = true;
       const nowMs = Date.now();
-      const finished = submitMockExam(current, reason, nowMs);
+      const withFinalTime = flushCurrentQuestionTime(current, nowMs);
+      const finished = submitMockExam(withFinalTime, reason, nowMs);
       setExamState(finished);
       setTickNowMs(nowMs);
       setShowPalette(false);
 
-      const attempts = buildAttemptsFromMockExam(finished, new Date(nowMs).toISOString());
-      let saved = 0;
-      for (const att of attempts) {
-        await practiceRepository.recordAttempt(att);
-        saved++;
+      const summary = summarizeMockExam(finished, nowMs);
+      const historyEntry: MockExamHistoryRecord = {
+        sessionId: finished.sessionId,
+        completedAtIso: new Date(nowMs).toISOString(),
+        correctCount: summary.correctCount,
+        totalQuestions: summary.totalQuestions,
+        scorePercent: summary.scorePercent,
+        elapsedSeconds: summary.elapsedSeconds,
+        submissionReason: summary.submissionReason,
+      };
+      try {
+        const prevRaw = await AsyncStorage.getItem(historyKeyForUser(finished.userId));
+        const prevList: MockExamHistoryRecord[] = prevRaw ? JSON.parse(prevRaw) : [];
+        const updated = [historyEntry, ...(Array.isArray(prevList) ? prevList : [])].slice(0, 10);
+        await AsyncStorage.setItem(historyKeyForUser(finished.userId), JSON.stringify(updated));
+        setRecentHistory(updated);
+      } catch {
+        // Non-fatal local history persistence failure
       }
-      setPersistedCount(saved);
+
+      const attempts = buildAttemptsFromMockExam(finished, new Date(nowMs).toISOString());
+      let persisted = 0;
+      let localOnly = 0;
+      for (const att of attempts) {
+        const res = await practiceRepository.recordAttempt(att);
+        if (res.persistenceError) {
+          localOnly++;
+        } else {
+          persisted++;
+        }
+      }
+      setPersistedCount(persisted);
+      setLocalOnlyCount(localOnly);
     },
-    []
+    [flushCurrentQuestionTime]
   );
 
   // Drift-free 1-second timer tick and automatic submit on timeout
@@ -127,8 +213,10 @@ export default function MockExamScreen() {
   const handleStartExam = () => {
     submittedLockRef.current = false;
     setPersistedCount(null);
+    setLocalOnlyCount(0);
     setRecoveredNotice(false);
     const now = Date.now();
+    questionEnteredAtRef.current = now;
     const session = createMockExamSession({
       userId,
       availableQuestions,
@@ -248,6 +336,35 @@ export default function MockExamScreen() {
             disabled={maxAvail === 0}
           />
         </View>
+
+        {recentHistory.length > 0 && (
+          <View className="bg-[#16212B] border border-[#1F3144] rounded-2xl p-4 mb-6">
+            <Text className="text-[#4EDEA3] text-xs font-bold uppercase tracking-wider mb-3">
+              Recent Mock Exams ({recentHistory.length})
+            </Text>
+            {recentHistory.slice(0, 5).map((item) => (
+              <View
+                key={item.sessionId}
+                className="flex-row items-center justify-between py-2.5 border-b border-[#1F3144] last:border-b-0"
+              >
+                <View className="flex-1 mr-2">
+                  <Text className="text-[#D8E4F2] text-xs font-semibold">
+                    {item.correctCount}/{item.totalQuestions} ({item.scorePercent}%)
+                  </Text>
+                  <Text className="text-[#94A3B8] text-[10px] mt-0.5">
+                    {item.completedAtIso.slice(0, 10)} • {formatCountdown(item.elapsedSeconds)} •{" "}
+                    {item.submissionReason === "timeout" ? "Auto-submitted" : "Manual"}
+                  </Text>
+                </View>
+                <Pill
+                  label={`${item.scorePercent}%`}
+                  variant={item.scorePercent >= 70 ? "success" : "warning"}
+                  size="sm"
+                />
+              </View>
+            ))}
+          </View>
+        )}
       </AppScreen>
     );
   }
@@ -284,9 +401,24 @@ export default function MockExamScreen() {
           </Text>
           {persistedCount !== null && (
             <Text className="text-[#4EDEA3] text-[11px] mt-2">
-              Recorded {persistedCount} immutable Gen 2 attempt{persistedCount === 1 ? "" : "s"} to
-              your Progress & Adaptive engines.
+              Synced {persistedCount} immutable Gen 2 attempt{persistedCount === 1 ? "" : "s"} to
+              cloud storage
+              {localOnlyCount > 0 ? ` (${localOnlyCount} saved locally only).` : "."}
             </Text>
+          )}
+          {localOnlyCount > 0 && (
+            <View
+              className="mt-3 bg-[#241A09] border border-[#D97706] rounded-xl p-3"
+              accessibilityRole="alert"
+            >
+              <Text className="text-[#FDE68A] text-xs font-bold mb-0.5">
+                Cloud Sync Warning
+              </Text>
+              <Text className="text-[#FEF3C7] text-[11px] leading-4">
+                {localOnlyCount} attempt{localOnlyCount === 1 ? "" : "s"} could not be saved to
+                Firestore and {localOnlyCount === 1 ? "is" : "are"} currently stored locally only.
+              </Text>
+            </View>
           )}
         </View>
 
@@ -504,7 +636,7 @@ export default function MockExamScreen() {
                   <TouchableOpacity
                     key={q.id}
                     onPress={() => {
-                      setExamState((prev) => (prev ? navigateMockTo(prev, idx) : prev));
+                      handleNavigateTo(idx);
                       setShowPalette(false);
                     }}
                     accessibilityRole="button"
@@ -623,11 +755,7 @@ export default function MockExamScreen() {
       <View className="flex-row gap-2 mb-4">
         <TouchableOpacity
           disabled={examState.currentIndex === 0}
-          onPress={() =>
-            setExamState((prev) =>
-              prev ? navigateMockTo(prev, prev.currentIndex - 1) : prev
-            )
-          }
+          onPress={() => handleNavigateTo(examState.currentIndex - 1)}
           className={`flex-1 py-3.5 rounded-xl border items-center bg-[#202B36] border-[#2A3F55] ${
             examState.currentIndex === 0 ? "opacity-40" : ""
           }`}
@@ -637,11 +765,7 @@ export default function MockExamScreen() {
 
         <TouchableOpacity
           disabled={examState.currentIndex >= examState.questions.length - 1}
-          onPress={() =>
-            setExamState((prev) =>
-              prev ? navigateMockTo(prev, prev.currentIndex + 1) : prev
-            )
-          }
+          onPress={() => handleNavigateTo(examState.currentIndex + 1)}
           className={`flex-1 py-3.5 rounded-xl border items-center bg-[#202B36] border-[#2A3F55] ${
             examState.currentIndex >= examState.questions.length - 1 ? "opacity-40" : ""
           }`}

@@ -85,30 +85,51 @@ export interface ClientReviewVersionSnapshot {
   timestamp: string;
 }
 
+const CLINICAL_REVIEW_TIMEOUT_MS = 20_000;
+
 async function requestJson<T>(
   path: string,
   idToken: string,
   init: RequestInit = {}
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${idToken}`,
-      ...(init.headers ?? {}),
-    },
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, CLINICAL_REVIEW_TIMEOUT_MS);
 
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const message =
-      typeof body?.error === "string" ? body.error : `Request failed (${response.status})`;
-    const err = new Error(message) as Error & { statusCode?: number; code?: string };
-    err.statusCode = response.status;
-    err.code = body?.code;
-    throw err;
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      ...init,
+      signal: init.signal ?? controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`,
+        ...(init.headers ?? {}),
+      },
+    });
+
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const message =
+        typeof body?.error === "string" ? body.error : `Request failed (${response.status})`;
+      const err = new Error(message) as Error & { statusCode?: number; code?: string };
+      err.statusCode = response.status;
+      err.code = body?.code;
+      throw err;
+    }
+    return body as T;
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") {
+      const timeoutErr = new Error(
+        `Clinical review request timed out after ${CLINICAL_REVIEW_TIMEOUT_MS / 1000}s`
+      ) as Error & { code?: string };
+      timeoutErr.code = "REQUEST_TIMEOUT";
+      throw timeoutErr;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
   }
-  return body as T;
 }
 
 export async function fetchReviewQueue(

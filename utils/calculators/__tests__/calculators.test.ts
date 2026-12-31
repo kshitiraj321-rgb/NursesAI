@@ -13,6 +13,9 @@ import {
   calcTemperature,
   calcWeightConversion,
   calcUnitConversion,
+  calcBMI,
+  calcDrugDosage,
+  calcFluidBalance,
 } from "../index";
 
 describe("Toolbox Calculators Suite (90 Test Cases)", () => {
@@ -685,6 +688,113 @@ describe("Toolbox Calculators Suite (90 Test Cases)", () => {
       const res = calcIVDripRate(1000, 20, 480);
       expect(res.ok).toBe(true);
       if (res.ok) expect(res.formulaDisplay).toContain("1000 mL × 20 gtt/mL");
+    });
+  });
+
+  // ==========================================
+  // Calculator 7: BMI (calcBMI)
+  // ==========================================
+  describe("BMI (calcBMI)", () => {
+    test("Standard normal BMI (60 kg, 170 cm -> 20.8 kg/m²)", () => {
+      const res = calcBMI(60, 170);
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(20.8);
+        expect(res.unit).toBe("kg/m²");
+        expect(res.warning).toBeUndefined();
+      }
+    });
+
+    test("Asian-Indian overweight threshold note (23.0–24.9 kg/m²)", () => {
+      const res = calcBMI(68, 170); // 23.5
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(23.5);
+        expect(res.warning).toContain("WHO classifies");
+        expect(res.warning).toContain("Asian-Indian cutoffs");
+      }
+    });
+
+    test("WHO overweight warning (25.0–29.9 kg/m²)", () => {
+      const res = calcBMI(80, 170); // 27.7
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(27.7);
+        expect(res.warning).toContain("overweight");
+      }
+    });
+
+    test("Invalid weight or height returns error", () => {
+      expect(calcBMI(0, 170).ok).toBe(false);
+      expect(calcBMI(70, 20).ok).toBe(false);
+    });
+  });
+
+  // ==========================================
+  // Calculator 8: Drug Dosage (calcDrugDosage)
+  // ==========================================
+  describe("Drug Dosage (calcDrugDosage)", () => {
+    test("Standard dosage calculation (500 mg ordered, 250 mg / 5 mL available)", () => {
+      const res = calcDrugDosage(500, 250, 5, "mg");
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(10);
+        expect(res.unit).toBe("mL");
+        expect(res.warning).toBeUndefined();
+      }
+    });
+
+    test("High ratio warning when ordered dose > 5x available strength", () => {
+      const res = calcDrugDosage(1500, 250, 5, "mg");
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(30);
+        expect(res.warning).toContain("more than 5×");
+      }
+    });
+
+    test("Invalid dosage parameters return error", () => {
+      expect(calcDrugDosage(0, 250, 5).ok).toBe(false);
+      expect(calcDrugDosage(500, -100, 5).ok).toBe(false);
+      expect(calcDrugDosage(500, 250, 0).ok).toBe(false);
+    });
+  });
+
+  // ==========================================
+  // Calculator 9: Fluid Balance (calcFluidBalance)
+  // ==========================================
+  describe("Fluid Balance (calcFluidBalance)", () => {
+    test("Positive net fluid balance without warning (2000 mL in, 1500 mL out)", () => {
+      const res = calcFluidBalance(2000, 1500);
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(500);
+        expect(res.unit).toBe("mL");
+        expect(res.warning).toBeUndefined();
+      }
+    });
+
+    test("Significant positive net balance warning (> +1000 mL)", () => {
+      const res = calcFluidBalance(3000, 1500);
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(1500);
+        expect(res.warning).toContain("+1,000 mL");
+      }
+    });
+
+    test("Significant negative net balance warning (< -1000 mL)", () => {
+      const res = calcFluidBalance(1000, 2500);
+      expect(res.ok).toBe(true);
+      if (res.ok) {
+        expect(res.value).toBe(-1500);
+        expect(res.warning).toContain("−1,000 mL");
+      }
+    });
+
+    test("Invalid fluid balance inputs return error", () => {
+      expect(calcFluidBalance(-100, 500).ok).toBe(false);
+      expect(calcFluidBalance(1000, 60000).ok).toBe(false);
     });
   });
 });

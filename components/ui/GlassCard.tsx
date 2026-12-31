@@ -40,13 +40,13 @@ export function GlassCard({
   const getVariantClass = () => {
     switch (variant) {
       case "elevated":
-        return "bg-surface dark:bg-slate-800 border-border-subtle dark:border-slate-700";
+        return "bg-surface border-border-subtle";
       case "interactive":
-        return "bg-clinical-teal-light dark:bg-slate-900 border-clinical-teal-border dark:border-teal-800";
+        return "bg-clinical-teal-light border-clinical-teal-border";
       case "accent":
-        return "bg-clinical-pine-light dark:bg-slate-900 border-clinical-pine-border dark:border-teal-800";
+        return "bg-clinical-pine-light border-clinical-pine-border";
       default:
-        return "bg-surface dark:bg-slate-800 border-border-subtle dark:border-slate-700";
+        return "bg-surface border-border-subtle";
     }
   };
 

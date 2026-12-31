@@ -55,6 +55,14 @@ export default function MistakeDetailScreen() {
   const questions = practiceRepository.getQuestionsForConcept(mistake.conceptId);
   const failedQuestion = questions.find((q) => q.id === mistake.questionId);
 
+  const conceptSubtitle = concept
+    ? concept.title
+    : failedQuestion?.subjectId
+      ? failedQuestion.subjectId.replace(/^subj_/, "").replace(/_/g, " ")
+      : mistake.topicId
+        ? mistake.topicId.replace(/^topic_/, "").replace(/_/g, " ")
+        : "Concept Context";
+
   const handleRetry = () => {
     router.push({
       pathname: "/practice-session",
@@ -66,7 +74,7 @@ export default function MistakeDetailScreen() {
     <AppScreen scrollable edges={["top", "bottom"]}>
       <AppHeader
         title="Mistake Detail"
-        subtitle={concept ? concept.title : "Concept"}
+        subtitle={conceptSubtitle}
         showBack
         backText="Bank"
         onBack={() => router.back()}

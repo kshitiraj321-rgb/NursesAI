@@ -37,6 +37,8 @@ export function calcBMI(weightKg: number, heightCm: number): CalcResult {
     warning = "Reference notice: Adult BMI ≥ 30.0 kg/m² is generally classified as obese. Follow institutional assessment protocols.";
   } else if (value >= 25) {
     warning = "Reference notice: Adult BMI 25.0–29.9 kg/m² is generally classified as overweight (WHO standard; Asian-Indian cutoffs may differ).";
+  } else if (value >= 23.0) {
+    warning = "Reference notice: WHO classifies adult BMI 18.5–24.9 kg/m² as normal weight; under Asian-Indian cutoffs, 23.0–24.9 kg/m² is considered overweight. Use population-specific guidance where indicated.";
   }
 
   return { ok: true, value, unit: "kg/m²", formulaDisplay, warning };

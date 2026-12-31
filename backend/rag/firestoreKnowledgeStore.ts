@@ -75,14 +75,19 @@ export function createFirestoreKnowledgeStore(db: FirestoreLike): AsyncKnowledge
           return { inserted: 0, skippedDuplicate: true };
         }
 
+        // Execute ALL reads before ANY writes (required by real Firestore transactions)
+        const oldChunkRefs =
+          existing?.chunkIds && Array.isArray(existing.chunkIds)
+            ? existing.chunkIds.map((oldId) => chunksCol().doc(oldId))
+            : [];
+        const oldChunkSnaps = await Promise.all(
+          oldChunkRefs.map((ref) => tx.get(ref))
+        );
+
         // Mark prior chunks SUPERSEDED atomically within the same transaction
-        if (existing?.chunkIds && Array.isArray(existing.chunkIds)) {
-          for (const oldId of existing.chunkIds) {
-            const oldRef = chunksCol().doc(oldId);
-            const oldSnap = await tx.get(oldRef);
-            if (oldSnap.exists) {
-              tx.set(oldRef, { versionLifecycle: "SUPERSEDED" }, { merge: true });
-            }
+        for (let i = 0; i < oldChunkRefs.length; i++) {
+          if (oldChunkSnaps[i].exists) {
+            tx.set(oldChunkRefs[i], { versionLifecycle: "SUPERSEDED" }, { merge: true });
           }
         }
 

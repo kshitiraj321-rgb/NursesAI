@@ -5,10 +5,10 @@
  *
  * Accent philosophy: blue is reserved for primary actions, not overused.
  * Variant matrix:
- *   primary  — professional blue (#2563EB) — default primary action
+ *   primary  — clinical mint (#4EDEA3) with dark ink (#09141E) for WCAG AA+ contrast
  *   emerald  — success green — confirm / positive outcome
  *   rose     — error red — destructive / mistake review
- *   purple   — REMOVED; mapped to primary (professional blue) to avoid gaming aesthetic
+ *   purple   — mapped to primary (clinical mint) to avoid gaming aesthetic
  */
 
 import React from "react";
@@ -53,7 +53,14 @@ export function PrimaryButton({
   const getTextColor = () => {
     if (variant === "white") return "text-navy";
     if (variant === "outline") return "text-navy dark:text-slate-100";
+    if (variant === "primary" || variant === "purple") return "text-[#09141E]";
     return "text-white";
+  };
+
+  const getSpinnerColor = () => {
+    if (variant === "white" || variant === "outline") return "#1e293b";
+    if (variant === "primary" || variant === "purple") return "#09141E";
+    return "#FFFFFF";
   };
 
   return (
@@ -67,7 +74,7 @@ export function PrimaryButton({
       accessibilityState={{ disabled: disabled || loading }}
     >
       {loading ? (
-        <ActivityIndicator color={variant === "white" || variant === "outline" ? "#1e293b" : "#FFFFFF"} size="small" />
+        <ActivityIndicator color={getSpinnerColor()} size="small" />
       ) : (
         <>
           {icon && <Text className="mr-2 text-base">{icon}</Text>}

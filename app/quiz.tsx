@@ -1,23 +1,83 @@
-import axios from "axios";
+import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { getAuth } from "firebase/auth";
-import { collection, doc, increment, serverTimestamp, setDoc, getDoc, writeBatch, query, where, getDocs, limit } from "firebase/firestore";
-import { buildLegacyMistakeDoc, generateMistakeId } from "../utils/hash";
-import { parseValidatedQuizArray } from "../utils/api/quizParser";
-import { getApiUrl } from "../utils/config";
-import { updateRetention, type RetentionState } from "../data/practice/retention";
-import { useCallback, useEffect, useState, useRef, useMemo } from "react";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  increment,
+  limit,
+  query,
+  serverTimestamp,
+  setDoc,
+  where,
+  writeBatch,
+} from "firebase/firestore";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import ConfettiCannon from "react-native-confetti-cannon";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { buildLegacyMistakeDoc, generateMistakeId } from "../utils/hash";
+import { fetchAskAIV2 } from "../utils/api/askaiV2";
+import { parseValidatedQuizArray } from "../utils/api/quizParser";
+import { updateRetention, type RetentionState } from "../data/practice/retention";
 
 import QuizView, { QuizQuestion } from "../components/Shared/QuizView";
 import { db } from "../firebase";
 import { useIntelligenceContext } from "../context/IntelligenceContext";
-import { getManifest, isQuizReadyPyq, loadAllPyq, getQuestionsForTopic } from "../data/pyq/repository";
+import {
+  getManifest,
+  getQuestionsForTopic,
+  isQuizReadyPyq,
+  loadAllPyq,
+} from "../data/pyq/repository";
 import type { PyqRecord } from "../data/pyq/types";
 
 type TopicParam = { id?: string; name: string };
+
+type NoticeState = {
+  kind: "conflict" | "insufficient" | "refusal";
+  title: string;
+  message: string;
+};
+
+const DEFAULT_CONFLICT_NOTE =
+  "Retrieved sources disagree on this topic. Check current official guidelines before applying this clinically.";
+
+const noticeMeta = (kind: NoticeState["kind"]) => {
+  if (kind === "conflict") {
+    return {
+      icon: "warning-outline" as const,
+      color: "#FBBF24",
+      containerClass:
+        "bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-500/60",
+      titleClass: "text-amber-900 dark:text-amber-300",
+      bodyClass: "text-amber-800 dark:text-amber-100/90",
+      liveRegion: "assertive" as const,
+    };
+  }
+  if (kind === "refusal") {
+    return {
+      icon: "shield-outline" as const,
+      color: "#F87171",
+      containerClass:
+        "bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-500/60",
+      titleClass: "text-rose-900 dark:text-rose-300",
+      bodyClass: "text-rose-800 dark:text-rose-200/90",
+      liveRegion: "assertive" as const,
+    };
+  }
+  return {
+    icon: "alert-circle-outline" as const,
+    color: "#F59E0B",
+    containerClass:
+      "bg-amber-50 dark:bg-amber-950/25 border-amber-300 dark:border-amber-500/50",
+    titleClass: "text-amber-900 dark:text-amber-300",
+    bodyClass: "text-amber-800 dark:text-amber-100/90",
+    liveRegion: "polite" as const,
+  };
+};
 
 const toQuizQuestion = (q: PyqRecord): QuizQuestion => ({
   question: q.question,
@@ -39,13 +99,18 @@ const shuffleArray = <T,>(array: T[]) => {
 
 export default function QuizScreen() {
   const { topic, type, mode } = useLocalSearchParams();
-  const topicParam = typeof topic === "string" ? topic : Array.isArray(topic) ? topic[0] || "" : "";
-  const typeParam = typeof type === "string" ? type : Array.isArray(type) ? type[0] || "" : "";
-  const modeParam = typeof mode === "string" ? mode : Array.isArray(mode) ? mode[0] || "" : "";
+  const topicParam =
+    typeof topic === "string" ? topic : Array.isArray(topic) ? topic[0] || "" : "";
+  const typeParam =
+    typeof type === "string" ? type : Array.isArray(type) ? type[0] || "" : "";
+  const modeParam =
+    typeof mode === "string" ? mode : Array.isArray(mode) ? mode[0] || "" : "";
 
   let parsedTopic: TopicParam = { name: topicParam, id: topicParam };
   if (typeParam !== "pyq" && topicParam) {
-    try { parsedTopic = JSON.parse(topicParam) as TopicParam; } catch {}
+    try {
+      parsedTopic = JSON.parse(topicParam) as TopicParam;
+    } catch {}
   }
 
   const safeTopicId = String(parsedTopic.id || parsedTopic.name).replace(/\//g, "-");
@@ -56,7 +121,8 @@ export default function QuizScreen() {
   const [score, setScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
   const [hasStarted, setHasStarted] = useState(typeParam === "pyq");
-  const [quizError, setQuizError] = useState(false);
+  const [quizError, setQuizError] = useState<string | null>(null);
+  const [quizNotice, setQuizNotice] = useState<NoticeState | null>(null);
   const [pyqRecords, setPyqRecords] = useState<PyqRecord[]>([]);
   const [pyqTotal, setPyqTotal] = useState(0);
   const [pyqLoaded, setPyqLoaded] = useState(false);
@@ -82,7 +148,8 @@ export default function QuizScreen() {
 
   const handleStartQuiz = useCallback(async () => {
     setHasStarted(true);
-    setQuizError(false);
+    setQuizError(null);
+    setQuizNotice(null);
 
     const startMs = Date.now();
     let spinnerShown = false;
@@ -104,7 +171,11 @@ export default function QuizScreen() {
     try {
       const user = getAuth().currentUser;
       if (user) {
-        await setDoc(doc(db, "users", user.uid, "topicProgress", safeTopicId), { status: "attempted", updatedAt: serverTimestamp() }, { merge: true });
+        await setDoc(
+          doc(db, "users", user.uid, "topicProgress", safeTopicId),
+          { status: "attempted", updatedAt: serverTimestamp() },
+          { merge: true }
+        );
       }
     } catch (err) {
       console.log("Progress error:", err);
@@ -114,18 +185,22 @@ export default function QuizScreen() {
       try {
         const user = getAuth().currentUser;
         if (!user) throw new Error("Auth missing");
-        
-        const q = query(collection(db, "users", user.uid, "mistakeBank"), where("mastered", "==", false), limit(15));
+
+        const q = query(
+          collection(db, "users", user.uid, "mistakeBank"),
+          where("mastered", "==", false),
+          limit(15)
+        );
         const snap = await getDocs(q);
         const mistakeQs: QuizQuestion[] = [];
-        snap.forEach(doc => {
-          mistakeQs.push(doc.data() as QuizQuestion);
+        snap.forEach((docSnap) => {
+          mistakeQs.push(docSnap.data() as QuizQuestion);
         });
         setQuestions(mistakeQs);
       } catch (err) {
         console.log("Mistake fetch error:", err);
         setQuestions([]);
-        setQuizError(true);
+        setQuizError("Could not load your mistake bank. Check your connection and try again.");
       } finally {
         finishLoading();
       }
@@ -145,18 +220,47 @@ export default function QuizScreen() {
     }
 
     try {
-      const auth = getAuth();
-      const user = auth.currentUser;
-      const token = await user?.getIdToken();
-      if (!token) throw new Error("Auth token missing");
-
       const prompt = `Generate 5 MCQ questions for ${parsedTopic.name} for nursing exam. Return ONLY JSON array.\n[\n  {\n    "question": "",\n    "options": ["", "", "", ""],\n    "answer": ""\n  }\n]\nTopic: ${parsedTopic.name}`;
-      const response = await axios.post(getApiUrl("/ask"), { messages: [{ role: "user", content: prompt }], mode: "quiz" }, { headers: { Authorization: `Bearer ${token}` } });
-      setQuestions(parseValidatedQuizArray(String(response.data.answer || "")));
+      const result = await fetchAskAIV2([{ role: "user", content: prompt }], "quiz");
+
+      if (result.completionStatus === "SAFETY_REFUSAL") {
+        setQuestions([]);
+        setQuizNotice({
+          kind: "refusal",
+          title: "Quiz unavailable for this topic",
+          message:
+            "The service could not generate a quiz because required authorized evidence was unavailable.",
+        });
+        return;
+      }
+
+      if (result.completionStatus === "INSUFFICIENT_EVIDENCE") {
+        setQuestions([]);
+        setQuizNotice({
+          kind: "insufficient",
+          title: "Not enough evidence for a quiz",
+          message:
+            "There is not enough verified source material to generate reliable questions on this topic right now.",
+        });
+        return;
+      }
+
+      if (result.conflict?.potentialConflict) {
+        setQuizNotice({
+          kind: "conflict",
+          title: "Conflicting source guidance",
+          message: result.conflict.conflictNote?.trim() || DEFAULT_CONFLICT_NOTE,
+        });
+      }
+
+      setQuestions(parseValidatedQuizArray(result.content));
     } catch (err) {
       console.log("Quiz error:", err);
       setQuestions([]);
-      setQuizError(true);
+      setQuizNotice(null);
+      setQuizError(
+        "Could not generate a quiz right now. Check your connection and try again."
+      );
     } finally {
       finishLoading();
     }
@@ -170,7 +274,10 @@ export default function QuizScreen() {
     }
   }, [typeParam, pyqLoaded, handleStartQuiz]);
 
-  const fallbackTopic = useMemo(() => (parsedTopic.name || topicParam).trim(), [parsedTopic.name, topicParam]);
+  const fallbackTopic = useMemo(
+    () => (parsedTopic.name || topicParam).trim(),
+    [parsedTopic.name, topicParam]
+  );
 
   const topicPyqCount = useMemo(() => {
     if (typeParam !== "pyq" || pyqRecords.length === 0) return 0;
@@ -179,16 +286,20 @@ export default function QuizScreen() {
     return getQuestionsForTopic(source, tokenRaw).length;
   }, [typeParam, pyqRecords, modeParam, weakestTopic, topicParam]);
 
-
-
-  const saveResult = async (finalScore: number, weakTopics: Record<string, number> = {}, strongTopics: Record<string, number> = {}, mistakes: QuizQuestion[] = [], clearedMistakes: QuizQuestion[] = []) => {
+  const saveResult = async (
+    finalScore: number,
+    weakTopics: Record<string, number> = {},
+    strongTopics: Record<string, number> = {},
+    mistakes: QuizQuestion[] = [],
+    clearedMistakes: QuizQuestion[] = []
+  ) => {
     try {
       const auth = getAuth();
       const user = auth.currentUser;
       if (!user) return;
 
       const batch = writeBatch(db);
-      
+
       const resultRef = doc(collection(db, "users", user.uid, "quizResults"));
       batch.set(resultRef, {
         topic: fallbackTopic,
@@ -203,12 +314,16 @@ export default function QuizScreen() {
       });
 
       const progressRef = doc(db, "users", user.uid, "topicProgress", safeTopicId);
-      batch.set(progressRef, {
-        status: "completed",
-        lastScore: finalScore,
-        attempts: increment(1),
-        updatedAt: serverTimestamp()
-      }, { merge: true });
+      batch.set(
+        progressRef,
+        {
+          status: "completed",
+          lastScore: finalScore,
+          attempts: increment(1),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
 
       const metaRef = doc(db, "users", user.uid, "meta", "retention");
       const metaSnap = await getDoc(metaRef);
@@ -259,84 +374,272 @@ export default function QuizScreen() {
         clearedMistakes.forEach((m) => {
           const mId = generateMistakeId(m.topic || fallbackTopic, m.question);
           const mRef = doc(db, "users", user.uid, "mistakeBank", mId);
-          batch.set(mRef, {
-            mastered: true,
-            lastCorrectedAt: serverTimestamp()
-          }, { merge: true });
+          batch.set(
+            mRef,
+            {
+              mastered: true,
+              lastCorrectedAt: serverTimestamp(),
+            },
+            { merge: true }
+          );
         });
       }
 
       await batch.commit();
-      refreshIntelligence(); // Immediately trigger intelligence recalculation
+      refreshIntelligence();
     } catch (err) {
       console.log("Save error:", err);
     }
   };
 
-  const onQuizComplete = (finalScore: number, weakTopics?: Record<string, number>, strongTopics?: Record<string, number>, mistakes?: QuizQuestion[], clearedMistakes?: QuizQuestion[]) => {
+  const onQuizComplete = (
+    finalScore: number,
+    weakTopics?: Record<string, number>,
+    strongTopics?: Record<string, number>,
+    mistakes?: QuizQuestion[],
+    clearedMistakes?: QuizQuestion[]
+  ) => {
     setScore(finalScore);
     setShowResult(true);
     saveResult(finalScore, weakTopics || {}, strongTopics || {}, mistakes || [], clearedMistakes || []);
   };
 
+  const renderNotice = (notice: NoticeState) => {
+    const meta = noticeMeta(notice.kind);
+    return (
+      <View
+        accessibilityRole="alert"
+        accessibilityLiveRegion={meta.liveRegion}
+        className={`w-full mb-3 p-4 rounded-[16px] border ${meta.containerClass}`}
+      >
+        <View className="flex-row items-center gap-2 mb-1">
+          <Ionicons
+            name={meta.icon}
+            size={18}
+            color={meta.color}
+            accessibilityElementsHidden
+          />
+          <Text className={`text-[13px] font-bold font-sans flex-1 ${meta.titleClass}`}>
+            {notice.title}
+          </Text>
+        </View>
+        <Text className={`text-[13px] leading-5 font-sans ${meta.bodyClass}`}>
+          {notice.message}
+        </Text>
+      </View>
+    );
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-warm-bg dark:bg-slate-900">
       <View className="flex-1 p-5 pt-3">
-        <TouchableOpacity onPress={() => router.back()} className="mb-4"><Text className="text-clinical-pine dark:text-teal-400 font-semibold text-[15px] font-sans">← Back</Text></TouchableOpacity>
-        <Text className="text-navy dark:text-white text-3xl font-bold tracking-tight mb-2 mt-4 font-sans">Quiz</Text>
-        <Text className="text-clinical-pine dark:text-teal-400 text-xl font-bold tracking-wide mb-6 font-sans">{parsedTopic.name}</Text>
+        <TouchableOpacity
+          onPress={() => router.back()}
+          className="mb-4 min-h-[44px] justify-center self-start"
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+        >
+          <Text className="text-clinical-pine dark:text-teal-400 font-semibold text-[15px] font-sans">
+            ← Back
+          </Text>
+        </TouchableOpacity>
+        <Text className="text-navy dark:text-white text-3xl font-bold tracking-tight mb-2 mt-4 font-sans">
+          Quiz
+        </Text>
+        <Text className="text-clinical-pine dark:text-teal-400 text-xl font-bold tracking-wide mb-6 font-sans">
+          {parsedTopic.name}
+        </Text>
 
-          {!hasStarted ? (
-            <View className="bg-surface dark:bg-slate-800 border border-border-subtle dark:border-slate-700 rounded-[20px] p-5 mb-6">
-              <Text className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1 font-sans">Topic</Text>
-              <Text className="text-navy dark:text-white text-lg font-bold mb-4 font-sans">{parsedTopic.name}</Text>
-              <Text className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1 font-sans">Details</Text>
-              <Text className="text-navy dark:text-slate-200 text-[15px] font-medium mb-6 font-sans">10 questions • {modeParam === "revision" ? "Based on weak areas" : "Real Exam Questions"}</Text>
-              {typeParam === "pyq" ? (
-                pyqTotal === 0 ? (
-                  <Text className="text-slate-500 dark:text-slate-400 text-xs mb-4 font-sans">Loading PYQs...</Text>
-                ) : topicPyqCount > 0 ? (
-                  <Text className="text-slate-500 dark:text-slate-400 text-xs mb-4 font-sans">Available for this topic: {topicPyqCount} PYQs</Text>
-                ) : (
-                  <Text className="text-amber-600 dark:text-amber-400 text-xs mb-4 font-sans">No verified PYQs available. AI will generate a custom quiz.</Text>
-                )
-              ) : null}
-              <TouchableOpacity onPress={handleStartQuiz} className="bg-emerald-600 dark:bg-emerald-500 p-4 rounded-[20px] items-center"><Text className="text-white font-bold tracking-wide text-[16px] font-sans">Start Assessment</Text></TouchableOpacity>
+        {!hasStarted ? (
+          <View className="bg-surface dark:bg-slate-800 border border-border-subtle dark:border-slate-700 rounded-[20px] p-5 mb-6">
+            <Text className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1 font-sans">
+              Topic
+            </Text>
+            <Text className="text-navy dark:text-white text-lg font-bold mb-4 font-sans">
+              {parsedTopic.name}
+            </Text>
+            <Text className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1 font-sans">
+              Details
+            </Text>
+            <Text className="text-navy dark:text-slate-200 text-[15px] font-medium mb-6 font-sans">
+              10 questions • {modeParam === "revision" ? "Based on weak areas" : "Real Exam Questions"}
+            </Text>
+            {typeParam === "pyq" ? (
+              pyqTotal === 0 ? (
+                <Text className="text-slate-500 dark:text-slate-400 text-xs mb-4 font-sans">
+                  Loading PYQs...
+                </Text>
+              ) : topicPyqCount > 0 ? (
+                <Text className="text-slate-500 dark:text-slate-400 text-xs mb-4 font-sans">
+                  Available for this topic: {topicPyqCount} PYQs
+                </Text>
+              ) : (
+                <Text className="text-amber-600 dark:text-amber-400 text-xs mb-4 font-sans">
+                  No verified PYQs available. AI will attempt to generate a custom quiz.
+                </Text>
+              )
+            ) : null}
+            <TouchableOpacity
+              onPress={handleStartQuiz}
+              accessibilityRole="button"
+              className="bg-emerald-600 dark:bg-emerald-500 min-h-[48px] p-4 rounded-[20px] items-center justify-center"
+            >
+              <Text className="text-white font-bold tracking-wide text-[16px] font-sans">
+                Start Assessment
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : loading ? (
+          <View className="flex-1 justify-center items-center">
+            <ActivityIndicator size="large" color="#0d9488" />
+            <Text className="text-slate-500 dark:text-slate-400 mt-4 text-[15px] font-medium font-sans">
+              {typeParam === "pyq" ? "Loading PYQs..." : "Generating questions with AI..."}
+            </Text>
+          </View>
+        ) : showResult ? (
+          <View className="items-center mt-10 p-8 bg-surface dark:bg-slate-800 rounded-[30px] border border-border-subtle dark:border-slate-700">
+            <Text className="text-navy dark:text-white text-[28px] font-black tracking-tight mb-2 font-sans">
+              {score >= 4 ? "Excellent!" : score >= 2 ? "Good Try!" : "Keep Learning!"}
+            </Text>
+            <View className="items-center justify-center bg-slate-100 dark:bg-slate-900/80 w-32 h-32 rounded-full mt-4 border-4 border-clinical-pine/30 dark:border-teal-500/50 mb-4">
+              <Text className="text-clinical-pine dark:text-teal-400 text-3xl font-black font-sans">
+                {score}
+                <Text className="text-xl text-clinical-pine/60 dark:text-teal-500/80 font-sans">
+                  /{questions.length}
+                </Text>
+              </Text>
             </View>
-          ) : loading ? (
-            <View className="flex-1 justify-center items-center">
-              <ActivityIndicator size="large" color="#0d9488" />
-              <Text className="text-slate-500 dark:text-slate-400 mt-4 text-[15px] font-medium font-sans">{typeParam === "pyq" ? "Loading PYQs..." : "Generating questions with AI..."}</Text>
+            <TouchableOpacity
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              className="bg-clinical-pine dark:bg-teal-600 px-10 py-4 min-h-[48px] rounded-full mt-6 justify-center"
+            >
+              <Text className="text-white font-bold text-[16px] tracking-wide font-sans">
+                Continue Journey
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : quizError ? (
+          <View className="flex-1 justify-center items-center mt-10">
+            <View
+              accessibilityRole="alert"
+              accessibilityLiveRegion="assertive"
+              className="w-full p-5 rounded-[20px] bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-500/60"
+            >
+              <View className="flex-row items-center gap-2 mb-1.5">
+                <Ionicons
+                  name="alert-circle-outline"
+                  size={18}
+                  color="#F87171"
+                  accessibilityElementsHidden
+                />
+                <Text className="text-rose-900 dark:text-rose-300 text-[14px] font-bold font-sans">
+                  Quiz could not be generated
+                </Text>
+              </View>
+              <Text className="text-rose-800 dark:text-rose-200/90 text-[14px] leading-5 font-sans">
+                {quizError}
+              </Text>
             </View>
-          ) : showResult ? (
-            <View className="items-center mt-10 p-8 bg-surface dark:bg-slate-800 rounded-[30px] border border-border-subtle dark:border-slate-700">
-              <Text className="text-navy dark:text-white text-[28px] font-black tracking-tight mb-2 font-sans">{score >= 4 ? "Excellent! 🏆" : score >= 2 ? "Good Try! 👍" : "Keep Learning! 📚"}</Text>
-              <View className="items-center justify-center bg-slate-100 dark:bg-slate-900/80 w-32 h-32 rounded-full mt-4 border-4 border-clinical-pine/30 dark:border-teal-500/50 mb-4"><Text className="text-clinical-pine dark:text-teal-400 text-3xl font-black font-sans">{score}<Text className="text-xl text-clinical-pine/60 dark:text-teal-500/80 font-sans">/{questions.length}</Text></Text></View>
-              <TouchableOpacity onPress={() => router.back()} className="bg-clinical-pine dark:bg-teal-600 px-10 py-4 rounded-full mt-6"><Text className="text-white font-bold text-[16px] tracking-wide font-sans">Continue Journey</Text></TouchableOpacity>
-            </View>
-          ) : quizError ? (
-            <View className="flex-1 justify-center items-center mt-10">
-              <Text className="text-navy dark:text-slate-300 text-center mt-5 font-sans">Our AI service is experiencing high demand. Failed to generate quiz.</Text>
-              <TouchableOpacity onPress={() => handleStartQuiz()} className="mt-6 p-4 bg-rose-50 dark:bg-rose-950/20 rounded-[20px] border border-rose-200 dark:border-rose-900/50"><Text className="text-rose-700 dark:text-rose-400 font-bold font-sans">Retry Generation 🔄</Text></TouchableOpacity>
-              <TouchableOpacity onPress={() => router.back()} className="mt-4 p-3"><Text className="text-clinical-pine dark:text-teal-400 font-semibold font-sans">← Go Back</Text></TouchableOpacity>
-            </View>
-          ) : questions.length === 0 && typeParam === "pyq" ? (
-            <View className="flex-1 justify-center items-center mt-10">
-              <Text className="text-navy dark:text-slate-300 text-center mt-5 font-sans">No verified PYQs available for this topic yet</Text>
-              <TouchableOpacity onPress={() => router.back()} className="mt-6 p-3"><Text className="text-clinical-pine dark:text-teal-400 font-semibold font-sans">← Go Back</Text></TouchableOpacity>
-            </View>
-          ) : questions.length === 0 && typeParam === "mistake" ? (
-            <View className="flex-1 justify-center items-center mt-10">
-              <Text className="text-[50px] mb-4">🎉</Text>
-              <Text className="text-navy dark:text-white text-2xl font-bold mb-2 font-sans">Your mistake bank is clear!</Text>
-              <Text className="text-slate-500 dark:text-slate-400 text-center px-4 font-sans">Start a new quiz to continue improving and conquering your weak areas.</Text>
-              <TouchableOpacity onPress={() => router.back()} className="mt-8 p-4 bg-clinical-pine dark:bg-teal-600 rounded-[20px]"><Text className="text-white font-bold tracking-wide font-sans">Return to Dashboard</Text></TouchableOpacity>
-            </View>
-          ) : (
-            <QuizView questions={questions} loading={loading} onExit={() => router.back()} onComplete={onQuizComplete} type={typeParam} />
-          )}
-        </View>
-        {showResult && score >= 4 && <ConfettiCannon count={150} origin={{ x: 200, y: -20 }} fadeOut={true} fallSpeed={3000} colors={["#818cf8", "#34d399", "#fbbf24", "#f472b6", "#38bdf8"]} />}
-      </SafeAreaView>
+            <TouchableOpacity
+              onPress={() => handleStartQuiz()}
+              accessibilityRole="button"
+              accessibilityLabel="Retry quiz generation"
+              className="mt-6 w-full min-h-[48px] p-4 bg-rose-50 dark:bg-rose-950/20 rounded-[20px] items-center justify-center border border-rose-300 dark:border-rose-900/50"
+            >
+              <Text className="text-rose-800 dark:text-rose-300 font-bold font-sans">
+                Retry Generation
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              className="mt-4 min-h-[44px] p-3 justify-center"
+            >
+              <Text className="text-clinical-pine dark:text-teal-400 font-semibold font-sans">
+                ← Go Back
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : quizNotice && questions.length === 0 ? (
+          <View className="flex-1 justify-center items-center mt-10">
+            {renderNotice(quizNotice)}
+            <TouchableOpacity
+              onPress={() => handleStartQuiz()}
+              accessibilityRole="button"
+              accessibilityLabel="Retry quiz generation"
+              className="mt-2 w-full min-h-[48px] p-4 bg-surface dark:bg-slate-800 rounded-[20px] items-center justify-center border border-border-subtle dark:border-slate-700"
+            >
+              <Text className="text-navy dark:text-slate-100 font-bold font-sans">
+                Retry Generation
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              className="mt-4 min-h-[44px] p-3 justify-center"
+            >
+              <Text className="text-clinical-pine dark:text-teal-400 font-semibold font-sans">
+                ← Go Back
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : questions.length === 0 && typeParam === "pyq" ? (
+          <View className="flex-1 justify-center items-center mt-10">
+            <Text className="text-navy dark:text-slate-300 text-center mt-5 font-sans">
+              No verified PYQs available for this topic yet
+            </Text>
+            <TouchableOpacity
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              className="mt-6 min-h-[44px] p-3 justify-center"
+            >
+              <Text className="text-clinical-pine dark:text-teal-400 font-semibold font-sans">
+                ← Go Back
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : questions.length === 0 && typeParam === "mistake" ? (
+          <View className="flex-1 justify-center items-center mt-10">
+            <Text className="text-navy dark:text-white text-2xl font-bold mb-2 font-sans">
+              Your mistake bank is clear
+            </Text>
+            <Text className="text-slate-500 dark:text-slate-400 text-center px-4 font-sans">
+              Start a new quiz to keep practicing your weak areas.
+            </Text>
+            <TouchableOpacity
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              className="mt-8 min-h-[48px] p-4 bg-clinical-pine dark:bg-teal-600 rounded-[20px] justify-center"
+            >
+              <Text className="text-white font-bold tracking-wide font-sans">
+                Return to Dashboard
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <View className="flex-1">
+            {quizNotice ? renderNotice(quizNotice) : null}
+            <QuizView
+              questions={questions}
+              loading={loading}
+              onRetry={() => handleStartQuiz()}
+              onExit={() => router.back()}
+              onComplete={onQuizComplete}
+              type={typeParam}
+            />
+          </View>
+        )}
+      </View>
+      {showResult && score >= 4 && (
+        <ConfettiCannon
+          count={150}
+          origin={{ x: 200, y: -20 }}
+          fadeOut={true}
+          fallSpeed={3000}
+          colors={["#818cf8", "#34d399", "#fbbf24", "#f472b6", "#38bdf8"]}
+        />
+      )}
+    </SafeAreaView>
   );
 }

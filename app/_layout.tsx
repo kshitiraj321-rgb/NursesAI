@@ -61,7 +61,7 @@ function RootNavigator({ fontsLoaded }: { fontsLoaded: boolean }) {
 }
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,
@@ -80,14 +80,22 @@ export default function RootLayout() {
     PlayfairDisplay_700Bold,
   });
 
-  if (!fontsLoaded) {
+  useEffect(() => {
+    if (fontError) {
+      console.warn("Font loading failed; falling back to system fonts:", fontError);
+    }
+  }, [fontError]);
+
+  const fontsReady = fontsLoaded || Boolean(fontError);
+
+  if (!fontsReady) {
     return null;
   }
 
   return (
     <AuthProvider>
       <IntelligenceProvider>
-        <RootNavigator fontsLoaded={fontsLoaded} />
+        <RootNavigator fontsLoaded={fontsReady} />
       </IntelligenceProvider>
     </AuthProvider>
   );

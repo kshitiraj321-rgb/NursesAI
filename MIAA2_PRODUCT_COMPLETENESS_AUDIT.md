@@ -1,15 +1,15 @@
 # MIAA 2.0 — PRODUCT COMPLETENESS AUDIT
 
-**Project:** `E:\NursesAI` | **Updated:** 2026-12-31 | **Baseline Commit:** `14b5e2b`
+**Project:** `E:\NursesAI` | **Updated:** 2026-12-31
 
 | Domain | Status | Verified Capabilities | Remaining Gaps / Blockers |
 |---|---|---|---|
-| **A — Foundation** | COMPLETE (LOCAL) | Firebase Auth, Login, Profile, Settings, Error/Loading states, owner isolation | Physical Android device check (`adb` absent) |
-| **B — NORCET Prep** | COMPLETE (CORE) | 227-Q pattern engine, PYQ/Practice/Mistake Bank, Adaptive Session (`isAdaptiveSession=true`), `subjectId` recorded, Timed Mock Exam Simulator (`app/mock-exam.tsx`) | Live rendered E2E tests (`@testing-library/react-native` absent) |
-| **C — Nursing Learning** | COMPLETE (CORE) | Subjects/Topics/Concepts/Mnemonics/Daily Topics | Expanded human-verified clinical content pending review |
-| **D — AskAI & RAG** | PASS WITH CONDITIONS | `/ask-v2`, PubMed adapter, hybrid retriever, 6 docs / 26 `REVIEW_REQUIRED` chunks, conflict handling | Staging Firestore creds & human clinical review pending |
-| **E — Student Intelligence** | COMPLETE (LOCAL) | M4 `performanceEngine.ts`, M5 `adaptiveEngine.ts`, wired to `Progress` & `Practice` | Gen 1 `quizResults` kept intentionally separate |
-| **F — Nursing Toolbox** | COMPLETE (LOCAL) | 9 deterministic calculators (`iv-drip-rate`, `ml-per-hour`, `drops-per-min`, `temperature`, `weight`, `unit-conversion`, `bmi`, `fluid-balance`, `dosage`) + 4 refs | Automated RNTL component tests (`@testing-library/react-native` not installed) |
-| **G — Working Nurse** | COMPLETE (DRAFTS) | 6 India-first CPD/refresher modules in `app/toolbox/professional-hub.tsx` (linked from Toolbox & Settings) | All 6 modules `REVIEW_REQUIRED` & unpublished; no accreditation |
-| **H — Clinical Governance** | CONDITIONALLY ACCEPTED | M3 RBAC, SHA-256 audit chain, `legalClearance` gate, conflict ack, `app/clinical-review.tsx` (linked from Settings) | Live staging Firestore & Java emulator blocked; 0 human approvals |
-| **I — Platform Quality** | PASS WITH CONDITIONS | Full Jest suite, 0 TS, 0 ESLint, strict default-deny `firestore.rules` | Upstash Redis, staging Firebase, Java emulator, Android `adb` |
+| **A — Foundation** | COMPLETE (LOCAL) | Auth, Profile, Settings, splash font-error fix, `PrimaryButton` WCAG contrast (~11.4:1), `userInterfaceStyle: "dark"`, `HomeScreen` error transparency | Physical Android device check (`B-009`) |
+| **B — NORCET Prep** | COMPLETE (LOCAL) | 227 Qs (0 orphans, 0 hierarchy mismatches), 48 `CONCEPT_CHECK`/`MNEMONIC_RECALL` draft seeds, Timed Mock Exam (seeded shuffle, Strict-Mode timing, recovery, history) | Rendered E2E (`B-007`), human clinical review (`B-010`) |
+| **C — Nursing Learning** | COMPLETE (LOCAL) | 13 subjects, 64 topics, 128 concepts, 236 mnemonics, expanded Learn search, persisted "Continue Learning", safe JSON parsing | Human clinical review (`B-010`) |
+| **D — AskAI & RAG** | COMPLETE (LOCAL) | `/ask-v2` everywhere (`askai.tsx`, `dailytopics.tsx`, `quiz.tsx`), locked atomic `promoteChunk`, conflict banners, 25s/35s timeouts, `INSUFFICIENT_EVIDENCE` honesty | Staging Firestore (`B-008`), Upstash Redis (`TD-M10-01`), clinical review (`B-010`) |
+| **E — Student Intelligence** | COMPLETE (LOCAL) | M4/M5 engines, `useSyncExternalStore` reactivity, Gen 1/Gen 2 separation preserved | Staging sync verification (`B-008`) |
+| **F — Nursing Toolbox** | COMPLETE (LOCAL) | 9/9 deterministic calculators directly unit-tested, Reset/a11y/live regions, Asian-Indian BMI note | Rendered RN UI tests (`B-007`) |
+| **G — Working Nurse** | COMPLETE (DRAFTS) | 6 India-first CPD/refresher drafts + persistent personal self-study log (`REVIEW REQUIRED` pill preserved) | All 6 drafts unaccredited/unpublished (`B-010`) |
+| **H — Clinical Governance** | COMPLETE (LOCAL) | RBAC, SHA-256 audit chain + strict new-item hash validation, fail-closed `legalClearance`, B-005 subcollections + legacy backfill + `ftx.get(query)` | Live staging Firestore & Java emulator (`B-008`), 0 human approvals (`B-010`) |
+| **I — Platform Quality** | PASS WITH CONDITIONS | 33/33 Jest (386/386), 0 TS, 0 ESLint on changed files, `blockedPermissions`, `eas.json` staging, signing guide | Keystore signing, `B-007`, `B-008`, `B-009`, `TD-M10-01` |

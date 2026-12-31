@@ -39,6 +39,8 @@ export interface MockExamState {
   questions: PracticeQuestion[];
   /** Selected option index by questionId (undefined when unanswered). */
   answers: Record<string, number>;
+  /** Accumulated per-question elapsed seconds by questionId. */
+  questionTimesSec?: Record<string, number>;
   /** Set of questionIds marked for review (stored as array for JSON safety). */
   markedForReview: string[];
   submitted: boolean;
@@ -77,16 +79,44 @@ export interface MockExamSummary {
 export const DEFAULT_MOCK_DURATION_OPTIONS = [10, 20, 30, 45] as const;
 export const DEFAULT_MOCK_COUNT_OPTIONS = [10, 20, 30] as const;
 
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleQuestions(
+  items: PracticeQuestion[],
+  rng: () => number
+): PracticeQuestion[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
 export function createMockExamSession(input: {
   userId: string;
   availableQuestions: PracticeQuestion[];
   config: MockExamConfig;
   nowMs?: number;
   sessionId?: string;
+  seed?: number;
 }): MockExamState {
   const safeCount = Math.max(1, Math.min(Math.floor(input.config.questionCount), input.availableQuestions.length));
   const safeDurationMin = Math.max(1, Math.floor(input.config.durationMinutes));
-  const selected = input.availableQuestions.slice(0, safeCount);
+  const rng = typeof input.seed === "number" && Number.isFinite(input.seed)
+    ? mulberry32(input.seed)
+    : Math.random;
+  const selected = shuffleQuestions(input.availableQuestions, rng).slice(0, safeCount);
   const nowMs = input.nowMs ?? Date.now();
 
   return {
@@ -97,6 +127,7 @@ export function createMockExamSession(input: {
     currentIndex: 0,
     questions: selected,
     answers: {},
+    questionTimesSec: {},
     markedForReview: [],
     submitted: false,
   };
@@ -182,6 +213,23 @@ export function navigateMockTo(state: MockExamState, index: number): MockExamSta
   if (state.questions.length === 0) return state;
   const clamped = Math.max(0, Math.min(index, state.questions.length - 1));
   return { ...state, currentIndex: clamped };
+}
+
+export function addQuestionTime(
+  state: MockExamState,
+  questionId: string,
+  seconds: number
+): MockExamState {
+  if (state.submitted || !questionId) return state;
+  if (!Number.isFinite(seconds) || seconds <= 0) return state;
+  const prev = state.questionTimesSec?.[questionId] ?? 0;
+  return {
+    ...state,
+    questionTimesSec: {
+      ...(state.questionTimesSec ?? {}),
+      [questionId]: Math.round((prev + seconds) * 10) / 10,
+    },
+  };
 }
 
 /**
@@ -304,6 +352,11 @@ export function buildAttemptsFromMockExam(
   for (const q of state.questions) {
     const selected = state.answers[q.id];
     if (selected === undefined) continue;
+    const perQuestionTime = state.questionTimesSec?.[q.id];
+    const resolvedTime =
+      typeof perQuestionTime === "number" && Number.isFinite(perQuestionTime) && perQuestionTime >= 0
+        ? Math.round(perQuestionTime)
+        : avgTime;
     out.push({
       id: `${state.sessionId}_${q.id}`,
       userId: state.userId,
@@ -315,7 +368,7 @@ export function buildAttemptsFromMockExam(
       selectedOptionIndex: selected,
       correctOptionIndex: q.correctOptionIndex,
       isCorrect: selected === q.correctOptionIndex,
-      timeSpentSeconds: avgTime,
+      timeSpentSeconds: resolvedTime,
       attemptedAt: attemptedAtIso,
     });
   }
@@ -362,6 +415,12 @@ export function restoreMockExamState(raw: string | null | undefined): MockExamSt
       answers: parsed.answers && typeof parsed.answers === "object" && !Array.isArray(parsed.answers)
         ? parsed.answers
         : {},
+      questionTimesSec:
+        parsed.questionTimesSec &&
+        typeof parsed.questionTimesSec === "object" &&
+        !Array.isArray(parsed.questionTimesSec)
+          ? parsed.questionTimesSec
+          : {},
       markedForReview: Array.isArray(parsed.markedForReview) ? parsed.markedForReview : [],
       submitted: parsed.submitted,
       submissionReason: parsed.submissionReason,

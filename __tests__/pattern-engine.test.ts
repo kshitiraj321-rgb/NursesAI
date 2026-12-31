@@ -23,7 +23,7 @@ describe("Milestone 1 — NORCET Pattern Intelligence Engine", () => {
     expect(profile.totals.inputRecords).toBe(227);
     expect(profile.totals.validRecords).toBe(227);
     expect(profile.totals.invalidRecords).toBe(0);
-    expect(profile.totals.uniqueSubjects).toBe(7);
+    expect(profile.totals.uniqueSubjects).toBe(11);
     expect(profile.totals.uniqueNormalizedStems).toBe(226);
     expect(profile.totals.exactDuplicateStems).toBe(1);
     expect(JSON.stringify(realQuestions)).toBe(beforeSnapshot);

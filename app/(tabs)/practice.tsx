@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { View, Text, ActivityIndicator } from "react-native";
 import { router } from "expo-router";
 import { practiceRepository } from "../../data/practice/repository";
+import { usePracticeStoreVersion } from "../../hooks/usePracticeStoreVersion";
 import { useAuth } from "../../context/AuthContext";
 import type { PracticeMode } from "../../data/types/practice";
 import {
@@ -55,9 +56,38 @@ const PRACTICE_MODES: ModeDefinition[] = [
 
 export default function PracticeScreen() {
   const { uid: userId } = useAuth();
+  const storeVersion = usePracticeStoreVersion();
+
+  const rec = useMemo(
+    () => (userId ? practiceRepository.getRecommendedNextAction(userId) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [userId, storeVersion]
+  );
+
+  const modeCounts = useMemo(() => {
+    const counts = {} as Record<PracticeMode, number>;
+    for (const item of PRACTICE_MODES) {
+      counts[item.mode] = practiceRepository.getQuestionsForMode(item.mode).length;
+    }
+    return counts;
+  }, []);
+
+  const modeNeedsReview = useMemo(() => {
+    const draftFlags = {} as Record<PracticeMode, boolean>;
+    for (const item of PRACTICE_MODES) {
+      const modeQs = practiceRepository.getQuestionsForMode(item.mode);
+      draftFlags[item.mode] =
+        (item.mode === "CONCEPT_CHECK" || item.mode === "MNEMONIC_RECALL") &&
+        modeQs.some((q) => q.meta?.verificationStatus !== "HUMAN_VERIFIED" && q.meta?.verificationStatus !== "PUBLISHED");
+    }
+    return draftFlags;
+  }, []);
+
   if (!userId) return <AuthRequiredState title="Practice" />;
   const activeMistakes = practiceRepository.getActiveMistakes(userId);
   const adaptiveRecs = practiceRepository.getAdaptiveRecommendations(userId, undefined, 3);
+  const hydration = practiceRepository.getHydrationState(userId);
+  const dueCount = hydration.status === "HYDRATED" ? practiceRepository.getDueForReview(userId).length : 0;
 
   const handleLaunchMode = (mode: PracticeMode) => {
     router.push({
@@ -91,8 +121,7 @@ export default function PracticeScreen() {
               </Text>
             </View>
             {(() => {
-              const rec = practiceRepository.getRecommendedNextAction(userId);
-              if (rec.status === "UNAVAILABLE" || rec.status === "ERROR") {
+              if (!rec || rec.status === "UNAVAILABLE" || rec.status === "ERROR") {
                 return <Pill label="Checking..." variant="info" size="sm" />;
               }
               if (rec.action === "REVIEW_MISTAKES") {
@@ -107,16 +136,14 @@ export default function PracticeScreen() {
 
           <Text className="text-teal-100/90 text-sm leading-5 mb-5 font-sans">
             {(() => {
-              const rec = practiceRepository.getRecommendedNextAction(userId);
-              if (rec.status === "UNAVAILABLE") return "Loading practice data...";
+              if (!rec || rec.status === "UNAVAILABLE") return "Loading practice data...";
               if (rec.status === "ERROR") return "Unable to load recommendation.";
               return rec.reason;
             })()}
           </Text>
 
           {(() => {
-            const rec = practiceRepository.getRecommendedNextAction(userId);
-            if (rec.status !== "AVAILABLE" || rec.action === "NONE") return null;
+            if (!rec || rec.status !== "AVAILABLE" || rec.action === "NONE") return null;
 
             let label = "";
             let variant: "emerald" | "primary" | "rose" | "outline" | "white" = "white";
@@ -195,7 +222,6 @@ export default function PracticeScreen() {
               </Text>
             </View>
             {(() => {
-              const hydration = practiceRepository.getHydrationState(userId);
               if (hydration.status === "LOADING" || hydration.status === "UNHYDRATED") {
                 return (
                   <View className="flex-row items-center" accessibilityLabel="Loading spaced review status">
@@ -206,7 +232,6 @@ export default function PracticeScreen() {
               if (hydration.status === "ERROR") {
                 return <Pill label="Data Error" variant="error" size="sm" />;
               }
-              const dueCount = practiceRepository.getDueForReview(userId).length;
               if (dueCount === 0) {
                 return <Pill label="No Review Due" variant="success" size="sm" />;
               }
@@ -216,14 +241,12 @@ export default function PracticeScreen() {
 
           <Text className="text-slate-body dark:text-slate-400 text-[13px] leading-5 mb-4 font-sans" accessibilityLabel="Review concepts due for retention practice">
             {(() => {
-              const hydration = practiceRepository.getHydrationState(userId);
               if (hydration.status === "LOADING" || hydration.status === "UNHYDRATED") {
                 return "Checking for concepts due for retention practice...";
               }
               if (hydration.status === "ERROR") {
                 return "Unable to load review status. Please try again later.";
               }
-              const dueCount = practiceRepository.getDueForReview(userId).length;
               if (dueCount === 0) {
                 return "You have no concepts due for review. Keep practicing to build mastery!";
               }
@@ -231,18 +254,12 @@ export default function PracticeScreen() {
             })()}
           </Text>
 
-          {(() => {
-            const hydration = practiceRepository.getHydrationState(userId);
-            const dueCount = hydration.status === "HYDRATED" ? practiceRepository.getDueForReview(userId).length : 0;
-            return (
-              <PrimaryButton
-                label={dueCount > 0 ? "Start Review →" : "No Review Due"}
-                variant="primary"
-                onPress={() => router.push({ pathname: "/practice-session", params: { isReviewSession: "true" } })}
-                disabled={dueCount === 0 || hydration.status !== "HYDRATED"}
-              />
-            );
-          })()}
+          <PrimaryButton
+            label={dueCount > 0 ? "Start Review →" : "No Review Due"}
+            variant="primary"
+            onPress={() => router.push({ pathname: "/practice-session", params: { isReviewSession: "true" } })}
+            disabled={dueCount === 0 || hydration.status !== "HYDRATED"}
+          />
         </View>
       </View>
 
@@ -340,17 +357,51 @@ export default function PracticeScreen() {
           subtitle="Concept-anchored active practice loops"
         />
 
-        {PRACTICE_MODES.map((item) => (
-          <ModeCard
-            key={item.mode}
-            mode={item.mode}
-            title={item.title}
-            subtitle={item.subtitle}
-            icon={item.icon}
-            badge={item.badge}
-            onPress={() => handleLaunchMode(item.mode)}
-          />
-        ))}
+        {PRACTICE_MODES.map((item) => {
+          const count = modeCounts[item.mode] ?? 0;
+          if (count === 0) {
+            return (
+              <View
+                key={item.mode}
+                accessible
+                accessibilityLabel={`${item.title}, Coming soon, 0 questions available`}
+                accessibilityState={{ disabled: true }}
+                className="bg-surface dark:bg-slate-800/60 border border-border-subtle dark:border-slate-700 p-5 rounded-[20px] mb-3 flex-row items-center justify-between min-h-[74px] opacity-60"
+              >
+                <View className="flex-row items-center flex-1 mr-2">
+                  <Text className="text-3xl mr-3">{item.icon}</Text>
+                  <View className="flex-1">
+                    <View className="flex-row items-center justify-between mb-1">
+                      <Text className="text-navy dark:text-white font-bold text-[15px] font-sans">
+                        {item.title}
+                      </Text>
+                      <Pill label="Coming Soon • 0 Questions" variant="warning" size="sm" />
+                    </View>
+                    <Text className="text-slate-body dark:text-slate-400 text-sm leading-5 font-sans">
+                      {item.subtitle}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            );
+          }
+
+          const badgeLabel = modeNeedsReview[item.mode]
+            ? "Draft • Review Required"
+            : item.badge;
+
+          return (
+            <ModeCard
+              key={item.mode}
+              mode={item.mode}
+              title={item.title}
+              subtitle={`${item.subtitle} (${count} available)`}
+              icon={item.icon}
+              badge={badgeLabel}
+              onPress={() => handleLaunchMode(item.mode)}
+            />
+          );
+        })}
       </View>
     </AppScreen>
   );

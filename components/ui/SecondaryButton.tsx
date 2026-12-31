@@ -34,6 +34,7 @@ export function SecondaryButton({
         disabled ? "opacity-40" : "active:bg-slate-100 dark:active:bg-slate-800"
       }`}
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled }}
     >
       {icon && <Text className="mr-2 text-base">{icon}</Text>}

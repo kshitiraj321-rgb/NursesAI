@@ -162,8 +162,11 @@ export default function ProfileScreen() {
       </View>
 
       {signOutError && (
-        <View className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 rounded-xl p-3 mb-3">
-          <Text className="text-rose-700 dark:text-rose-300 text-xs text-center">
+        <View
+          accessibilityRole="alert"
+          className="bg-[#2C1215] border border-[#F87171]/60 rounded-xl p-3 mb-3"
+        >
+          <Text className="text-[#FECACA] text-xs text-center">
             {signOutError}
           </Text>
         </View>

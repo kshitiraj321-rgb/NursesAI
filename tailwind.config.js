@@ -32,6 +32,12 @@ module.exports = {
         "clinical-blue-pressed": "#3AA6F5",
         "clinical-blue-light": "#102A3D",
         "clinical-blue-border": "#1F4F73",
+        "surface-cream": "#09141E",
+        "surface-charcoal": "#09141E",
+        "clinical-teal-light": "#0F2A26",
+        "clinical-teal-border": "#1F5C4A",
+        "clinical-pine-light": "#0D2620",
+        "clinical-pine-border": "#1B5240",
 
         // ─── NurseAI Semantic Design Tokens (Dark Primary) ──────────────
         // Surfaces

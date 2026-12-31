@@ -33,6 +33,10 @@ export interface KnowledgeStore {
   getDocumentHashes(): Set<string>;
   getAllChunks(): IndexedChunk[];
   getStats(): { sources: number; documents: number; chunks: number };
+  promoteChunk(
+    chunkId: string,
+    status: IndexedChunk["verificationStatus"]
+  ): IndexedChunk | null;
   save(): void;
 }
 
@@ -180,6 +184,30 @@ function readSnapshotSafe(
   }
 }
 
+function writeSnapshotAtomic(
+  resolved: string,
+  bakPath: string,
+  snapshot: KnowledgeStoreSnapshot
+): void {
+  // Keep last known-good backup before replacing primary file
+  if (fs.existsSync(resolved)) {
+    fs.copyFileSync(resolved, bakPath);
+  }
+
+  const tmpPath = `${resolved}.${process.pid}.${crypto.randomUUID()}.tmp`;
+  try {
+    fs.writeFileSync(tmpPath, JSON.stringify(snapshot, null, 2), "utf8");
+    fs.renameSync(tmpPath, resolved);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {
+      // Ignore cleanup errors for temporary file
+    }
+    throw err;
+  }
+}
+
 function applyUpsertDoc(
   snapshot: KnowledgeStoreSnapshot,
   docMeta: Omit<KnowledgeDocumentRecord, "chunkIds">,
@@ -285,6 +313,31 @@ export function createFileKnowledgeStore(
       };
     },
 
+    promoteChunk(chunkId, status) {
+      if (!chunkId || typeof chunkId !== "string") return null;
+      fs.mkdirSync(path.dirname(resolved), { recursive: true });
+      return withFileLock(lockPath, lockTimeoutMs, staleLockMs, () => {
+        const latest = readSnapshotSafe(resolved, bakPath, allowBackupRecovery);
+        const existing = latest.chunks[chunkId];
+        if (!existing) {
+          return null;
+        }
+        const updatedChunk: IndexedChunk = {
+          ...existing,
+          verificationStatus: status,
+        };
+        latest.chunks[chunkId] = updatedChunk;
+        latest.updatedAt = new Date().toISOString();
+
+        writeSnapshotAtomic(resolved, bakPath, latest);
+
+        // Update in-memory state ONLY after atomic rename succeeds
+        state.chunks[chunkId] = { ...updatedChunk };
+        state.updatedAt = latest.updatedAt;
+        return { ...updatedChunk };
+      });
+    },
+
     save() {
       fs.mkdirSync(path.dirname(resolved), { recursive: true });
       withFileLock(lockPath, lockTimeoutMs, staleLockMs, () => {
@@ -298,14 +351,7 @@ export function createFileKnowledgeStore(
         }
         latest.updatedAt = new Date().toISOString();
 
-        // Keep last known-good backup before replacing primary file
-        if (fs.existsSync(resolved)) {
-          fs.copyFileSync(resolved, bakPath);
-        }
-
-        const tmpPath = `${resolved}.${process.pid}.${crypto.randomUUID()}.tmp`;
-        fs.writeFileSync(tmpPath, JSON.stringify(latest, null, 2), "utf8");
-        fs.renameSync(tmpPath, resolved);
+        writeSnapshotAtomic(resolved, bakPath, latest);
 
         state = latest;
         pendingSources.length = 0;

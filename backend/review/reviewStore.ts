@@ -4,6 +4,7 @@ import * as path from "path";
 import type { IndexedChunk } from "../rag/hybridRetriever.ts";
 import type { GeneratedQuestionReviewItem } from "../norcet/generationPipeline.ts";
 import {
+  assertValidSha256ContentHash,
   type ClinicalReviewItem,
   type ReviewAuditEvent,
   type ReviewVersionSnapshot,
@@ -35,7 +36,7 @@ function makeCreatedAudit(item: ClinicalReviewItem, actorUid: string): ReviewAud
     itemId: item.itemId,
     action: "CREATED",
     actorUid,
-    actorRoles: ["ADMIN"],
+    actorRoles: [],
     previousStatus: null,
     newStatus: "REVIEW_REQUIRED",
     itemVersion: 1,
@@ -67,6 +68,7 @@ export function buildReviewItemFromChunk(
   chunk: IndexedChunk,
   conflictInfo?: { hasConflict: boolean; conflictNote?: string; conflictingItemIds?: string[] }
 ): ClinicalReviewItem {
+  assertValidSha256ContentHash(chunk.contentHash, `chunk:${chunk.chunkId}`);
   const now = new Date().toISOString();
   const hasValidUrl = /^https?:\/\//i.test(chunk.sourceUrl || "");
   return {
@@ -121,6 +123,7 @@ export function buildReviewItemFromQuestion(
     .createHash("sha256")
     .update(JSON.stringify({ questionText: c.questionText, options: c.options, answer: c.correctOptionIndex }), "utf8")
     .digest("hex");
+  assertValidSha256ContentHash(contentHash, `question:${c.id}`);
 
   return {
     itemId: `rev_q_${c.id}`,
@@ -150,8 +153,21 @@ export function buildReviewItemFromQuestion(
   };
 }
 
+export interface SeedItemOptions {
+  /**
+   * When true, strictly reject non-64-hex SHA-256 `contentHash` values on
+   * newly created/ingested review items. Defaults to false for backward
+   * compatibility with legacy synthetic placeholder hashes in existing tests.
+   */
+  strictContentHash?: boolean;
+}
+
 export interface SeedableReviewStore extends ClinicalReviewStore {
-  seedItem(item: ClinicalReviewItem, actorUid?: string): Promise<boolean>;
+  seedItem(
+    item: ClinicalReviewItem,
+    actorUid?: string,
+    options?: SeedItemOptions
+  ): Promise<boolean>;
 }
 
 /**
@@ -175,7 +191,10 @@ export function createInMemoryReviewStore(): SeedableReviewStore {
   }
 
   return {
-    async seedItem(item, actorUid = "system-ingestion") {
+    async seedItem(item, actorUid = "system-ingestion", options) {
+      if (options?.strictContentHash) {
+        assertValidSha256ContentHash(item.contentHash, item.itemId);
+      }
       return runSerialized(async () => {
         if (items.has(item.itemId)) return false;
         const safe: ClinicalReviewItem = {
@@ -310,7 +329,10 @@ export function createFileReviewStore(filePath: string): SeedableReviewStore {
   }
 
   return {
-    async seedItem(item, actorUid = "system-ingestion") {
+    async seedItem(item, actorUid = "system-ingestion", options) {
+      if (options?.strictContentHash) {
+        assertValidSha256ContentHash(item.contentHash, item.itemId);
+      }
       return runSerialized(async () => {
         const snap = load();
         if (snap.items[item.itemId]) return false;
@@ -387,6 +409,7 @@ export function createFileReviewStore(filePath: string): SeedableReviewStore {
  */
 export interface ReviewFirestoreDocRef {
   get(): Promise<{ exists: boolean; data(): Record<string, unknown> | undefined }>;
+  collection?(subpath: string): ReviewFirestoreCollectionLike;
 }
 
 export interface ReviewFirestoreTxLike {
@@ -396,7 +419,7 @@ export interface ReviewFirestoreTxLike {
 
 export interface ReviewFirestoreCollectionLike {
   doc(id: string): ReviewFirestoreDocRef;
-  get(): Promise<{ docs: { data(): Record<string, unknown> }[] }>;
+  get(): Promise<{ docs: { id?: string; data(): Record<string, unknown> }[] }>;
 }
 
 export interface ReviewFirestoreLike {
@@ -409,10 +432,54 @@ export const REVIEW_COLLECTIONS = {
   audit: "clinicalReviewAudit",
   versions: "clinicalReviewVersions",
   idempotency: "clinicalReviewIdempotency",
+  auditSubcollection: "auditEvents",
+  versionsSubcollection: "versions",
 } as const;
+
+function padSeq(seq: number): string {
+  return String(seq).padStart(8, "0");
+}
+
+async function readSubcollectionInTx(
+  ftx: ReviewFirestoreTxLike,
+  col: ReviewFirestoreCollectionLike
+): Promise<{ docs: { id?: string; data(): Record<string, unknown> }[] }> {
+  // Real Firebase Admin SDK Firestore.Transaction supports get(Query) alongside
+  // get(DocumentReference). Prefer transactional query reads so subcollections
+  // participate in the transaction snapshot; fall back to col.get() only for
+  // minimal test doubles that lack query-read support.
+  if (typeof ftx.get === "function") {
+    try {
+      const snap = await (
+        ftx.get as unknown as (query: ReviewFirestoreCollectionLike) => Promise<unknown>
+      )(col);
+      if (snap && typeof snap === "object" && Array.isArray((snap as { docs?: unknown }).docs)) {
+        return snap as { docs: { id?: string; data(): Record<string, unknown> }[] };
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (/read.*before.*write|all reads/i.test(msg)) {
+        throw err;
+      }
+      if (/not supported|unsupported|document reference/i.test(msg)) {
+        return col.get();
+      }
+      throw err;
+    }
+  }
+  return col.get();
+}
 
 /**
  * Transactional Firestore adapter for staging/production multi-instance deployments.
+ *
+ * B-005 subcollection storage layout:
+ * - New audit events: `clinicalReviewItems/{itemId}/auditEvents/{paddedSeq}`
+ *   + updates `lastEventSeq` / `lastEventHash` on `clinicalReviewItems/{itemId}`
+ * - New version snapshots: `clinicalReviewItems/{itemId}/versions/{paddedVersion}`
+ * - Backward-compatible fallback reads: if a subcollection is empty, falls back
+ *   to legacy `clinicalReviewAudit/{itemId}` or `clinicalReviewVersions/{itemId}`.
+ *
  * Security model: collections are strictly server-only via Firebase Admin SDK;
  * all client reads/writes are blocked by default-deny in `firestore.rules`.
  */
@@ -422,6 +489,14 @@ export function createFirestoreReviewStore(db: ReviewFirestoreLike): ClinicalRev
   const versionsCol = () => db.collection(REVIEW_COLLECTIONS.versions);
   const idempotencyCol = () => db.collection(REVIEW_COLLECTIONS.idempotency);
 
+  const subCol = (itemId: string, subpath: string): ReviewFirestoreCollectionLike => {
+    const parentRef = itemsCol().doc(itemId);
+    if (typeof parentRef.collection === "function") {
+      return parentRef.collection(subpath);
+    }
+    return db.collection(`${REVIEW_COLLECTIONS.items}/${itemId}/${subpath}`);
+  };
+
   return {
     async runTransaction<T>(fn: (tx: ClinicalReviewTx) => Promise<T>): Promise<T> {
       return db.runTransaction(async (ftx) => {
@@ -429,6 +504,8 @@ export function createFirestoreReviewStore(db: ReviewFirestoreLike): ClinicalRev
         // (required by real Firebase Admin SDK Firestore transactions).
         const auditCache = new Map<string, ReviewAuditEvent[]>();
         const versionCache = new Map<string, ReviewVersionSnapshot[]>();
+        const auditNeedsBackfill = new Set<string>();
+        const versionNeedsBackfill = new Set<string>();
 
         const tx: ClinicalReviewTx = {
           async getItem(itemId) {
@@ -440,9 +517,26 @@ export function createFirestoreReviewStore(db: ReviewFirestoreLike): ClinicalRev
           },
           async getAuditHistory(itemId) {
             if (auditCache.has(itemId)) return [...auditCache.get(itemId)!];
-            const snap = await ftx.get(auditCol().doc(itemId));
-            const events = snap.data()?.events;
-            const list = Array.isArray(events) ? (events as ReviewAuditEvent[]) : [];
+            // Read B-005 subcollection first inside the transaction when supported
+            const subSnap = await readSubcollectionInTx(
+              ftx,
+              subCol(itemId, REVIEW_COLLECTIONS.auditSubcollection)
+            );
+            let list: ReviewAuditEvent[];
+            if (subSnap.docs.length > 0) {
+              list = subSnap.docs
+                .map((d) => ({ id: d.id, data: d.data() as unknown as ReviewAuditEvent }))
+                .sort((a, b) => (a.id ?? "").localeCompare(b.id ?? "") || a.data.itemVersion - b.data.itemVersion || a.data.timestamp.localeCompare(b.data.timestamp))
+                .map((entry) => entry.data);
+            } else {
+              // Backward-compatible fallback to legacy single-doc array
+              const legacySnap = await ftx.get(auditCol().doc(itemId));
+              const events = legacySnap.data()?.events;
+              list = Array.isArray(events) ? (events as ReviewAuditEvent[]) : [];
+              if (list.length > 0) {
+                auditNeedsBackfill.add(itemId);
+              }
+            }
             auditCache.set(itemId, list);
             return [...list];
           },
@@ -453,15 +547,52 @@ export function createFirestoreReviewStore(db: ReviewFirestoreLike): ClinicalRev
                 `Firestore tx invariant violation: getAuditHistory(${event.itemId}) must be read before appendAuditEvent`
               );
             }
+            // Backfill legacy single-doc audit events into the subcollection before appending
+            // so the first post-migration write never orphans earlier hash-chained events.
+            if (auditNeedsBackfill.has(event.itemId)) {
+              for (let i = 0; i < prev.length; i += 1) {
+                ftx.set(
+                  subCol(event.itemId, REVIEW_COLLECTIONS.auditSubcollection).doc(padSeq(i + 1)),
+                  { ...prev[i] } as Record<string, unknown>
+                );
+              }
+              auditNeedsBackfill.delete(event.itemId);
+            }
+            const nextSeq = prev.length + 1;
             const next = [...prev, { ...event }];
             auditCache.set(event.itemId, next);
-            ftx.set(auditCol().doc(event.itemId), { itemId: event.itemId, events: next });
+            ftx.set(
+              subCol(event.itemId, REVIEW_COLLECTIONS.auditSubcollection).doc(padSeq(nextSeq)),
+              { ...event } as Record<string, unknown>
+            );
+            ftx.set(
+              itemsCol().doc(event.itemId),
+              { lastEventSeq: nextSeq, lastEventHash: event.eventHash },
+              { merge: true }
+            );
           },
           async getVersionHistory(itemId) {
             if (versionCache.has(itemId)) return [...versionCache.get(itemId)!];
-            const snap = await ftx.get(versionsCol().doc(itemId));
-            const snapshots = snap.data()?.snapshots;
-            const list = Array.isArray(snapshots) ? (snapshots as ReviewVersionSnapshot[]) : [];
+            // Read B-005 subcollection first inside the transaction when supported
+            const subSnap = await readSubcollectionInTx(
+              ftx,
+              subCol(itemId, REVIEW_COLLECTIONS.versionsSubcollection)
+            );
+            let list: ReviewVersionSnapshot[];
+            if (subSnap.docs.length > 0) {
+              list = subSnap.docs
+                .map((d) => ({ id: d.id, data: d.data() as unknown as ReviewVersionSnapshot }))
+                .sort((a, b) => (a.id ?? "").localeCompare(b.id ?? "") || a.data.version - b.data.version)
+                .map((entry) => entry.data);
+            } else {
+              // Backward-compatible fallback to legacy single-doc array
+              const legacySnap = await ftx.get(versionsCol().doc(itemId));
+              const snapshots = legacySnap.data()?.snapshots;
+              list = Array.isArray(snapshots) ? (snapshots as ReviewVersionSnapshot[]) : [];
+              if (list.length > 0) {
+                versionNeedsBackfill.add(itemId);
+              }
+            }
             versionCache.set(itemId, list);
             return [...list];
           },
@@ -472,9 +603,22 @@ export function createFirestoreReviewStore(db: ReviewFirestoreLike): ClinicalRev
                 `Firestore tx invariant violation: getVersionHistory(${snapshot.itemId}) must be read before saveVersionSnapshot`
               );
             }
+            // Backfill legacy single-doc version snapshots so v1 remains readable after migration.
+            if (versionNeedsBackfill.has(snapshot.itemId)) {
+              for (const legacySnapshot of prev) {
+                ftx.set(
+                  subCol(snapshot.itemId, REVIEW_COLLECTIONS.versionsSubcollection).doc(padSeq(legacySnapshot.version)),
+                  { ...legacySnapshot } as Record<string, unknown>
+                );
+              }
+              versionNeedsBackfill.delete(snapshot.itemId);
+            }
             const next = [...prev, { ...snapshot }];
             versionCache.set(snapshot.itemId, next);
-            ftx.set(versionsCol().doc(snapshot.itemId), { itemId: snapshot.itemId, snapshots: next });
+            ftx.set(
+              subCol(snapshot.itemId, REVIEW_COLLECTIONS.versionsSubcollection).doc(padSeq(snapshot.version)),
+              { ...snapshot } as Record<string, unknown>
+            );
           },
           async getIdempotencyResult(key) {
             const snap = await ftx.get(idempotencyCol().doc(key));

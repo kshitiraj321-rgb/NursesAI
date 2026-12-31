@@ -3,6 +3,7 @@ import {
   ALLOWED_REVIEW_TRANSITIONS,
   hasReviewPermission,
   isCitationValid,
+  isValidSha256Hex,
   ReviewWorkflowError,
   type ClinicalReviewItem,
   type ClinicalRole,
@@ -255,12 +256,78 @@ function buildAuditAndSnapshot(
   return { event, snapshot };
 }
 
-export function createClinicalReviewService(store: ClinicalReviewStore) {
+function recomputeItemContentHash(item: ClinicalReviewItem): string | null {
+  if (item.itemType === "KNOWLEDGE_CHUNK" && item.evidence && typeof item.evidence.text === "string") {
+    return crypto.createHash("sha256").update(item.evidence.text, "utf8").digest("hex");
+  }
+  if (item.itemType === "NORCET_QUESTION" && item.question) {
+    return crypto
+      .createHash("sha256")
+      .update(
+        JSON.stringify({
+          questionText: item.question.stem,
+          options: item.question.options,
+          answer: item.question.correctOptionIndex,
+        }),
+        "utf8"
+      )
+      .digest("hex");
+  }
+  return null;
+}
+
+function assertContentHashIntegrity(
+  item: ClinicalReviewItem,
+  versionHistory: ReviewVersionSnapshot[]
+): void {
+  if (!item.contentHash || typeof item.contentHash !== "string") {
+    throw new ReviewWorkflowError(
+      "CONTENT_HASH_MISMATCH",
+      "Item is missing contentHash and cannot be approved or published."
+    );
+  }
+
+  // Verify against initial version snapshot if available (detects hash tampering even for legacy synthetic hashes)
+  if (versionHistory.length > 0 && versionHistory[0].contentHash !== item.contentHash) {
+    throw new ReviewWorkflowError(
+      "CONTENT_HASH_MISMATCH",
+      `Content hash mismatch for ${item.itemId}: current hash does not match initial version snapshot.`
+    );
+  }
+
+  // For SHA-256 content hashes, fail closed if recomputed hash does not match stored hash
+  if (isValidSha256Hex(item.contentHash)) {
+    const recomputed = recomputeItemContentHash(item);
+    if (!recomputed || recomputed.toLowerCase() !== item.contentHash.toLowerCase()) {
+      throw new ReviewWorkflowError(
+        "CONTENT_HASH_MISMATCH",
+        `Content hash integrity check failed for ${item.itemId}: payload appears modified since ingestion.`
+      );
+    }
+  }
+}
+
+export interface ClinicalReviewServiceOptions {
+  /**
+   * Optional hook called after a review item is committed to PUBLISHED status
+   * (e.g. to propagate verificationStatus: "PUBLISHED" into the RAG knowledge store).
+   */
+  onPublished?: (item: ClinicalReviewItem) => Promise<void> | void;
+}
+
+export function createClinicalReviewService(
+  store: ClinicalReviewStore,
+  options: ClinicalReviewServiceOptions = {}
+) {
   async function mutateWithGovernance(
     actor: ReviewerIdentity | null | undefined,
     permission: ReviewPermission,
     input: ReviewDecisionInput,
-    handler: (item: ClinicalReviewItem, nowIso: string) => {
+    handler: (
+      item: ClinicalReviewItem,
+      nowIso: string,
+      versionHistory: ReviewVersionSnapshot[]
+    ) => {
       updated: ClinicalReviewItem;
       action: ReviewActionType;
       previousStatus: ReviewStatus;
@@ -309,10 +376,10 @@ export function createClinicalReviewService(store: ClinicalReviewStore) {
 
       const prevEvents = await tx.getAuditHistory(input.itemId);
       // Pre-read version history before writes so Firestore adapter never does read-after-write
-      await tx.getVersionHistory(input.itemId);
+      const versionHistory = await tx.getVersionHistory(input.itemId);
 
       const { updated, action, previousStatus, reason, conflictAcknowledged } =
-        handler(cloneItem(current), nowIso);
+        handler(cloneItem(current), nowIso, versionHistory);
 
       // Final hard invariant: published is strictly true only when status === PUBLISHED
       if (updated.status !== "PUBLISHED") {
@@ -539,10 +606,11 @@ export function createClinicalReviewService(store: ClinicalReviewStore) {
       actor: ReviewerIdentity | null | undefined,
       input: ReviewDecisionInput
     ): Promise<ClinicalReviewItem> {
-      return mutateWithGovernance(actor, "APPROVE_CLINICAL", input, (item, nowIso) => {
+      return mutateWithGovernance(actor, "APPROVE_CLINICAL", input, (item, nowIso, versionHistory) => {
         assertValidTransition(item.status, "HUMAN_VERIFIED");
         assertCitationsPresent(item);
         assertLegalClearance(item);
+        assertContentHashIntegrity(item, versionHistory);
         if (item.hasConflict && input.conflictAcknowledged !== true) {
           throw new ReviewWorkflowError(
             "CONFLICT_NOT_ACKNOWLEDGED",
@@ -568,22 +636,32 @@ export function createClinicalReviewService(store: ClinicalReviewStore) {
       actor: ReviewerIdentity | null | undefined,
       input: ReviewDecisionInput
     ): Promise<ClinicalReviewItem> {
-      return mutateWithGovernance(actor, "PUBLISH_CLINICAL", input, (item, nowIso) => {
-        assertValidTransition(item.status, "PUBLISHED");
-        assertCitationsPresent(item);
-        assertLegalClearance(item);
-        const previousStatus = item.status;
-        item.status = "PUBLISHED";
-        item.published = true;
-        item.publishedByUid = actor!.uid;
-        item.publishedAt = nowIso;
-        return {
-          updated: item,
-          action: "PUBLISHED",
-          previousStatus,
-          reason: input.reason?.trim(),
-        };
-      });
+      const published = await mutateWithGovernance(
+        actor,
+        "PUBLISH_CLINICAL",
+        input,
+        (item, nowIso, versionHistory) => {
+          assertValidTransition(item.status, "PUBLISHED");
+          assertCitationsPresent(item);
+          assertLegalClearance(item);
+          assertContentHashIntegrity(item, versionHistory);
+          const previousStatus = item.status;
+          item.status = "PUBLISHED";
+          item.published = true;
+          item.publishedByUid = actor!.uid;
+          item.publishedAt = nowIso;
+          return {
+            updated: item,
+            action: "PUBLISHED",
+            previousStatus,
+            reason: input.reason?.trim(),
+          };
+        }
+      );
+      if (options.onPublished) {
+        await options.onPublished(cloneItem(published));
+      }
+      return published;
     },
   };
 }

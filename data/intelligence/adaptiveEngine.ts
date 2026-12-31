@@ -88,7 +88,7 @@ export function buildAdaptiveRecommendations(input: {
       priorityScore: 100 + m.failureCount * 15,
       conceptId: m.conceptId,
       topicId: m.topicId,
-      recommendedMode: "CONCEPT_CHECK",
+      recommendedMode: m.conceptId ? "CONCEPT_CHECK" : "MCQ",
       reason: `Unresolved mistake (${m.failureCount} failure${m.failureCount === 1 ? "" : "s"}). Answer ${remaining} more correctly in a row to resolve.`,
       contributingFactors: [
         `status=${m.status}`,

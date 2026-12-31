@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedBy": "scripts/repair-question-mappings.js",
+  "totalQuestions": 227,
+  "totalRepaired": 161,
+  "subjectReclassifications": 32,
+  "repairs": [
+    {
+      "questionId": "pq_05_community_pdf_1",
+      "subjectId": "subj_community_health_nursing",
+      "oldTopicId": "topic_community_health_nursing_immunization",
+      "newTopicId": "topic_community_health_nursing_prevention",
+      "oldConceptId": "concept_topic_community_health_nursing_immunization_definition",
+      "newConceptId": "concept_topic_community_health_nursing_prevention_definition",
+      "reason": "Immunization and cold-chain handling are primary prevention measures within Community Health Nursing."
+    },
+    {
+      "questionId": "pq_05_community_pdf_2",
+      "subjectId": "subj_community_health_nursing",
+      "oldTopicId": "topic_community_health_nursing_infection_control",
+      "newTopicId": "topic_community_health_nursing_prevention",
+      "oldConceptId": "concept_topic_community_health_nursing_infection_control_definition",
+      "newConceptId": "concept_topic_community_health_nursing_prevention_nursing_management",
+      "reason": "Needle-stick injury post-exposure protocol is disease prevention within Community Health Nursing."
+    },
+    {
+      "questionId": "pq_05_community_pdf_3",
+      "subjectId": "subj_community_health_nursing",
+      "oldTopicId": "topic_community_health_nursing_immunization",
+      "newTopicId": "topic_community_health_nursing_national_programs",
+      "oldConceptId": "concept_topic_community_health_nursing_immunization_definition",
+      "newConceptId": "concept_topic_community_health_nursing_national_programs_definition",
+      "reason": "Mission Indradhanush is a national immunization program; mapped to national_programs within Community Health Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_1",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_procedures",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_procedures_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_nursing_management",
+      "reason": "Orphaned slug alias for nursing procedures; mapped directly to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_2",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_im_injection",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_nursing_management",
+      "reason": "Intramuscular injection site selection is a core nursing procedure within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_3",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_drug_administration",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_drug_administration_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Safe medication site selection (nitroglycerin patch) maps to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_4",
+      "subjectId": "subj_anatomy",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_anatomy",
+      "newTopicId": "topic_anatomy_cvs",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_anatomy_definition",
+      "newConceptId": "concept_topic_anatomy_cvs_definition",
+      "reason": "Reclassified subject: venous blood flow sequence from external jugular vein to heart directly matches Anatomy > cvs."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_5",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_cpr",
+      "newTopicId": "topic_fundamentals_of_nursing_cpr_bls",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_cpr_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_cpr_bls_definition",
+      "reason": "Orphaned slug alias for CPR/BLS; mapped directly to cpr_bls within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_7",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_hygiene",
+      "newTopicId": "topic_fundamentals_of_nursing_infection_control",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_hygiene_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_infection_control_nursing_management",
+      "reason": "Female perineal cleaning/hygiene prevents ascending infection; mapped to infection_control within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_9",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_assessment",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Bedside physical/sensory assessment techniques (tuning fork, whisper test) map to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_11",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_poisoning",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_poisoning_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Gastric lavage contraindications in poisoning are patient safety rules within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_12",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_iv_fluids",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_iv_fluids_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "IV fluid tonicity selection is a core nursing procedure within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_13",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_procedures",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_procedures_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_nursing_management",
+      "reason": "Orphaned slug alias for nursing procedures; mapped directly to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_14",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_cpr",
+      "newTopicId": "topic_fundamentals_of_nursing_cpr_bls",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_cpr_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_cpr_bls_nursing_management",
+      "reason": "Orphaned slug alias for CPR/BLS; mapped directly to cpr_bls within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_15",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_hemodynamic",
+      "newTopicId": "topic_fundamentals_of_nursing_vital_signs",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_hemodynamic_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_vital_signs_nursing_management",
+      "reason": "Central venous pressure (CVP) hemodynamic assessment maps to vital_signs within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_17",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_bandaging",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_bandaging_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Joint bandaging technique is a core nursing procedure within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_18",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_im_injection",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Intramuscular injection site selection is a core nursing procedure within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_19",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_catheterization",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_catheterization_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Foley catheter balloon inflation and sizing are core nursing procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_20",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_lab_values",
+      "newTopicId": "topic_fundamentals_of_nursing_vital_signs",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_vital_signs_definition",
+      "reason": "Normal adult serum potassium reference value aligns with baseline physiological monitoring; mapped to vital_signs within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_21",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_oxygen_therapy",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_oxygen_therapy_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Oxygen delivery device (Venturi mask) operation maps to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_22",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_wound_care",
+      "newTopicId": "topic_fundamentals_of_nursing_infection_control",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_wound_care_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_infection_control_nursing_management",
+      "reason": "Aseptic surgical wound cleaning direction prevents contamination; mapped to infection_control within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_23",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_bmw",
+      "newTopicId": "topic_fundamentals_of_nursing_infection_control",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_bmw_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_infection_control_nursing_management",
+      "reason": "Color-coded biomedical waste segregation is infection control within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_24",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_iv_fluids",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_iv_fluids_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "IV fluid tonicity selection is a core nursing procedure within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_25",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_mobility",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_mobility_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_nursing_management",
+      "reason": "Crutch fitting prevents nerve injury and falls; mapped to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_26",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_catheterization",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_catheterization_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Foley catheter balloon inflation and sizing are core nursing procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_27",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_ot",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_ot_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Scrub nurse operating theater role maps to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_28",
+      "subjectId": "subj_general_aptitude",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_computers",
+      "newTopicId": "topic_general_aptitude_gk",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_computers_definition",
+      "newConceptId": "concept_topic_general_aptitude_gk_definition",
+      "reason": "Reclassified subject: basic computer hardware output device is general knowledge, not nursing fundamentals; mapped to gk within General Aptitude."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_29",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_hygiene",
+      "newTopicId": "topic_fundamentals_of_nursing_infection_control",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_hygiene_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_infection_control_definition",
+      "reason": "Female perineal cleaning/hygiene prevents ascending infection; mapped to infection_control within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_31",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_administration",
+      "newTopicId": "topic_fundamentals_of_nursing_communication",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_administration_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_communication_definition",
+      "reason": "Medical record maintenance is core nursing documentation/communication within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_32",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_assessment",
+      "newTopicId": "topic_fundamentals_of_nursing_vital_signs",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_vital_signs_definition",
+      "reason": "Distal pulse assessment in shock is a core vital signs assessment; mapped to vital_signs within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_35",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_preop",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_preop_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_nursing_management",
+      "reason": "Pre-operative nail paint and jewelry removal prevent monitoring/burn hazards; mapped to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_39",
+      "subjectId": "subj_nursing_management",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_statistics",
+      "newTopicId": "topic_nursing_management_statistics",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_statistics_definition",
+      "newConceptId": "concept_topic_nursing_management_statistics_definition",
+      "reason": "Reclassified subject: measures of statistical dispersion directly match Nursing Management > statistics."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_40",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_preop",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_preop_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_nursing_management",
+      "reason": "Pre-operative nail paint and jewelry removal prevent monitoring/burn hazards; mapped to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_43",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_pharma",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_pharma_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Medication contraindications and adverse reaction safety map to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_58",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_60",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_lab_values",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Electrolyte imbalance (tetany) recognition prevents acute patient harm; mapped to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_61",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_assessment",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Bedside physical/sensory assessment techniques (tuning fork, whisper test) map to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_62",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_sutures",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_sutures_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Surgical suture material classification maps to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_63",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_im_injection",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Intramuscular injection site selection is a core nursing procedure within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_65",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_im_injection",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_im_injection_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Intramuscular injection site selection is a core nursing procedure within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_66",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_pharma",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_pharma_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Medication contraindications and adverse reaction safety map to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_69",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_iv_therapy",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_iv_therapy_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "IV therapy fluid overload/complication recognition maps to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_70",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_medication_admin",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_medication_admin_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_nursing_management",
+      "reason": "Safe IV medication administration practice maps to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_71",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_lab_values",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Recognizing hypokalemia clinical findings supports patient safety monitoring; mapped to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_72",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_lab_values",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Recognizing hypocalcemia clinical findings supports patient safety monitoring; mapped to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_73",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_lab_values",
+      "newTopicId": "topic_fundamentals_of_nursing_patient_safety",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_lab_values_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_patient_safety_definition",
+      "reason": "Recognizing hypomagnesemia clinical findings supports patient safety monitoring; mapped to patient_safety within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_76",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_assessment",
+      "newTopicId": "topic_fundamentals_of_nursing_nursing_procedures",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_assessment_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_nursing_procedures_definition",
+      "reason": "Bedside physical/sensory assessment techniques (tuning fork, whisper test) map to nursing_procedures within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_81",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_82",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_83",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_85",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_86",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_87",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_88",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_89",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_90",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_91",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_92",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_93",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_94",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_02_fundamentals_pdf_95",
+      "subjectId": "subj_nutrition",
+      "oldSubjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_nutrition",
+      "newTopicId": "topic_nutrition_deficiency",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_nutrition_deficiency_definition",
+      "reason": "Reclassified subject: vitamin deficiency manifestations directly match Nutrition > deficiency."
+    },
+    {
+      "questionId": "pq_08_mixedpyq_pdf_1",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "oldTopicId": "topic_fundamentals_of_nursing_fluid_and_electrolytes",
+      "newTopicId": "topic_fundamentals_of_nursing_vital_signs",
+      "oldConceptId": "concept_topic_fundamentals_of_nursing_fluid_and_electrolytes_definition",
+      "newConceptId": "concept_topic_fundamentals_of_nursing_vital_signs_definition",
+      "reason": "ABG acid-base interpretation supports acute physiological assessment; mapped to vital_signs within Fundamentals of Nursing."
+    },
+    {
+      "questionId": "pq_07_gk_pdf_1",
+      "subjectId": "subj_general_aptitude",
+      "oldTopicId": "topic_general_aptitude_international",
+      "newTopicId": "topic_general_aptitude_gk",
+      "oldConceptId": "concept_topic_general_aptitude_international_definition",
+      "newConceptId": "concept_topic_general_aptitude_gk_definition",
+      "reason": "International organization membership (G-20) maps to gk within General Aptitude."
+    },
+    {
+      "questionId": "pq_07_gk_pdf_3",
+      "subjectId": "subj_general_aptitude",
+      "oldTopicId": "topic_general_aptitude_sociology",
+      "newTopicId": "topic_general_aptitude_gk",
+      "oldConceptId": "concept_topic_general_aptitude_sociology_definition",
+      "newConceptId": "concept_topic_general_aptitude_gk_definition",
+      "reason": "Foundational sociology knowledge ('father of sociology') maps to gk within General Aptitude."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_1",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_musculoskeletal",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_musculoskeletal_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Acute knee swelling/pain presentation maps to emergency assessment within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_2",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_4",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_neuro",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_nursing_management",
+      "reason": "Orphaned slug alias for neurology; mapped directly to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_5",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_dermatology",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_dermatology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "No dermatology topic exists in Medical-Surgical Nursing; mapped to emergency (acute infectious skin presentations) within same subject to preserve subjectId."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_8",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_dermatology",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_dermatology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "No dermatology topic exists in Medical-Surgical Nursing; mapped to emergency (acute infectious skin presentations) within same subject to preserve subjectId."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_9",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_gi",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+      "reason": "Enteric (typhoid) fever diagnostic testing affects the GI system; mapped to gi within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_10",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_nursing_management",
+      "reason": "Electrolyte monitoring for digoxin toxicity relates to cardiac glycoside management; mapped to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_11",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_neuro",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "Orphaned slug alias for neurology; mapped directly to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_12",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_burns",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_burns_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Acute burn resuscitation (Parkland formula, TBSA shock, mortality) maps to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_14",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_renal",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_renal_definition",
+      "reason": "Emergency hyperkalemia medication management is renal/electrolyte care; mapped to renal within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_15",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_16",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_trauma",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_trauma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_nursing_management",
+      "reason": "Acute trauma priority management and mortality map directly to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_17",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "CSF analysis in tuberculous meningitis is a neurologic diagnostic; mapped to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_18",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_trauma",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_trauma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_nursing_management",
+      "reason": "Acute trauma priority management and mortality map directly to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_19",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_nursing_management",
+      "reason": "Sublingual nitroglycerin for chest pain is cardiovascular care; mapped to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_21",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_endocrine",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "reason": "Intermediate-acting (NPH) basal insulin is endocrine management; mapped to endocrine within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_22",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: heparin overdose antidote (protamine sulfate) directly matches Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_23",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_burns",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_burns_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_nursing_management",
+      "reason": "Acute burn resuscitation (Parkland formula, TBSA shock, mortality) maps to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_24",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_25",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_immunization",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_immunization_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "COVID-19 vaccine (Covaxin) targets respiratory viral disease; mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_27",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "Anti-tubercular medication (rifampicin) side effect tied to TB management; mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_28",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "Tetanus ('lock jaw') causes neuromuscular spasm; mapped to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_30",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_neuro",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "Orphaned slug alias for neurology; mapped directly to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_31",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_neuro",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_nursing_management",
+      "reason": "Orphaned slug alias for neurology; mapped directly to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_38",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_39",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_ophthalmology",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_ophthalmology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "Intraocular pressure assessment (cranial/sensory neuro-ophthalmic link) maps to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_40",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_41",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_procedures",
+      "newTopicId": "topic_medical_surgical_nursing_oncology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_procedures_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_oncology_definition",
+      "reason": "Bone marrow aspiration site is a core hematology/oncology procedure; mapped to oncology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_43",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_44",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_burns",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_burns_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Acute burn resuscitation (Parkland formula, TBSA shock, mortality) maps to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_46",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_52",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Primary cause of mortality in HIV/AIDS (opportunistic infection/acute deterioration); mapped to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_53",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "Primary cause of mortality in pulmonary tuberculosis; mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_54",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Primary cause of mortality in severe malaria (acute systemic complication); mapped to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_55",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Primary cause of mortality in dengue fever (hemorrhagic shock); mapped to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_56",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_gi",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+      "reason": "Primary cause of mortality in typhoid fever (intestinal perforation); mapped to gi within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_57",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "Primary cause of mortality in diphtheria (airway obstruction/myocarditis); mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_58",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "Primary cause of mortality in tetanus (laryngospasm/neuromuscular failure); mapped to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_59",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "Primary cause of mortality in rabies (encephalitis/respiratory failure); mapped to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_63",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Most common cause of death in acute drug overdose; mapped to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_64",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_surgical",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_surgical_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Surgical mortality and acute perioperative complication map to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_65",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_trauma",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_trauma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Acute trauma priority management and mortality map directly to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_70",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_nursing_management",
+      "reason": "Heparin therapy monitoring (aPTT) prevents thromboembolic/bleeding complications; mapped to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_71",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_endocrine",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "reason": "High-dose corticosteroid monitoring relates to endocrine/adrenal suppression; mapped to endocrine within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_72",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_nursing_management",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_74",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_neuro",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_definition",
+      "reason": "Orphaned slug alias for neurology; mapped directly to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_77",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_surgical",
+      "newTopicId": "topic_medical_surgical_nursing_oncology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_surgical_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_oncology_nursing_management",
+      "reason": "Post-operative mastectomy care is oncology surgical nursing; mapped to oncology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_82",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_96",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_hematology",
+      "newTopicId": "topic_medical_surgical_nursing_oncology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_hematology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_oncology_definition",
+      "reason": "Hematologic anemia assessment pairs closest with oncology/hematology care within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_101",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_fluids",
+      "newTopicId": "topic_medical_surgical_nursing_renal",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_fluids_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_renal_definition",
+      "reason": "Hypovolemia and fluid balance management map to renal within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_107",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_nursing_management",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_109",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "Anti-tubercular drug (rifampicin) side effect tied to TB management; mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_110",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_surgical",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_surgical_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Burn depth staging (bone visualization) is emergency burn care; mapped to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_132",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "Primary cause of mortality in measles (pneumonia); mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_140",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_anesthesia",
+      "newTopicId": "topic_medical_surgical_nursing_emergency",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_anesthesia_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_emergency_definition",
+      "reason": "Anesthesia-related mortality/acute complication maps to emergency within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_147",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_nutrition",
+      "newTopicId": "topic_medical_surgical_nursing_gi",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_nutrition_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+      "reason": "Starvation mortality and nutritional metabolism map closest to gi within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_148",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_152",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_endocrine",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_endocrine_definition",
+      "reason": "Glucocorticoid therapy indications belong to endocrine pharmacology management; mapped to endocrine within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_154",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_neuro",
+      "newTopicId": "topic_medical_surgical_nursing_neurology",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_neuro_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_neurology_nursing_management",
+      "reason": "Orphaned slug alias for neurology; mapped directly to neurology within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_160",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_pharma",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_pharma_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "Anti-TB drug (streptomycin) contraindicated in pregnancy relates to TB management; mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_163",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_165",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_respiratory",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_respiratory_definition",
+      "reason": "Most common organism in hospital-acquired pneumonia; mapped to respiratory within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_167",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_cardiology",
+      "newTopicId": "topic_medical_surgical_nursing_cardiovascular",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_cardiology_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_cardiovascular_definition",
+      "reason": "Orphaned slug alias for cardiovascular; mapped directly to cardiovascular within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_168",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_169",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_170",
+      "subjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_infectious",
+      "newTopicId": "topic_medical_surgical_nursing_gi",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_infectious_definition",
+      "newConceptId": "concept_topic_medical_surgical_nursing_gi_definition",
+      "reason": "Most common cause of adult diarrhea (ETEC E. coli); mapped to gi within Medical-Surgical Nursing."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_171",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_172",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_173",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_174",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_175",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_177",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_178",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_01_medicalsurgical_pdf_179",
+      "subjectId": "subj_pharmacology",
+      "oldSubjectId": "subj_medical_surgical_nursing",
+      "oldTopicId": "topic_medical_surgical_nursing_toxicology",
+      "newTopicId": "topic_pharmacology_antidotes",
+      "oldConceptId": "concept_topic_medical_surgical_nursing_toxicology_definition",
+      "newConceptId": "concept_topic_pharmacology_antidotes_definition",
+      "reason": "Reclassified subject: poisoning/overdose antidote questions directly match Pharmacology > antidotes."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_4",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_neonatal",
+      "newTopicId": "topic_obstetrics_gynaecology_newborn_care",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_neonatal_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_newborn_care_nursing_management",
+      "reason": "Infant TEF positioning is newborn care; mapped to newborn_care within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_5",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_postnatal",
+      "newTopicId": "topic_obstetrics_gynaecology_newborn_care",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_postnatal_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_newborn_care_nursing_management",
+      "reason": "Newborn breastfeeding frequency education maps to newborn_care within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_7",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_emergency",
+      "newTopicId": "topic_obstetrics_gynaecology_complications",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_emergency_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_complications_definition",
+      "reason": "Severe preeclampsia magnesium sulfate/labetalol management maps to complications within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_12",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_postpartum",
+      "newTopicId": "topic_obstetrics_gynaecology_complications",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_postpartum_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_complications_definition",
+      "reason": "Secondary postpartum hemorrhage (PPH) time frame is an obstetric complication; mapped to complications within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_23",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_physiology",
+      "newTopicId": "topic_obstetrics_gynaecology_labour",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_physiology_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_labour_definition",
+      "reason": "Oxytocin primary action (uterine contraction/let-down) maps to labour within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_24",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_labor",
+      "newTopicId": "topic_obstetrics_gynaecology_labour",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_labor_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_labour_definition",
+      "reason": "Spelling variant alias (labor → labour); mapped directly to labour within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_29",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_disorders",
+      "newTopicId": "topic_obstetrics_gynaecology_complications",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_disorders_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_complications_definition",
+      "reason": "Reproductive developmental disorder (intersex) maps to complications within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_31",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_assessment",
+      "newTopicId": "topic_obstetrics_gynaecology_antenatal",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_assessment_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_antenatal_definition",
+      "reason": "GTPAL obstetric history scoring is antenatal assessment; mapped to antenatal within OBG."
+    },
+    {
+      "questionId": "pq_03_obg_pdf_34",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "oldTopicId": "topic_obstetrics_gynaecology_postpartum",
+      "newTopicId": "topic_obstetrics_gynaecology_newborn_care",
+      "oldConceptId": "concept_topic_obstetrics_gynaecology_postpartum_definition",
+      "newConceptId": "concept_topic_obstetrics_gynaecology_newborn_care_nursing_management",
+      "reason": "Lactation safety with maternal radioactive iodine I-131 protects the breastfed newborn; mapped to newborn_care within OBG."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_1",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_gi",
+      "newTopicId": "topic_pediatric_nursing_diseases",
+      "oldConceptId": "concept_topic_pediatric_nursing_gi_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_diseases_nursing_management",
+      "reason": "Pediatric diarrhea and dehydration prevention map to diseases within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_3",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_neuro",
+      "newTopicId": "topic_pediatric_nursing_neonatal",
+      "oldConceptId": "concept_topic_pediatric_nursing_neuro_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_neonatal_definition",
+      "reason": "Early clinical manifestation of neonatal meningitis maps to neonatal within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_4",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_growth",
+      "newTopicId": "topic_pediatric_nursing_growth_development",
+      "oldConceptId": "concept_topic_pediatric_nursing_growth_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_growth_development_definition",
+      "reason": "Orphaned slug alias for growth_development; mapped directly to growth_development within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_5",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_growth",
+      "newTopicId": "topic_pediatric_nursing_growth_development",
+      "oldConceptId": "concept_topic_pediatric_nursing_growth_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_growth_development_definition",
+      "reason": "Orphaned slug alias for growth_development; mapped directly to growth_development within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_7",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_procedures",
+      "newTopicId": "topic_pediatric_nursing_neonatal",
+      "oldConceptId": "concept_topic_pediatric_nursing_procedures_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_neonatal_definition",
+      "reason": "Pediatric airway suction catheter sizing maps closest to neonatal/acute care within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_13",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_gi",
+      "newTopicId": "topic_pediatric_nursing_diseases",
+      "oldConceptId": "concept_topic_pediatric_nursing_gi_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_diseases_definition",
+      "reason": "Pediatric diarrhea and dehydration prevention map to diseases within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_14",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_respiratory",
+      "newTopicId": "topic_pediatric_nursing_diseases",
+      "oldConceptId": "concept_topic_pediatric_nursing_respiratory_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_diseases_definition",
+      "reason": "Most common cause of pediatric pneumonia maps to diseases within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_17",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_infectious",
+      "newTopicId": "topic_pediatric_nursing_diseases",
+      "oldConceptId": "concept_topic_pediatric_nursing_infectious_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_diseases_definition",
+      "reason": "Most common cause of death in pertussis is a pediatric infectious disease topic; mapped to diseases within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_04_pediatric_pdf_26",
+      "subjectId": "subj_pediatric_nursing",
+      "oldTopicId": "topic_pediatric_nursing_infectious",
+      "newTopicId": "topic_pediatric_nursing_diseases",
+      "oldConceptId": "concept_topic_pediatric_nursing_infectious_definition",
+      "newConceptId": "concept_topic_pediatric_nursing_diseases_definition",
+      "reason": "Most common cause of meningitis in children is a pediatric disease topic; mapped to diseases within Pediatric Nursing."
+    },
+    {
+      "questionId": "pq_06_psychiatry_pdf_1",
+      "subjectId": "subj_psychiatric_nursing",
+      "oldTopicId": "topic_psychiatric_nursing_grief",
+      "newTopicId": "topic_psychiatric_nursing_communication",
+      "oldConceptId": "concept_topic_psychiatric_nursing_grief_definition",
+      "newConceptId": "concept_topic_psychiatric_nursing_communication_definition",
+      "reason": "Kübler-Ross grief stages guide therapeutic communication within Psychiatric Nursing."
+    },
+    {
+      "questionId": "pq_06_psychiatry_pdf_2",
+      "subjectId": "subj_psychiatric_nursing",
+      "oldTopicId": "topic_psychiatric_nursing_substance_abuse",
+      "newTopicId": "topic_psychiatric_nursing_disorders",
+      "oldConceptId": "concept_topic_psychiatric_nursing_substance_abuse_definition",
+      "newConceptId": "concept_topic_psychiatric_nursing_disorders_definition",
+      "reason": "Acute substance intoxication/hallucinations map to disorders within Psychiatric Nursing."
+    },
+    {
+      "questionId": "pq_06_psychiatry_pdf_3",
+      "subjectId": "subj_psychiatric_nursing",
+      "oldTopicId": "topic_psychiatric_nursing_dementia",
+      "newTopicId": "topic_psychiatric_nursing_disorders",
+      "oldConceptId": "concept_topic_psychiatric_nursing_dementia_definition",
+      "newConceptId": "concept_topic_psychiatric_nursing_disorders_nursing_management",
+      "reason": "Dementia catastrophic reaction intervention maps to disorders within Psychiatric Nursing."
+    },
+    {
+      "questionId": "pq_06_psychiatry_pdf_4",
+      "subjectId": "subj_psychiatric_nursing",
+      "oldTopicId": "topic_psychiatric_nursing_thought_process",
+      "newTopicId": "topic_psychiatric_nursing_disorders",
+      "oldConceptId": "concept_topic_psychiatric_nursing_thought_process_definition",
+      "newConceptId": "concept_topic_psychiatric_nursing_disorders_definition",
+      "reason": "Mental Status Examination thought-process symptom maps to disorders within Psychiatric Nursing."
+    },
+    {
+      "questionId": "pq_06_psychiatry_pdf_5",
+      "subjectId": "subj_psychiatric_nursing",
+      "oldTopicId": "topic_psychiatric_nursing_cognitive",
+      "newTopicId": "topic_psychiatric_nursing_disorders",
+      "oldConceptId": "concept_topic_psychiatric_nursing_cognitive_definition",
+      "newConceptId": "concept_topic_psychiatric_nursing_disorders_definition",
+      "reason": "MMSE cognitive impairment scoring maps to disorders within Psychiatric Nursing."
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, ActivityIndicator } from "react-native";
 import { useRouter } from "expo-router";
 import { practiceRepository } from "../data/practice/repository";
+import { usePracticeStoreVersion } from "../hooks/usePracticeStoreVersion";
 import { useAuth } from "../context/AuthContext";
 import { MistakeListItem } from "../components/practice/MistakeListItem";
 import { AppScreen } from "../components/ui/AppScreen";
@@ -12,8 +13,59 @@ import { AuthRequiredState } from "../components/ui/AuthRequiredState";
 export default function MistakeBankScreen() {
   const router = useRouter();
   const { uid: userId } = useAuth();
-  
+  usePracticeStoreVersion();
+
   if (!userId) return <AuthRequiredState title="Mistake Bank" showBack />;
+
+  const hydration = practiceRepository.getHydrationState(userId);
+  if (hydration.status === "LOADING" || hydration.status === "UNHYDRATED") {
+    return (
+      <AppScreen edges={["top", "bottom"]}>
+        <AppHeader
+          title="Mistake Bank"
+          subtitle="Focus on what you get wrong."
+          showBack
+          backText="Practice"
+          onBack={() => router.replace("/(tabs)/practice" as any)}
+        />
+        <View
+          className="flex-1 justify-center items-center px-4"
+          accessibilityRole="progressbar"
+          accessibilityLabel="Loading mistake bank"
+        >
+          <ActivityIndicator size="large" color="#0F766E" />
+          <Text className="text-slate-500 dark:text-slate-400 mt-4 text-sm font-sans">
+            Loading your mistake records...
+          </Text>
+        </View>
+      </AppScreen>
+    );
+  }
+
+  if (hydration.status === "ERROR") {
+    return (
+      <AppScreen edges={["top", "bottom"]}>
+        <AppHeader
+          title="Mistake Bank"
+          subtitle="Focus on what you get wrong."
+          showBack
+          backText="Practice"
+          onBack={() => router.replace("/(tabs)/practice" as any)}
+        />
+        <View className="flex-1 justify-center items-center px-4">
+          <View className="bg-rose-50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 p-6 rounded-2xl items-center w-full max-w-sm">
+            <Text className="text-rose-700 dark:text-rose-400 font-bold text-lg mb-2 text-center font-sans">
+              Data Unavailable
+            </Text>
+            <Text className="text-slate-600 dark:text-slate-400 text-sm text-center leading-5 font-sans">
+              Could not load your mistake records. Please try again later.
+            </Text>
+          </View>
+        </View>
+      </AppScreen>
+    );
+  }
+
   const activeMistakes = practiceRepository.getActiveMistakes(userId);
   const allMistakes = practiceRepository.getAllMistakes(userId);
   const resolvedCount = allMistakes.filter((m) => m.status === "RESOLVED").length;

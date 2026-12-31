@@ -21,7 +21,21 @@ type CategoryPayload = {
 
 export default function TopicDetailScreen() {
   const { topic } = useLocalSearchParams();
-  const parsedTopic: CategoryPayload = JSON.parse(String(topic || "{}"));
+  const parsedTopic: CategoryPayload = useMemo(() => {
+    try {
+      const parsed = JSON.parse(String(topic || "{}"));
+      if (parsed && typeof parsed === "object" && typeof parsed.name === "string") {
+        return {
+          id: typeof parsed.id === "string" ? parsed.id : "",
+          name: parsed.name,
+          subjectName: typeof parsed.subjectName === "string" ? parsed.subjectName : undefined,
+        };
+      }
+    } catch {
+      // Safe fallback for malformed route params
+    }
+    return { id: "", name: "Unknown Topic" };
+  }, [topic]);
   const router = useRouter();
 
   const [pyq, setPyq] = useState<PyqRecord[]>([]);

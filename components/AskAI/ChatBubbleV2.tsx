@@ -2,6 +2,7 @@ import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
+import { Ionicons } from '@expo/vector-icons';
 import { StructuredMessage } from '../../utils/api/askaiV2';
 import { CitationCard } from './CitationCard';
 
@@ -23,6 +24,10 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
 
   const isSafetyRefusal = item.completionStatus === 'SAFETY_REFUSAL';
   const isMissingEvidence = item.evidenceState?.missingEvidence;
+  const hasConflict = Boolean(item.conflict?.potentialConflict);
+  const conflictNote =
+    item.conflict?.conflictNote?.trim() ||
+    "Conflicting clinical guidance was detected across retrieved sources. Please verify against current official guidelines before applying clinically.";
 
   const renderFormattedText = (text: string) => {
     let sanitizedText = text.replace(/\[CHUNK-[a-zA-Z0-9-]+\]/g, "");
@@ -96,7 +101,11 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
       ) : (
         <View 
           className={`p-5 shadow-sm border w-[95%] bg-surface-elevated ${
-            isSafetyRefusal ? 'border-accent-urgent/50' : 'border-white/10'
+            isSafetyRefusal
+              ? 'border-accent-urgent/50'
+              : hasConflict
+              ? 'border-amber-400/60'
+              : 'border-white/10'
           }`}
           style={{
             borderTopRightRadius: 24, 
@@ -105,6 +114,24 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
             borderBottomLeftRadius: 8 
           }}
         >
+          {hasConflict && (
+            <View
+              accessibilityRole="alert"
+              accessibilityLiveRegion="assertive"
+              className="bg-amber-500/20 border border-amber-400/60 rounded-xl p-3 mb-4"
+            >
+              <View className="flex-row items-center gap-1.5">
+                <Ionicons name="warning" size={16} color="#FBBF24" accessibilityElementsHidden />
+                <Text className="text-amber-300 text-[12px] font-bold uppercase tracking-wider font-sans">
+                  Clinical Conflict Warning
+                </Text>
+              </View>
+              <Text className="text-amber-100/90 text-[12px] leading-4 mt-1 font-sans">
+                {conflictNote}
+              </Text>
+            </View>
+          )}
+
           {isMissingEvidence && !isSafetyRefusal && (
             <View className="bg-accent-warning/20 border border-accent-warning/50 rounded-xl p-3 mb-4">
               <Text className="text-accent-warning text-[12px] font-bold">

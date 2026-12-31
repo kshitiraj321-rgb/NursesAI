@@ -23,7 +23,7 @@ interface ProgressBarProps {
 
 export function ProgressBar({
   progress,
-  color = "#2563EB",
+  color = "#4EDEA3",
   height = 6,
 }: ProgressBarProps) {
   const clamped = Math.min(Math.max(progress, 0), 1);

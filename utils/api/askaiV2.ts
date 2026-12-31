@@ -22,12 +22,18 @@ export interface CitationRecord {
   provenance: any;
 }
 
+export interface ConflictMetadata {
+  potentialConflict: boolean;
+  conflictNote?: string;
+}
+
 export interface ResponseEnvelope {
   answer: string;
   citations: CitationRecord[];
   isComplete: boolean;
   completionStatus: CompletionState;
   evidenceState: EvidenceState;
+  conflict?: ConflictMetadata;
 }
 
 export interface StructuredMessage {
@@ -38,9 +44,38 @@ export interface StructuredMessage {
   citations: CitationRecord[];
   completionStatus: CompletionState;
   evidenceState: EvidenceState;
+  conflict?: ConflictMetadata;
   createdAt?: any;
   mode?: string;
 }
+
+export interface SanitizedChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+const ASK_AI_V2_TIMEOUT_MS = 35000;
+
+export const sanitizeAskAIV2Messages = (messages: unknown): SanitizedChatMessage[] => {
+  if (!Array.isArray(messages)) {
+    return [];
+  }
+
+  return messages
+    .filter(
+      (msg): msg is { role: "user" | "assistant"; content: string } =>
+        Boolean(msg) &&
+        typeof msg === "object" &&
+        ((msg as { role?: unknown }).role === "user" ||
+          (msg as { role?: unknown }).role === "assistant") &&
+        typeof (msg as { content?: unknown }).content === "string" &&
+        (msg as { content: string }).content.trim().length > 0
+    )
+    .map((msg) => ({
+      role: msg.role,
+      content: msg.content.trim(),
+    }));
+};
 
 export const fetchAskAIV2 = async (messages: any[], mode: string): Promise<StructuredMessage> => {
   const user = auth.currentUser;
@@ -53,12 +88,22 @@ export const fetchAskAIV2 = async (messages: any[], mode: string): Promise<Struc
     throw new Error("Failed to retrieve auth token");
   }
 
-  const response = await axios.post(getApiUrl("/ask-v2"), {
-    messages,
-    mode,
-  }, { 
-    headers: { Authorization: `Bearer ${token}` } 
-  });
+  const sanitizedMessages = sanitizeAskAIV2Messages(messages);
+  if (Array.isArray(messages) && messages.length > 0 && sanitizedMessages.length === 0) {
+    throw new Error("At least one valid user or assistant message is required");
+  }
+
+  const response = await axios.post(
+    getApiUrl("/ask-v2"),
+    {
+      messages: sanitizedMessages,
+      mode,
+    },
+    {
+      headers: { Authorization: `Bearer ${token}` },
+      timeout: ASK_AI_V2_TIMEOUT_MS,
+    }
+  );
 
   const envelope = response.data as ResponseEnvelope;
 
@@ -70,14 +115,30 @@ export const fetchAskAIV2 = async (messages: any[], mode: string): Promise<Struc
     throw new Error("Malformed ResponseEnvelope: missing completionStatus");
   }
 
+  const conflict: ConflictMetadata | undefined =
+    envelope.conflict && typeof envelope.conflict.potentialConflict === "boolean"
+      ? {
+          potentialConflict: envelope.conflict.potentialConflict,
+          ...(typeof envelope.conflict.conflictNote === "string" &&
+          envelope.conflict.conflictNote.trim().length > 0
+            ? { conflictNote: envelope.conflict.conflictNote.trim() }
+            : {}),
+        }
+      : undefined;
+
   return {
-    id: Date.now().toString() + "-ai-v2",
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-ai-v2`,
     role: "assistant",
     content: envelope.answer,
     apiVersion: "v2",
     citations: envelope.citations || [],
     completionStatus: envelope.completionStatus,
-    evidenceState: envelope.evidenceState || { isAiGenerated: true, missingEvidence: true, safetyState: "UNSAFE" },
+    evidenceState: envelope.evidenceState || {
+      isAiGenerated: true,
+      missingEvidence: true,
+      safetyState: "UNSAFE",
+    },
+    ...(conflict ? { conflict } : {}),
     mode,
   };
 };

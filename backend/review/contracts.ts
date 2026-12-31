@@ -150,6 +150,7 @@ export type ReviewErrorCode =
   | "CONFLICT_NOT_ACKNOWLEDGED"
   | "MISSING_REASON"
   | "CONCURRENCY_CONFLICT"
+  | "CONTENT_HASH_MISMATCH"
   | "INVALID_INPUT";
 
 export class ReviewWorkflowError extends Error {
@@ -174,6 +175,7 @@ function defaultStatusForCode(code: ReviewErrorCode): number {
       return 404;
     case "INVALID_TRANSITION":
     case "CONCURRENCY_CONFLICT":
+    case "CONTENT_HASH_MISMATCH":
       return 409;
     case "MISSING_CITATIONS":
     case "LEGAL_CLEARANCE_REQUIRED":
@@ -239,4 +241,27 @@ export function isCitationValid(citation: ReviewCitation): boolean {
     typeof citation?.sourceUrl === "string" &&
     /^https?:\/\//i.test(citation.sourceUrl.trim())
   );
+}
+
+export const SHA256_HEX_REGEX = /^[a-f0-9]{64}$/i;
+
+export function isValidSha256Hex(value: unknown): value is string {
+  return typeof value === "string" && SHA256_HEX_REGEX.test(value);
+}
+
+/**
+ * Strict SHA-256 contentHash validator for newly created/ingested review items.
+ * Rejects missing, prefixed (e.g. "sha256:..."), or non-64-hex values.
+ */
+export function assertValidSha256ContentHash(
+  contentHash: unknown,
+  context?: string
+): asserts contentHash is string {
+  if (!isValidSha256Hex(contentHash)) {
+    const label = context ? ` (${context})` : "";
+    throw new ReviewWorkflowError(
+      "INVALID_INPUT",
+      `Invalid SHA-256 contentHash${label}: expected exactly 64 hexadecimal characters.`
+    );
+  }
 }

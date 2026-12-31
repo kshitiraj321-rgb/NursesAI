@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { knowledgeRepository } from "../data/knowledge/repository";
 import { practiceRepository } from "../data/practice/repository";
+import { usePracticeStoreVersion } from "../hooks/usePracticeStoreVersion";
 import { useAuth } from "../context/AuthContext";
 import {
   AppScreen,
@@ -25,6 +26,7 @@ export default function ConceptsScreen() {
   const { topicId } = useLocalSearchParams<{ topicId?: string }>();
   const router = useRouter();
   const { uid: userId } = useAuth();
+  usePracticeStoreVersion();
 
   if (!userId) return <AuthRequiredState title="Concepts" showBack />;
 

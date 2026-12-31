@@ -73,7 +73,7 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
       );
       const snapshot = await getDocs(resultsQuery);
 
-      const stats: Record<string, { correct: number; total: number; lastAttempt: number; recentScores: number[] }> = {};
+      const stats: Record<string, { correct: number; total: number; quizCount: number; lastAttempt: number; recentScores: number[] }> = {};
       let globalCorrect = 0;
       let globalTotal = 0;
 
@@ -93,6 +93,7 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
           stats[topic] = {
             correct: 0,
             total: 0,
+            quizCount: 0,
             lastAttempt: result.lastAttemptAt?.toMillis() ?? result.createdAt?.toMillis() ?? Date.now(),
             recentScores: [],
           };
@@ -100,6 +101,7 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
 
         stats[topic].correct += correct;
         stats[topic].total += total;
+        stats[topic].quizCount += 1;
 
         if (total > 0) {
           stats[topic].recentScores.push(correct / total);
@@ -119,7 +121,7 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
 
       Object.entries(stats).forEach(([topic, stat]) => {
         const accuracy = stat.total > 0 ? (stat.correct / stat.total) * 100 : 0;
-        const attempts = Math.ceil(stat.total / 10);
+        const attempts = stat.quizCount;
         const mistakes = stat.total - stat.correct;
 
         const daysSinceLastAttempt = (Date.now() - stat.lastAttempt) / (1000 * 60 * 60 * 24);
