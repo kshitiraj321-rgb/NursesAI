@@ -59,18 +59,47 @@ export default function SettingsScreen() {
         </View>
       </View>
 
-      {/* Account Link */}
+      {/* Account & Governance Links */}
       <View className="bg-[#16212B] border border-[#1F3144] rounded-2xl mb-4 overflow-hidden">
         <TouchableOpacity
           onPress={() => router.push("/profile" as any)}
           activeOpacity={0.7}
-          className="px-5 py-4 flex-row items-center justify-between min-h-[54px]"
+          className="px-5 py-4 flex-row items-center justify-between border-b border-[#1F3144] min-h-[54px]"
           accessibilityRole="button"
           accessibilityLabel="View Profile"
         >
           <Text className="text-[#D8E4F2] font-semibold text-sm">
             Account & Profile
           </Text>
+          <Text className="text-[#4EDEA3] text-base font-bold">→</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => router.push("/toolbox/professional-hub" as any)}
+          activeOpacity={0.7}
+          className="px-5 py-4 flex-row items-center justify-between border-b border-[#1F3144] min-h-[54px]"
+          accessibilityRole="button"
+          accessibilityLabel="Open Working Nurse CPD Catalog"
+        >
+          <Text className="text-[#D8E4F2] font-semibold text-sm">
+            Working Nurse CPD (Drafts)
+          </Text>
+          <Text className="text-[#4EDEA3] text-base font-bold">→</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => router.push("/clinical-review" as any)}
+          activeOpacity={0.7}
+          className="px-5 py-4 flex-row items-center justify-between min-h-[54px]"
+          accessibilityRole="button"
+          accessibilityLabel="Open Clinical Review Queue (authorized reviewers only)"
+        >
+          <View className="flex-1 mr-3">
+            <Text className="text-[#D8E4F2] font-semibold text-sm">
+              Clinical Review Queue
+            </Text>
+            <Text className="text-[#94A3B8] text-[11px]">
+              Authorized reviewers only (backend RBAC enforced)
+            </Text>
+          </View>
           <Text className="text-[#4EDEA3] text-base font-bold">→</Text>
         </TouchableOpacity>
       </View>

@@ -22,7 +22,9 @@ import { createMistakeRecord, updateMistakeRecord } from "./mistakeBank";
 import {
   buildAdaptiveRecommendations,
   computeStudentPerformanceSnapshot,
+  selectAdaptiveQuestions,
   type AdaptiveRecommendation,
+  type AdaptiveSelectedQuestion,
   type StudentPerformanceSnapshot,
 } from "../intelligence";
 
@@ -356,6 +358,23 @@ export const practiceRepository = {
       mistakes: this.getAllMistakes(userId),
       now,
       maxItems,
+    });
+  },
+
+  /** M5 — Deterministically select prioritized adaptive practice questions */
+  selectAdaptiveSessionQuestions(
+    userId: string,
+    limit: number = 10,
+    now?: Date
+  ): AdaptiveSelectedQuestion[] {
+    const snapshot = this.getPerformanceSnapshot(userId, now);
+    return selectAdaptiveQuestions({
+      questions,
+      snapshot,
+      mastery: this.getMasteryRecords(userId),
+      mistakes: this.getAllMistakes(userId),
+      limit,
+      now,
     });
   },
 

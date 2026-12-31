@@ -264,6 +264,16 @@ export default function PracticeScreen() {
           subtitle="Explainable priorities from your Gen 2 attempt & mastery history"
         />
         <View className="bg-[#16212B] border border-[#1F3144] rounded-[20px] p-4 gap-3">
+          <PrimaryButton
+            label="Start Adaptive Session →"
+            variant="emerald"
+            onPress={() =>
+              router.push({
+                pathname: "/practice-session",
+                params: { isAdaptiveSession: "true" },
+              })
+            }
+          />
           {adaptiveRecs.map((rec) => (
             <View
               key={rec.recommendationId}
@@ -278,9 +288,34 @@ export default function PracticeScreen() {
               <Text className="text-[#D8E4F2] text-xs leading-5 mb-1">
                 {rec.reason}
               </Text>
-              <Text className="text-[#94A3B8] text-[10px]">
+              <Text className="text-[#94A3B8] text-[10px] mb-2">
                 Factors: {rec.contributingFactors.join(" • ")}
               </Text>
+              <PrimaryButton
+                label={
+                  rec.action === "REVIEW_MISTAKES"
+                    ? "Practice This Concept →"
+                    : rec.action === "SPACED_REVIEW"
+                      ? "Open Spaced Review →"
+                      : "Start Recommended Mode →"
+                }
+                variant="outline"
+                onPress={() => {
+                  if (rec.conceptId) {
+                    router.push({
+                      pathname: "/practice-session",
+                      params: { conceptId: rec.conceptId, mode: rec.recommendedMode },
+                    });
+                  } else if (rec.action === "SPACED_REVIEW") {
+                    router.push({
+                      pathname: "/practice-session",
+                      params: { isReviewSession: "true" },
+                    });
+                  } else {
+                    handleLaunchMode(rec.recommendedMode);
+                  }
+                }}
+              />
             </View>
           ))}
           <Text className="text-[#64748B] text-[10px] leading-4">

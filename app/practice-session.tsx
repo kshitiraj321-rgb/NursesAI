@@ -22,11 +22,12 @@ import { BottomSheet } from "../components/ui/BottomSheet";
 import { AuthRequiredState } from "../components/ui/AuthRequiredState";
 
 export default function PracticeSessionScreen() {
-  const { mode, topicId, conceptId, isReviewSession } = useLocalSearchParams<{
+  const { mode, topicId, conceptId, isReviewSession, isAdaptiveSession } = useLocalSearchParams<{
     mode?: string;
     topicId?: string;
     conceptId?: string;
     isReviewSession?: string;
+    isAdaptiveSession?: string;
   }>();
   const router = useRouter();
 
@@ -35,7 +36,11 @@ export default function PracticeSessionScreen() {
 
   // Query concept-anchored questions
   let sessionQuestions: PracticeQuestion[] = [];
-  if (isReviewSession === "true" && userId) {
+  if (isAdaptiveSession === "true" && userId) {
+    sessionQuestions = practiceRepository
+      .selectAdaptiveSessionQuestions(userId, 10)
+      .map((entry) => entry.question);
+  } else if (isReviewSession === "true" && userId) {
     const hydration = practiceRepository.getHydrationState(userId);
     if (hydration.status === "HYDRATED") {
       const dueConcepts = practiceRepository.getDueForReview(userId);
@@ -124,6 +129,7 @@ export default function PracticeSessionScreen() {
       questionId: currentQ.id,
       conceptId: currentQ.conceptId,
       topicId: currentQ.topicId,
+      subjectId: currentQ.subjectId,
       mode: currentQ.mode,
       selectedOptionIndex: selectedIndex,
       correctOptionIndex: currentQ.correctOptionIndex,
