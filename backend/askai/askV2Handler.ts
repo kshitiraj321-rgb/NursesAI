@@ -11,7 +11,9 @@ import type {
 const logger = createSafeLogger();
 
 const ALLOWED_MESSAGE_ROLES = new Set(["user", "assistant"]);
+const ALLOWED_ASK_MODES = new Set(["summary", "fullAnswer", "quiz", "clinicalReference"]);
 const MAX_MESSAGE_LENGTH = 4000;
+const MAX_CONTEXT_SIZE_TOKENS = 2000;
 const OPENAI_TIMEOUT_MS = 25_000;
 
 function validateClientMessages(messages: unknown): { ok: true } | { ok: false; error: string } {
@@ -76,7 +78,18 @@ export const createAskV2Route = (
   getRetrievalContext: (query: string) => RetrievalResult[] | RetrievalContextBundle = () => [] // Defaults to empty for live production route
 ) => async (req: any, res: any) => {
   try {
-    const { messages, mode } = req.body ?? {};
+    const { messages, mode: rawMode } = req.body ?? {};
+
+    let mode: string | undefined;
+    if (rawMode === undefined || rawMode === null || rawMode === "") {
+      mode = "summary";
+    } else if (typeof rawMode === "string" && ALLOWED_ASK_MODES.has(rawMode)) {
+      mode = rawMode;
+    } else {
+      return res.status(400).json({
+        error: "Invalid mode: allowed values are 'summary', 'fullAnswer', 'quiz', or 'clinicalReference'",
+      });
+    }
 
     const validation = validateClientMessages(messages);
     if (!validation.ok) {
@@ -166,7 +179,8 @@ Rule: Do not invent missing sections. No unsupported facts. If verified retrieva
       systemPrompt += `MANDATORY RULE: Explicitly acknowledge the material conflict in your answer. Present each source's position with its source title and publication date (if provided). Do NOT silently pick one source as definitive and do NOT fabricate a reconciled clinical recommendation.\n`;
     }
 
-    const maxTokens = calculateTokenBudget(mode, contextSizeTokens);
+    const cappedContextSizeTokens = Math.min(contextSizeTokens, MAX_CONTEXT_SIZE_TOKENS);
+    const maxTokens = calculateTokenBudget(mode, cappedContextSizeTokens);
 
     const baseProperties: any = {
       answer: { type: "string" },

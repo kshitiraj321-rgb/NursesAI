@@ -214,6 +214,14 @@ const openai = new OpenAI({
 });
 
 app.post("/ask", verifyToken, apiRateLimiter, validateClientMessages, async (req, res) => {
+  if (process.env.ALLOW_LEGACY_ASK !== "true") {
+    return res.status(410).json({
+      error: "Legacy /ask endpoint is deprecated. Please use /ask-v2.",
+      code: "ENDPOINT_DEPRECATED",
+      replacement: "/ask-v2",
+    });
+  }
+
   try {
     const { messages, mode } = req.body;
 

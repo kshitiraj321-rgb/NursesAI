@@ -36,13 +36,21 @@ export default function ProfessionalHubScreen() {
     let active = true;
     void AsyncStorage.getItem(storageKey)
       .then((raw) => {
-        if (!active || !raw) return;
+        if (!active) return;
+        if (!raw) {
+          setReviewedIds({});
+          return;
+        }
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
           setReviewedIds(parsed as Record<string, boolean>);
+        } else {
+          setReviewedIds({});
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setReviewedIds({});
+      });
     return () => {
       active = false;
     };

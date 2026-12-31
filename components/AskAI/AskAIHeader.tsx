@@ -19,8 +19,14 @@ export default function AskAIHeader({ selectedMode, setSelectedMode }: AskAIHead
       style={{ paddingTop: Math.max(insets.top, 20) + 10 }}
     >
       <View className="flex-row items-center gap-3">
-        <TouchableOpacity onPress={() => router.back()} activeOpacity={0.7} className="w-8 h-8 items-center justify-center bg-warm-bg dark:bg-slate-800 rounded-full border border-border-subtle dark:border-slate-700">
-          <IconSymbol name="chevron.left" size={18} color="#0F172A" />
+        <TouchableOpacity
+          onPress={() => router.back()}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+          className="min-w-[44px] min-h-[44px] items-center justify-center bg-warm-bg dark:bg-slate-800 rounded-full border border-border-subtle dark:border-slate-700"
+        >
+          <IconSymbol name="chevron.left" size={18} color="#E8F0F8" />
         </TouchableOpacity>
         <Text className="text-navy dark:text-white text-xl font-bold tracking-tight font-sans">
           NurseAI Assistant
@@ -36,14 +42,17 @@ export default function AskAIHeader({ selectedMode, setSelectedMode }: AskAIHead
           <TouchableOpacity
             key={mode.id}
             onPress={() => setSelectedMode(mode.id)}
-            className={`px-4 py-2 rounded-full border ${
+            accessibilityRole="button"
+            accessibilityLabel={`${mode.label} mode`}
+            accessibilityState={{ selected: selectedMode === mode.id }}
+            className={`min-h-[44px] justify-center px-4 py-2 rounded-full border ${
               selectedMode === mode.id 
-              ? "bg-clinical-teal/10 border-clinical-teal dark:bg-clinical-teal/20" 
-              : "bg-warm-bg dark:bg-slate-800 border-border-subtle dark:border-slate-700"
+              ? "bg-clinical-teal/15 border-clinical-teal" 
+              : "bg-warm-bg border-border-subtle"
             }`}
           >
             <Text className={`text-[13px] font-semibold tracking-wide font-sans ${
-              selectedMode === mode.id ? "text-clinical-teal dark:text-teal-400" : "text-slate-600 dark:text-slate-300"
+              selectedMode === mode.id ? "text-[#4EDEA3]" : "text-[#CBD5E1]"
             }`}>
               {mode.label}
             </Text>

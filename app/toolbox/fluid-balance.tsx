@@ -46,7 +46,10 @@ export default function FluidBalanceScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="numeric"
             value={intakeMl}
-            onChangeText={setIntakeMl}
+            onChangeText={(text) => {
+              setIntakeMl(text);
+              setResult(null);
+            }}
           />
         </View>
 
@@ -61,7 +64,10 @@ export default function FluidBalanceScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="numeric"
             value={outputMl}
-            onChangeText={setOutputMl}
+            onChangeText={(text) => {
+              setOutputMl(text);
+              setResult(null);
+            }}
           />
         </View>
 

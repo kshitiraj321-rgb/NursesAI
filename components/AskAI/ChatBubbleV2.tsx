@@ -144,11 +144,15 @@ const ChatBubbleV2 = memo(({ item, isSameSender, feedbackMap, handleFeedback, fo
           )}
 
           {isSafetyRefusal && (
-            <View className="bg-accent-urgent/20 border border-accent-urgent/50 rounded-xl p-3 mb-4">
-              <Text className="text-accent-urgent text-[12px] font-bold uppercase tracking-wider">
-                🚫 Safety Refusal
+            <View
+              accessibilityRole="alert"
+              accessibilityLiveRegion="assertive"
+              className="bg-accent-urgent/20 border border-accent-urgent/50 rounded-xl p-3 mb-4"
+            >
+              <Text className="text-[#FCA5A5] text-[12px] font-bold uppercase tracking-wider">
+                Safety Refusal
               </Text>
-              <Text className="text-accent-urgent/80 text-[12px] leading-4 mt-1">
+              <Text className="text-[#FECACA] text-[12px] leading-4 mt-1">
                 NurseAI cannot provide unverified clinical data or specific medical advice for a patient scenario.
               </Text>
             </View>

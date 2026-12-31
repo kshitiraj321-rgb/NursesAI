@@ -258,6 +258,6 @@ describe("Task 2 & TD-MOCK-01 — Mock Exam Recovery, Clock Skew & Answer Review
   test("app/mock-exam.tsx includes TD-MOCK-01 post-submit answer review and immediate expired recovery", () => {
     const src = fs.readFileSync(path.resolve("app/mock-exam.tsx"), "utf8");
     expect(src).toContain("Review Answers & Explanations");
-    expect(src).toContain("submitMockExam(restored, \"timeout\", now)");
+    expect(src).toContain("finalizeSubmission(restored, \"timeout\")");
   });
 });

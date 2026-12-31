@@ -234,7 +234,14 @@ export default function PracticeSessionScreen() {
     // Idempotent retention update for canonical Gen 2 practice completion.
     // Same-day `activityId` deduplication prevents duplicate daily progress or streak increments.
     if (finalAttempted > 0) {
-      const activityScope = conceptId || topicId || (isReviewSession === "true" ? "spaced_review" : "general");
+      const activityScope =
+        conceptId ||
+        topicId ||
+        (isAdaptiveSession === "true"
+          ? "adaptive"
+          : isReviewSession === "true"
+          ? "spaced_review"
+          : "general");
       const activityId = `practice_${selectedMode}_${String(activityScope).replace(/\//g, "-")}`;
       const metaRef = doc(db, "users", userId, "meta", "retention");
       void getDoc(metaRef)

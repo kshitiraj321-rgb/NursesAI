@@ -79,7 +79,7 @@ export default function ProfileScreen() {
             <Text className="text-[#94A3B8] text-xs" numberOfLines={1}>
               {email}
             </Text>
-            <Text className="text-[#64748B] text-[11px] mt-0.5">
+            <Text className="text-[#94A3B8] text-[11px] mt-0.5">
               ID: {uidSnippet}
             </Text>
           </View>

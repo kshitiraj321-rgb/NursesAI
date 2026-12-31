@@ -69,6 +69,20 @@ export function extractReviewerIdentity(
   };
 }
 
+const VALID_REVIEW_STATUSES = new Set<ReviewStatus>([
+  "REVIEW_REQUIRED",
+  "UNDER_REVIEW",
+  "REVISION_REQUESTED",
+  "HUMAN_VERIFIED",
+  "REJECTED",
+  "PUBLISHED",
+]);
+
+const VALID_REVIEW_ITEM_TYPES = new Set<ReviewItemType>([
+  "KNOWLEDGE_CHUNK",
+  "NORCET_QUESTION",
+]);
+
 function sendError(res: ReviewResponseLike, err: unknown): void {
   if (err instanceof ReviewWorkflowError) {
     res.status(err.statusCode).json({ error: err.message, code: err.code });
@@ -96,14 +110,33 @@ export function createReviewHandlers(
     async listQueue(req: ReviewRequestLike, res: ReviewResponseLike) {
       try {
         const actor = extractReviewerIdentity(req.user);
-        const status =
-          typeof req.query.status === "string"
-            ? (req.query.status as ReviewStatus)
-            : undefined;
-        const itemType =
-          typeof req.query.itemType === "string"
-            ? (req.query.itemType as ReviewItemType)
-            : undefined;
+        let status: ReviewStatus | undefined;
+        if (req.query.status !== undefined && req.query.status !== "") {
+          if (
+            typeof req.query.status !== "string" ||
+            !VALID_REVIEW_STATUSES.has(req.query.status as ReviewStatus)
+          ) {
+            throw new ReviewWorkflowError(
+              "INVALID_INPUT",
+              `Invalid status filter: ${String(req.query.status)}`
+            );
+          }
+          status = req.query.status as ReviewStatus;
+        }
+
+        let itemType: ReviewItemType | undefined;
+        if (req.query.itemType !== undefined && req.query.itemType !== "") {
+          if (
+            typeof req.query.itemType !== "string" ||
+            !VALID_REVIEW_ITEM_TYPES.has(req.query.itemType as ReviewItemType)
+          ) {
+            throw new ReviewWorkflowError(
+              "INVALID_INPUT",
+              `Invalid itemType filter: ${String(req.query.itemType)}`
+            );
+          }
+          itemType = req.query.itemType as ReviewItemType;
+        }
         const hasConflict =
           req.query.hasConflict === "true"
             ? true

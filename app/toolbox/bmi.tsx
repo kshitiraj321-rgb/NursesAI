@@ -46,7 +46,10 @@ export default function BMICalculatorScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="numeric"
             value={weightKg}
-            onChangeText={setWeightKg}
+            onChangeText={(text) => {
+              setWeightKg(text);
+              setResult(null);
+            }}
           />
         </View>
 
@@ -61,7 +64,10 @@ export default function BMICalculatorScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="numeric"
             value={heightCm}
-            onChangeText={setHeightCm}
+            onChangeText={(text) => {
+              setHeightCm(text);
+              setResult(null);
+            }}
           />
         </View>
 

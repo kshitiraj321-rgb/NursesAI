@@ -81,8 +81,20 @@ export function IntelligenceProvider({ children }: { children: React.ReactNode }
         const result = docSnap.data();
         const topic = typeof result.topic === 'string' ? result.topic.trim() : result.topic;
 
-        const correct = result.correctAnswers ?? result.score ?? 0;
-        const total = result.totalQuestions ?? result.total ?? 10;
+        const rawCorrect = result.correctAnswers ?? result.score;
+        const rawTotal = result.totalQuestions ?? result.total;
+        if (
+          typeof rawTotal !== "number" ||
+          !Number.isFinite(rawTotal) ||
+          rawTotal <= 0
+        ) {
+          return;
+        }
+        const correct =
+          typeof rawCorrect === "number" && Number.isFinite(rawCorrect) && rawCorrect >= 0
+            ? rawCorrect
+            : 0;
+        const total = rawTotal;
 
         globalCorrect += correct;
         globalTotal += total;

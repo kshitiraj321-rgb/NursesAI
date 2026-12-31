@@ -61,7 +61,12 @@ export default function ProgressScreen() {
   const subjectEntries = Object.values(snapshot.bySubject);
   const topicEntries = Object.values(snapshot.byTopic);
 
-  if (metrics.totalConcepts === 0) {
+  if (
+    metrics.totalConcepts === 0 &&
+    metrics.totalAttempts === 0 &&
+    snapshot.totalAttempts === 0 &&
+    activeMistakesCount === 0
+  ) {
     return (
       <AppScreen edges={["top", "bottom"]}>
         <AppHeader title="Global Progress" showHome />

@@ -67,64 +67,25 @@ export default function MockExamScreen() {
 
   const availableQuestions = useMemo(() => practiceRepository.getAllQuestions(), []);
 
-  const loadHistory = useCallback(async (uid: string) => {
-    try {
-      const raw = await AsyncStorage.getItem(historyKeyForUser(uid));
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        setRecentHistory(parsed.slice(0, 10));
-      }
-    } catch {
-      // Ignore corrupt local history
-    }
-  }, []);
-
   // Load recent mock exam history for this user
   useEffect(() => {
     if (!userId) return;
-    void loadHistory(userId);
-  }, [userId, loadHistory]);
-
-  // Recover an interrupted active mock exam if saved locally for this user
-  useEffect(() => {
-    if (!userId) return;
     let active = true;
-    void AsyncStorage.getItem(storageKeyForUser(userId))
+    void AsyncStorage.getItem(historyKeyForUser(userId))
       .then((raw) => {
-        if (!active) return;
-        const restored = restoreMockExamState(raw);
-        if (restored && restored.userId === userId && !restored.submitted) {
-          const now = Date.now();
-          setTickNowMs(now);
-          questionEnteredAtRef.current = now;
-          if (getRemainingSeconds(restored, now) <= 0) {
-            // Expired while backgrounded/closed — finalize immediately
-            setExamState(submitMockExam(restored, "timeout", now));
-          } else {
-            setExamState(restored);
-          }
-          setRecoveredNotice(true);
+        if (!active || !raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setRecentHistory(parsed.slice(0, 10));
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        // Ignore corrupt local history
+      });
     return () => {
       active = false;
     };
   }, [userId]);
-
-  // Persist snapshot whenever exam state changes while in progress
-  useEffect(() => {
-    if (!userId || !examState) return;
-    if (examState.submitted) {
-      void AsyncStorage.removeItem(storageKeyForUser(userId)).catch(() => {});
-      return;
-    }
-    void AsyncStorage.setItem(
-      storageKeyForUser(userId),
-      serializeMockExamState(examState)
-    ).catch(() => {});
-  }, [userId, examState]);
 
   const flushCurrentQuestionTime = useCallback((state: MockExamState, nowMs: number): MockExamState => {
     const q = state.questions[state.currentIndex];
@@ -194,6 +155,46 @@ export default function MockExamScreen() {
     },
     [flushCurrentQuestionTime]
   );
+
+  // Recover an interrupted active mock exam if saved locally for this user
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    void AsyncStorage.getItem(storageKeyForUser(userId))
+      .then((raw) => {
+        if (!active) return;
+        const restored = restoreMockExamState(raw);
+        if (restored && restored.userId === userId && !restored.submitted) {
+          const now = Date.now();
+          setTickNowMs(now);
+          questionEnteredAtRef.current = now;
+          if (getRemainingSeconds(restored, now) <= 0) {
+            // Expired while backgrounded/closed — finalize so attempts & history persist
+            void finalizeSubmission(restored, "timeout");
+          } else {
+            setExamState(restored);
+          }
+          setRecoveredNotice(true);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [userId, finalizeSubmission]);
+
+  // Persist snapshot whenever exam state changes while in progress
+  useEffect(() => {
+    if (!userId || !examState) return;
+    if (examState.submitted) {
+      void AsyncStorage.removeItem(storageKeyForUser(userId)).catch(() => {});
+      return;
+    }
+    void AsyncStorage.setItem(
+      storageKeyForUser(userId),
+      serializeMockExamState(examState)
+    ).catch(() => {});
+  }, [userId, examState]);
 
   // Drift-free 1-second timer tick and automatic submit on timeout
   useEffect(() => {

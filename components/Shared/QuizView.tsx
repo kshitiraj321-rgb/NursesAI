@@ -149,12 +149,17 @@ export default function QuizView({ questions, loading, onExit, onRetry, onComple
           );
         })}
 
-        {type === "pyq" && confirmed && (
+        {confirmed && (
           <>
-            <Text style={styles.explanationText}>
-              Result: {selected === questions[current].answer ? "Correct" : "Incorrect"}{selected === questions[current].answer ? "" : ` • Correct: ${questions[current].answer}`}
+            <Text style={styles.explanationText} accessibilityLiveRegion="polite">
+              Result: {selected === questions[current].answer ? "Correct" : "Incorrect"}
+              {selected === questions[current].answer ? "" : ` • Correct: ${questions[current].answer}`}
             </Text>
-            <Text style={styles.explanationText}>Explanation: {questions[current]?.explanation || "No explanation available"}</Text>
+            {(type === "pyq" || Boolean(questions[current]?.explanation)) && (
+              <Text style={styles.explanationText}>
+                Explanation: {questions[current]?.explanation || "No explanation available"}
+              </Text>
+            )}
           </>
         )}
       </ScrollView>

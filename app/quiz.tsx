@@ -123,6 +123,7 @@ export default function QuizScreen() {
   const [hasStarted, setHasStarted] = useState(typeParam === "pyq");
   const [quizError, setQuizError] = useState<string | null>(null);
   const [quizNotice, setQuizNotice] = useState<NoticeState | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [pyqRecords, setPyqRecords] = useState<PyqRecord[]>([]);
   const [pyqTotal, setPyqTotal] = useState(0);
   const [pyqLoaded, setPyqLoaded] = useState(false);
@@ -257,7 +258,6 @@ export default function QuizScreen() {
     } catch (err) {
       console.log("Quiz error:", err);
       setQuestions([]);
-      setQuizNotice(null);
       setQuizError(
         "Could not generate a quiz right now. Check your connection and try again."
       );
@@ -386,9 +386,11 @@ export default function QuizScreen() {
       }
 
       await batch.commit();
+      setSaveError(null);
       refreshIntelligence();
     } catch (err) {
       console.log("Save error:", err);
+      setSaveError("Your score is shown below, but saving progress failed. Check your connection.");
     }
   };
 
@@ -499,7 +501,11 @@ export default function QuizScreen() {
         ) : showResult ? (
           <View className="items-center mt-10 p-8 bg-surface dark:bg-slate-800 rounded-[30px] border border-border-subtle dark:border-slate-700">
             <Text className="text-navy dark:text-white text-[28px] font-black tracking-tight mb-2 font-sans">
-              {score >= 4 ? "Excellent!" : score >= 2 ? "Good Try!" : "Keep Learning!"}
+              {questions.length > 0 && score / questions.length >= 0.7
+                ? "Excellent!"
+                : questions.length > 0 && score / questions.length >= 0.4
+                ? "Good Try!"
+                : "Keep Learning!"}
             </Text>
             <View className="items-center justify-center bg-slate-100 dark:bg-slate-900/80 w-32 h-32 rounded-full mt-4 border-4 border-clinical-pine/30 dark:border-teal-500/50 mb-4">
               <Text className="text-clinical-pine dark:text-teal-400 text-3xl font-black font-sans">
@@ -509,6 +515,17 @@ export default function QuizScreen() {
                 </Text>
               </Text>
             </View>
+            {saveError ? (
+              <View
+                accessibilityRole="alert"
+                accessibilityLiveRegion="assertive"
+                className="w-full mt-2 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-500/60"
+              >
+                <Text className="text-rose-800 dark:text-rose-200 text-xs text-center font-sans">
+                  {saveError}
+                </Text>
+              </View>
+            ) : null}
             <TouchableOpacity
               onPress={() => router.back()}
               accessibilityRole="button"
@@ -631,7 +648,7 @@ export default function QuizScreen() {
           </View>
         )}
       </View>
-      {showResult && score >= 4 && (
+      {showResult && questions.length > 0 && score / questions.length >= 0.7 && (
         <ConfettiCannon
           count={150}
           origin={{ x: 200, y: -20 }}

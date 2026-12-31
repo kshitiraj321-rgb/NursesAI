@@ -33,12 +33,12 @@ export function PrimaryButton({
   icon,
 }: PrimaryButtonProps) {
   const getVariantStyle = () => {
-    if (disabled) return "bg-slate-200 dark:bg-slate-700 opacity-50 text-slate-500";
+    if (disabled) return "bg-slate-700 opacity-70";
     switch (variant) {
       case "emerald":
         return "bg-emerald-500 active:bg-emerald-600";
       case "rose":
-        return "bg-rose-500 active:bg-rose-600";
+        return "bg-[#BE123C] active:bg-[#9F1239]";
       case "white":
         return "bg-white active:bg-slate-50";
       case "outline":
@@ -51,15 +51,25 @@ export function PrimaryButton({
   };
 
   const getTextColor = () => {
-    if (variant === "white") return "text-navy";
+    if (disabled) return "text-[#CBD5E1]";
+    if (variant === "white") return "text-[#09141E]";
     if (variant === "outline") return "text-navy dark:text-slate-100";
-    if (variant === "primary" || variant === "purple") return "text-[#09141E]";
+    if (variant === "primary" || variant === "purple" || variant === "emerald") {
+      return "text-[#09141E]";
+    }
     return "text-white";
   };
 
   const getSpinnerColor = () => {
-    if (variant === "white" || variant === "outline") return "#1e293b";
-    if (variant === "primary" || variant === "purple") return "#09141E";
+    if (variant === "outline") return "#E8F0F8";
+    if (
+      variant === "white" ||
+      variant === "primary" ||
+      variant === "purple" ||
+      variant === "emerald"
+    ) {
+      return "#09141E";
+    }
     return "#FFFFFF";
   };
 

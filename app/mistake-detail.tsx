@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useAuth } from "../context/AuthContext";
 import { practiceRepository } from "../data/practice/repository";
 import { knowledgeRepository } from "../data/knowledge/repository";
+import { usePracticeStoreVersion } from "../hooks/usePracticeStoreVersion";
 import { AppScreen } from "../components/ui/AppScreen";
 import { AppHeader } from "../components/ui/AppHeader";
 import { PrimaryButton } from "../components/ui/PrimaryButton";
@@ -13,6 +14,7 @@ export default function MistakeDetailScreen() {
   const { conceptId } = useLocalSearchParams<{ conceptId: string }>();
   const router = useRouter();
   const { uid: userId } = useAuth();
+  usePracticeStoreVersion();
 
   if (!userId || !conceptId) {
     return (

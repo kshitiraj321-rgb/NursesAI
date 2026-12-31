@@ -3,7 +3,7 @@
  * Always authenticates with a Firebase ID token; role authorization is
  * enforced strictly on the backend from verified token custom claims.
  */
-import { API_BASE_URL } from "../config";
+import { getApiUrl } from "../config";
 
 export type ClientReviewStatus =
   | "REVIEW_REQUIRED"
@@ -98,7 +98,7 @@ async function requestJson<T>(
   }, CLINICAL_REVIEW_TIMEOUT_MS);
 
   try {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
+    const response = await fetch(getApiUrl(path), {
       ...init,
       signal: init.signal ?? controller.signal,
       headers: {

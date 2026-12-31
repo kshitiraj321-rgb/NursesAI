@@ -60,7 +60,10 @@ export default function DrugDosageScreen() {
               return (
                 <AnimatedPressable
                   key={unit}
-                  onPress={() => setDoseUnit(unit)}
+                  onPress={() => {
+                    setDoseUnit(unit);
+                    setResult(null);
+                  }}
                   activeScale={0.98}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
@@ -95,7 +98,10 @@ export default function DrugDosageScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="numeric"
             value={orderedDose}
-            onChangeText={setOrderedDose}
+            onChangeText={(text) => {
+              setOrderedDose(text);
+              setResult(null);
+            }}
           />
         </View>
 
@@ -110,7 +116,10 @@ export default function DrugDosageScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="numeric"
             value={availableDose}
-            onChangeText={setAvailableDose}
+            onChangeText={(text) => {
+              setAvailableDose(text);
+              setResult(null);
+            }}
           />
         </View>
 
@@ -125,7 +134,10 @@ export default function DrugDosageScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="numeric"
             value={availableVolumeMl}
-            onChangeText={setAvailableVolumeMl}
+            onChangeText={(text) => {
+              setAvailableVolumeMl(text);
+              setResult(null);
+            }}
           />
         </View>
 

@@ -262,28 +262,32 @@ export default function DailyTopics() {
     setCompletionError(null);
     try {
       const user = auth.currentUser;
-      if (user) {
-        const metaRef = doc(db, "users", user.uid, "meta", "retention");
-        const metaSnap = await getDoc(metaRef);
-        const safeTopicId = topic.replace(/\//g, "-");
-        const { next: nextMeta, streakIncremented } = updateRetention(
-          metaSnap.exists() ? (metaSnap.data() as Partial<RetentionState>) : null,
-          {
-            activityId: safeTopicId,
-            progressDelta: questions.length || 5,
-          }
-        );
-
-        await setDoc(metaRef, nextMeta);
-
-        if (streakIncremented) {
-          setStreak(nextMeta.streak);
-          setStreakEarned(true);
-          setShowStreak(true);
-        }
+      if (!user) {
+        setCompletionError("Please sign in to save your topic completion and streak.");
+        return false;
       }
 
-      const earnedXP = score && score >= 4 ? 15 : score && score >= 2 ? 10 : 5;
+      const metaRef = doc(db, "users", user.uid, "meta", "retention");
+      const metaSnap = await getDoc(metaRef);
+      const safeTopicId = topic.replace(/\//g, "-");
+      const { next: nextMeta, streakIncremented } = updateRetention(
+        metaSnap.exists() ? (metaSnap.data() as Partial<RetentionState>) : null,
+        {
+          activityId: safeTopicId,
+          progressDelta: questions.length || 5,
+        }
+      );
+
+      await setDoc(metaRef, nextMeta);
+
+      if (streakIncremented) {
+        setStreak(nextMeta.streak);
+        setStreakEarned(true);
+        setShowStreak(true);
+      }
+
+      const ratio = questions.length > 0 && score !== null ? score / questions.length : 0;
+      const earnedXP = ratio >= 0.7 ? 15 : ratio >= 0.4 ? 10 : 5;
       setGainedXP(earnedXP);
 
       Animated.parallel([
@@ -589,9 +593,9 @@ export default function DailyTopics() {
         {step === 3 && finalScore !== null && (
           <View className="items-center mt-10">
             <Text className="text-navy dark:text-white text-xl font-bold mb-2 font-sans">
-              {finalScore >= 4
+              {questions.length > 0 && finalScore / questions.length >= 0.7
                 ? "Excellent Work!"
-                : finalScore >= 2
+                : questions.length > 0 && finalScore / questions.length >= 0.4
                 ? "Good job!"
                 : "Keep practicing!"}
             </Text>
@@ -668,15 +672,6 @@ export default function DailyTopics() {
             </Text>
           </View>
         )}
-
-        {Object.keys(unlockedStep < 3 && step === 3 ? { a: 1 } : {}).map(() => (
-          <Text
-            key="1"
-            className="text-slate-500 dark:text-slate-400 text-center mt-3 text-sm font-sans"
-          >
-            Complete quiz to unlock
-          </Text>
-        ))}
       </View>
 
       {showConfetti && (

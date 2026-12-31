@@ -121,8 +121,11 @@ export default function PracticeScreen() {
               </Text>
             </View>
             {(() => {
-              if (!rec || rec.status === "UNAVAILABLE" || rec.status === "ERROR") {
+              if (!rec || rec.status === "UNAVAILABLE") {
                 return <Pill label="Checking..." variant="info" size="sm" />;
+              }
+              if (rec.status === "ERROR") {
+                return <Pill label="Unavailable" variant="warning" size="sm" />;
               }
               if (rec.action === "REVIEW_MISTAKES") {
                 return <Pill label={`${rec.count} Due`} variant="error" size="sm" />;
