@@ -34,3 +34,4 @@
 | **MIAA M8** | Nursing Professional Toolbox | **COMPLETE (LOCAL VERIFIED)** | `utils/calculators/index.ts` | 9 deterministic pure TS calculators (`bmi`, `fluid_balance`, `dosage` added to existing 6) |
 | **MIAA M9** | Working Nurse Professional Platform | **COMPLETE (GOVERNED CATALOG)** | `data/professional/cpdCatalog.ts` | 6 India-first CPD/refresher modules, all `REVIEW_REQUIRED` & unpublished |
 | **MIAA M10** | Continuous Quality & Release Readiness | **CERTIFIED WITH CONDITIONS** | `MIAA_FINAL_ACCEPTANCE_AUDIT.md` | 21/21 Jest suites (290/290 tests), 0 TS, 0 ESLint; staging/Redis/Java emulator/Android/clinical review remain open |
+| **MIAA P2** | Phase 2 — Product Integration & Skill-Enforced Execution | **PASS WITH CONDITIONS** | `MIAA_PHASE2_ACCEPTANCE_AUDIT.md` | M4→Progress, M5→Practice, BMI/Fluid/Dosage screens, Working Nurse CPD hub, 22/22 suites (296/296 tests), 0 TS/ESLint, 6 skills read & logged in `MIAA_PHASE2_SKILL_EXECUTION_LEDGER.md` |

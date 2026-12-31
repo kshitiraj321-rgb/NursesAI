@@ -82,6 +82,39 @@ const V1_TOOL_REGISTRY: ToolMeta[] = [
     safetyNote: "Reference aid only.",
     releaseGate: "V1",
   },
+  {
+    id: "bmi",
+    name: "BMI Calculator",
+    description: "Body Mass Index (kg/m²) with Asian-Indian cutoff notice",
+    riskLevel: "LOW",
+    source: "WHO BMI Formula (deterministic)",
+    verificationStatus: "PUBLISHED",
+    lastReviewedAt: "2026-12-31",
+    safetyNote: "Reference calculation only. Use age/population-specific charts where indicated.",
+    releaseGate: "V1",
+  },
+  {
+    id: "fluid_balance",
+    name: "Fluid Balance",
+    description: "Net 24-hour intake vs. output balance (mL)",
+    riskLevel: "MEDIUM",
+    source: "Standard nursing intake/output calculation (deterministic)",
+    verificationStatus: "PUBLISHED",
+    lastReviewedAt: "2026-12-31",
+    safetyNote: "Interpret alongside clinical assessment and institutional protocol.",
+    releaseGate: "V1",
+  },
+  {
+    id: "dosage",
+    name: "Drug Dosage",
+    description: "Volume to administer from ordered and available dose",
+    riskLevel: "HIGH",
+    source: "Standard nursing dosage formula (deterministic)",
+    verificationStatus: "PUBLISHED",
+    lastReviewedAt: "2026-12-31",
+    safetyNote: "Always independently double-check high-alert medications and prescriber orders.",
+    releaseGate: "V1",
+  },
 ];
 
 const V1_REFERENCE_REGISTRY: ToolMeta[] = [
@@ -144,6 +177,10 @@ const TOOL_ROUTE_MAP: Record<string, string> = {
   temperature_conversion: "/toolbox/temperature",
   weight_conversion: "/toolbox/weight",
   unit_conversion: "/toolbox/unit-conversion",
+  bmi: "/toolbox/bmi",
+  fluid_balance: "/toolbox/fluid-balance",
+  dosage: "/toolbox/dosage",
+  professional_hub: "/toolbox/professional-hub",
   vital_signs: "/toolbox/vital-signs",
   gcs: "/toolbox/gcs",
   avpu: "/toolbox/avpu",
@@ -250,6 +287,30 @@ export default function ToolboxScreen() {
               isLast={idx === V1_REFERENCE_REGISTRY.length - 1}
             />
           ))}
+        </View>
+      </View>
+
+      {/* Working Nurse Professional Hub (M9 — REVIEW_REQUIRED Drafts) */}
+      <View className="mb-8">
+        <Text className="text-slate-body dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-2 px-1 font-sans">
+          Working Nurse Professional Hub
+        </Text>
+        <View className="bg-surface dark:bg-slate-900 border border-border-subtle dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+          <ToolRow
+            tool={{
+              id: "professional_hub",
+              name: "CPD & Clinical Refresher Catalog",
+              description: "6 India-first nursing modules (REVIEW_REQUIRED drafts — not accredited)",
+              riskLevel: "LOW",
+              source: "WHO / INC / NCDC educational references",
+              verificationStatus: "REVIEW_REQUIRED",
+              lastReviewedAt: "2026-12-31",
+              safetyNote: "Educational drafts awaiting qualified human clinical review.",
+              releaseGate: "V1",
+            }}
+            onPress={() => router.push("/toolbox/professional-hub" as any)}
+            isLast
+          />
         </View>
       </View>
     </AppScreen>

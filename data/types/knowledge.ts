@@ -191,13 +191,17 @@ export type CalculatorId =
   | "drops_per_min"
   | "temperature_conversion"
   | "weight_conversion"
-  | "unit_conversion";
+  | "unit_conversion"
+  | "bmi"
+  | "fluid_balance"
+  | "dosage";
 
 export type ReferenceId =
   | "vital_signs"
   | "gcs"
   | "avpu"
-  | "pain_scales";
+  | "pain_scales"
+  | "professional_hub";
 
 export interface ToolMeta {
   id: CalculatorId | ReferenceId;

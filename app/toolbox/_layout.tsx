@@ -43,6 +43,22 @@ export default function ToolboxLayout() {
         options={{ title: "Metric Unit Converter" }}
       />
       <Stack.Screen
+        name="bmi"
+        options={{ title: "BMI Calculator" }}
+      />
+      <Stack.Screen
+        name="fluid-balance"
+        options={{ title: "Fluid Balance Calculator" }}
+      />
+      <Stack.Screen
+        name="dosage"
+        options={{ title: "Drug Dosage Calculator" }}
+      />
+      <Stack.Screen
+        name="professional-hub"
+        options={{ title: "Working Nurse CPD (Drafts)" }}
+      />
+      <Stack.Screen
         name="vital-signs"
         options={{ title: "Vital Signs Reference" }}
       />

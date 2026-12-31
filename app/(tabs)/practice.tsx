@@ -57,6 +57,7 @@ export default function PracticeScreen() {
   const { uid: userId } = useAuth();
   if (!userId) return <AuthRequiredState title="Practice" />;
   const activeMistakes = practiceRepository.getActiveMistakes(userId);
+  const adaptiveRecs = practiceRepository.getAdaptiveRecommendations(userId, undefined, 3);
 
   const handleLaunchMode = (mode: PracticeMode) => {
     router.push({
@@ -253,6 +254,40 @@ export default function PracticeScreen() {
             variant="outline"
             onPress={() => router.push("/progress")}
           />
+        </View>
+      </View>
+
+      {/* M5 — Explainable Adaptive Learning Queue */}
+      <View className="mb-6">
+        <SectionHeader
+          title="Adaptive Study Plan"
+          subtitle="Explainable priorities from your Gen 2 attempt & mastery history"
+        />
+        <View className="bg-[#16212B] border border-[#1F3144] rounded-[20px] p-4 gap-3">
+          {adaptiveRecs.map((rec) => (
+            <View
+              key={rec.recommendationId}
+              className="border-b border-[#1F3144] pb-3 last:border-b-0 last:pb-0"
+            >
+              <View className="flex-row items-center justify-between mb-1">
+                <Text className="text-[#4EDEA3] text-[10px] font-bold uppercase tracking-wider">
+                  {rec.action.replace(/_/g, " ")} • {rec.recommendedMode.replace(/_/g, " ")}
+                </Text>
+                <Pill label={`P${rec.priorityScore}`} variant="info" size="sm" />
+              </View>
+              <Text className="text-[#D8E4F2] text-xs leading-5 mb-1">
+                {rec.reason}
+              </Text>
+              <Text className="text-[#94A3B8] text-[10px]">
+                Factors: {rec.contributingFactors.join(" • ")}
+              </Text>
+            </View>
+          ))}
+          <Text className="text-[#64748B] text-[10px] leading-4">
+            Provenance notice: Questions awaiting human clinical review are labeled
+            REVIEW_REQUIRED_AI and are never presented as official PYQs or clinically verified
+            content.
+          </Text>
         </View>
       </View>
 

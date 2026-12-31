@@ -19,6 +19,12 @@ import type {
 } from "../types/practice";
 import { initConceptMastery, processAttempt } from "./masteryEngine";
 import { createMistakeRecord, updateMistakeRecord } from "./mistakeBank";
+import {
+  buildAdaptiveRecommendations,
+  computeStudentPerformanceSnapshot,
+  type AdaptiveRecommendation,
+  type StudentPerformanceSnapshot,
+} from "../intelligence";
 
 import questionsData from "./questions.json";
 
@@ -312,6 +318,47 @@ export const practiceRepository = {
     return masteryStore.get(`${userId}_${conceptId}`);
   },
 
+  /** Get immutable Gen 2 attempt records for a user (owner-isolated) */
+  getAttempts(userId: string): PracticeAttempt[] {
+    return attemptsStore
+      .filter((a) => a.userId === userId)
+      .map((a) => ({ ...a }));
+  },
+
+  /** Get all Gen 2 concept mastery records for a user (owner-isolated) */
+  getMasteryRecords(userId: string): ConceptMasteryRecord[] {
+    return Array.from(masteryStore.values())
+      .filter((m) => m.userId === userId)
+      .map((m) => ({ ...m }));
+  },
+
+  /** M4 — Build Student Performance Intelligence snapshot strictly from Gen 2 records */
+  getPerformanceSnapshot(userId: string, now?: Date): StudentPerformanceSnapshot {
+    return computeStudentPerformanceSnapshot({
+      userId,
+      attempts: this.getAttempts(userId),
+      mistakes: this.getAllMistakes(userId),
+      mastery: this.getMasteryRecords(userId),
+      now,
+    });
+  },
+
+  /** M5 — Build explainable adaptive recommendations from M4 snapshot + Gen 2 records */
+  getAdaptiveRecommendations(
+    userId: string,
+    now?: Date,
+    maxItems: number = 5
+  ): AdaptiveRecommendation[] {
+    const snapshot = this.getPerformanceSnapshot(userId, now);
+    return buildAdaptiveRecommendations({
+      snapshot,
+      mastery: this.getMasteryRecords(userId),
+      mistakes: this.getAllMistakes(userId),
+      now,
+      maxItems,
+    });
+  },
+
   /** Get concepts that are due for spaced review */
   getDueForReview(userId: string, now?: string): ConceptMasteryRecord[] {
     const currentTime = now || new Date().toISOString();
@@ -364,10 +411,30 @@ export const practiceRepository = {
       // 3. Query Mistakes
       const mistakeRef = collection(db, `users/${userId}/mistakes`);
       const mistakeSnap = await getDocs(mistakeRef);
+
+      // 3b. Query immutable Gen 2 Attempts (strictly separate from Gen 1 quizResults)
+      let attemptSnapDocs: PracticeAttempt[] = [];
+      try {
+        const attemptsRef = collection(db, `users/${userId}/attempts`);
+        const attemptsSnap = await getDocs(attemptsRef);
+        attemptsSnap.forEach((docSnap) => {
+          const data = docSnap.data() as PracticeAttempt;
+          if (data && data.userId === userId && data.id && data.conceptId) {
+            attemptSnapDocs.push(data);
+          }
+        });
+      } catch {
+        // Non-fatal: keep mastery/mistakes hydration working if attempts query is denied/offline
+      }
       
       // 4. Stale hydration guard - DO NOT populate if context changed
       if (activeHydrationUserId !== userId) {
         return { success: false, error: new Error("Hydration aborted: Auth context changed") };
+      }
+
+      attemptsStore.length = 0;
+      for (const a of attemptSnapDocs) {
+        attemptsStore.push(a);
       }
 
       masterySnap.forEach((docSnap) => {

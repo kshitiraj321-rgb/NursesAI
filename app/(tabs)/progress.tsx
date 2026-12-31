@@ -52,9 +52,12 @@ export default function ProgressScreen() {
     );
   }
 
-  // Hydration is complete, safe to pull metrics
+  // Hydration is complete, safe to pull real Gen 2 metrics (M4 engine)
   const metrics = practiceRepository.getGlobalMasteryMetrics(userId);
   const activeMistakesCount = practiceRepository.getActiveMistakes(userId).length;
+  const snapshot = practiceRepository.getPerformanceSnapshot(userId);
+  const subjectEntries = Object.values(snapshot.bySubject);
+  const topicEntries = Object.values(snapshot.byTopic);
 
   if (metrics.totalConcepts === 0) {
     return (
@@ -139,7 +142,7 @@ export default function ProgressScreen() {
         <Text className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-2 px-1 font-sans">
           Practice Volume
         </Text>
-        <View className="flex-row gap-4 mb-8">
+        <View className="flex-row gap-4 mb-6">
           <View className="bg-surface dark:bg-slate-900 border border-border-subtle dark:border-slate-800 flex-1 p-5 rounded-[20px] items-center">
             <Text className="text-navy dark:text-white font-bold text-xl mb-1 font-sans">{metrics.totalAttempts}</Text>
             <Text className="text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-wider font-semibold font-sans">Total Attempts</Text>
@@ -149,6 +152,106 @@ export default function ProgressScreen() {
             <Text className="text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-wider font-semibold font-sans">Correct Attempts</Text>
           </View>
         </View>
+
+        {/* M4 — Performance Intelligence (Gen 2 Immutable Attempts Only) */}
+        <Text className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-2 px-1 font-sans">
+          Performance Intelligence
+        </Text>
+        <View className="bg-surface dark:bg-slate-900 border border-border-subtle dark:border-slate-800 rounded-[20px] p-5 mb-6">
+          <View className="flex-row items-center justify-between mb-3">
+            <Text className="text-navy dark:text-white font-semibold text-sm font-sans">
+              Confidence & Trend
+            </Text>
+            <Pill
+              label={snapshot.globalConfidence.replace(/_/g, " ")}
+              variant={snapshot.globalConfidence === "INSUFFICIENT_DATA" ? "warning" : "info"}
+              size="sm"
+            />
+          </View>
+          <View className="flex-row justify-between py-2 border-b border-border-subtle dark:border-slate-800">
+            <Text className="text-slate-500 dark:text-slate-400 text-xs">Trend</Text>
+            <Text className="text-navy dark:text-white text-xs font-semibold">
+              {snapshot.trend.replace(/_/g, " ").toUpperCase()}
+            </Text>
+          </View>
+          <View className="flex-row justify-between py-2 border-b border-border-subtle dark:border-slate-800">
+            <Text className="text-slate-500 dark:text-slate-400 text-xs">Response Time (Avg / Median)</Text>
+            <Text className="text-navy dark:text-white text-xs font-semibold">
+              {snapshot.responseTime.averageSeconds !== null
+                ? `${snapshot.responseTime.averageSeconds}s / ${snapshot.responseTime.medianSeconds}s`
+                : "Insufficient data"}
+            </Text>
+          </View>
+          <View className="flex-row justify-between py-2">
+            <Text className="text-slate-500 dark:text-slate-400 text-xs">Repeated Mistakes (2+ fails)</Text>
+            <Text className="text-rose-700 dark:text-rose-400 text-xs font-bold">
+              {snapshot.repeatedMistakes.length}
+            </Text>
+          </View>
+          <Text className="text-slate-400 dark:text-slate-500 text-[10px] mt-2">
+            Source boundary: {snapshot.sourceBoundary} (separate from legacy quizResults).
+          </Text>
+        </View>
+
+        {subjectEntries.length > 0 && (
+          <View className="bg-surface dark:bg-slate-900 border border-border-subtle dark:border-slate-800 rounded-[20px] p-4 mb-6">
+            <Text className="text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-2">
+              Subject-Wise Breakdown ({subjectEntries.length})
+            </Text>
+            {subjectEntries.map((subj) => (
+              <View
+                key={subj.id}
+                className="flex-row justify-between py-2 border-b border-border-subtle/50 dark:border-slate-800"
+              >
+                <Text className="text-navy dark:text-white text-xs flex-1 mr-2" numberOfLines={1}>
+                  {subj.id.replace(/^subj_/, "").replace(/_/g, " ")}
+                </Text>
+                <Text className="text-slate-500 dark:text-slate-400 text-xs">
+                  {subj.accuracyPercent !== null ? `${subj.accuracyPercent}%` : "N/A"} ({subj.attempts})
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        {topicEntries.length > 0 && (
+          <View className="bg-surface dark:bg-slate-900 border border-border-subtle dark:border-slate-800 rounded-[20px] p-4 mb-6">
+            <Text className="text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-wider mb-2">
+              Topic-Wise Breakdown ({topicEntries.length})
+            </Text>
+            {topicEntries.slice(0, 6).map((topic) => (
+              <View
+                key={topic.id}
+                className="flex-row justify-between py-2 border-b border-border-subtle/50 dark:border-slate-800"
+              >
+                <Text className="text-navy dark:text-white text-xs flex-1 mr-2" numberOfLines={1}>
+                  {topic.id.replace(/^topic_/, "").replace(/_/g, " ")}
+                </Text>
+                <Text className="text-slate-500 dark:text-slate-400 text-xs">
+                  {topic.accuracyPercent !== null ? `${topic.accuracyPercent}%` : "N/A"} ({topic.attempts})
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        {snapshot.learningGaps.length > 0 && (
+          <View className="bg-surface dark:bg-slate-900 border border-rose-200/40 dark:border-rose-900/50 rounded-[20px] p-4 mb-8">
+            <Text className="text-rose-700 dark:text-rose-400 text-[10px] font-bold uppercase tracking-wider mb-2">
+              Top Learning Gaps ({snapshot.learningGaps.length})
+            </Text>
+            {snapshot.learningGaps.slice(0, 5).map((gap) => (
+              <View key={gap.conceptId} className="mb-2.5">
+                <Text className="text-navy dark:text-white text-xs font-semibold">
+                  {gap.conceptId.replace(/^concept_/, "").replace(/_/g, " ")}
+                </Text>
+                <Text className="text-slate-500 dark:text-slate-400 text-[11px]">
+                  {gap.factors.join(" • ")}
+                </Text>
+              </View>
+            ))}
+          </View>
+        )}
 
         <Text className="text-slate-400 dark:text-slate-500 text-[10px] text-center px-4 uppercase tracking-wider leading-4 mb-4">
           Mastery is derived from your performance on current practice content and does not guarantee clinical accuracy in a real-world setting.
