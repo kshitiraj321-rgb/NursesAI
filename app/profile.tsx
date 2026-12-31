@@ -65,21 +65,21 @@ export default function ProfileScreen() {
       />
 
       {/* Identity Card */}
-      <View className="bg-surface dark:bg-slate-800 border border-border-subtle dark:border-slate-700 rounded-2xl p-5 mb-4">
+      <View className="bg-[#16212B] border border-[#1F3144] rounded-2xl p-5 mb-4">
         <View className="flex-row items-center">
-          <View className="w-12 h-12 rounded-full bg-clinical-blue-light dark:bg-sky-950/60 border border-clinical-blue-border dark:border-sky-800 items-center justify-center mr-3">
-            <Text className="text-clinical-blue dark:text-sky-300 font-bold text-lg">
+          <View className="w-14 h-14 rounded-full bg-[#10B981]/20 border-2 border-[#4EDEA3] items-center justify-center mr-4">
+            <Text className="text-[#4EDEA3] font-bold text-xl">
               {displayName.charAt(0).toUpperCase()}
             </Text>
           </View>
           <View className="flex-1">
-            <Text className="text-navy dark:text-white font-bold text-lg" numberOfLines={1}>
+            <Text className="text-[#D8E4F2] font-bold text-lg" numberOfLines={1}>
               {displayName}
             </Text>
-            <Text className="text-slate-500 dark:text-slate-400 text-xs" numberOfLines={1}>
+            <Text className="text-[#94A3B8] text-xs" numberOfLines={1}>
               {email}
             </Text>
-            <Text className="text-muted dark:text-slate-500 text-[11px] mt-0.5">
+            <Text className="text-[#64748B] text-[11px] mt-0.5">
               ID: {uidSnippet}
             </Text>
           </View>
@@ -87,7 +87,7 @@ export default function ProfileScreen() {
       </View>
 
       {/* Canonical Gen 2 Mastery Summary */}
-      <View className="bg-surface dark:bg-slate-800 border border-border-subtle dark:border-slate-700 rounded-2xl p-5 mb-4">
+      <View className="bg-[#16212B] border border-[#1F3144] rounded-2xl p-5 mb-4">
         <Text className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-3">
           Learning Summary
         </Text>

@@ -81,11 +81,11 @@ export default function PracticeScreen() {
       {/* Recommended Next Action */}
       <View className="mb-6">
         <SectionHeader title="Recommended Next" />
-        <View className="bg-clinical-pine dark:bg-sky-900 rounded-[20px] p-5 min-h-[54px]">
+        <View className="bg-[#16212B] border border-[#4EDEA3]/40 rounded-[20px] p-5 min-h-[54px]">
           <View className="flex-row items-center justify-between mb-2">
             <View className="flex-row items-center flex-1 mr-2" accessibilityRole="header">
               <Text className="text-xl mr-2">🧭</Text>
-              <Text className="text-white font-bold text-lg flex-1 font-sans">
+              <Text className="text-[#4EDEA3] font-bold text-lg flex-1 font-sans">
                 Recommendation
               </Text>
             </View>

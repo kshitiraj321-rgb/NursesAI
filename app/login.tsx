@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  Image,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { auth } from "../firebase";
@@ -136,7 +137,7 @@ export default function Login() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-warm-bg dark:bg-slate-900">
+    <SafeAreaView className="flex-1 bg-[#09141E]">
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         className="flex-1"
@@ -146,11 +147,22 @@ export default function Login() {
           keyboardShouldPersistTaps="handled"
         >
         <View className="p-6 flex-1 justify-center max-w-md w-full self-center">
-          <View className="mb-8">
-            <Text className="text-clinical-pine dark:text-white text-3xl font-bold tracking-tight mb-2 font-sans">
+          <View className="mb-8 items-start">
+            <View className="w-14 h-14 rounded-2xl bg-[#0B1320] border border-[#1F3144] items-center justify-center mb-4 overflow-hidden">
+              <Image
+                source={require("../assets/images/app-icon.png")}
+                className="w-14 h-14"
+                resizeMode="cover"
+                accessibilityLabel="NurseAI logo"
+              />
+            </View>
+            <Text className="text-[#4EDEA3] text-xs font-bold uppercase tracking-widest mb-1.5 font-sans">
+              Clinical Education Companion
+            </Text>
+            <Text className="text-[#D8E4F2] text-3xl font-bold tracking-tight mb-2 font-sans">
               {isLoginMode ? "NurseAI" : "Create Account"}
             </Text>
-            <Text className="text-slate-body dark:text-slate-400 text-base leading-relaxed font-sans">
+            <Text className="text-[#94A3B8] text-base leading-relaxed font-sans">
               {isLoginMode 
                 ? "Sign in to access your professional nursing education resources and personalized mastery tracking." 
                 : "Join NurseAI to track your mastery, identify knowledge gaps, and prepare for exams."}
@@ -161,9 +173,9 @@ export default function Login() {
             <View
               accessibilityRole="alert"
               accessibilityLiveRegion="polite"
-              className="bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 rounded-lg p-3 mb-6"
+              className="bg-[#2C1215] border border-[#F87171]/60 rounded-xl p-3.5 mb-6"
             >
-              <Text className="text-rose-600 dark:text-rose-400 text-sm font-medium">
+              <Text className="text-[#FECACA] text-sm font-medium">
                 {error}
               </Text>
             </View>
@@ -172,9 +184,9 @@ export default function Login() {
           {successMsg && (
             <View
               accessibilityLiveRegion="polite"
-              className="bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 rounded-lg p-3 mb-6"
+              className="bg-[#0B2A22] border border-[#4EDEA3]/60 rounded-xl p-3.5 mb-6"
             >
-              <Text className="text-emerald-600 dark:text-emerald-400 text-sm font-medium">
+              <Text className="text-[#6FFBBE] text-sm font-medium">
                 {successMsg}
               </Text>
             </View>
