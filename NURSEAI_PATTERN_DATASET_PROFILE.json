@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": "1.0.0",
+  "engineVersion": "1.0.0",
+  "datasetHashSha256": "ac985d8a6f525199d89e8bcc8255b52dad5b4c9b3212ea78235e457e281b4381",
+  "analyzedAt": "2026-12-31T08:22:36.226Z",
+  "totals": {
+    "inputRecords": 227,
+    "validRecords": 227,
+    "invalidRecords": 0,
+    "uniqueNormalizedStems": 226,
+    "exactDuplicateStems": 1,
+    "uniqueSubjects": 7,
+    "uniqueTopics": 82,
+    "uniqueConcepts": 89,
+    "uniqueSources": 8
+  },
+  "invalidRecordSummaries": [],
+  "dataProvenance": {
+    "explicitFields": [
+      "id",
+      "subjectId",
+      "topicId",
+      "conceptId",
+      "mode",
+      "options.length",
+      "correctOptionIndex",
+      "explanation.length",
+      "meta.verificationStatus",
+      "meta.source"
+    ],
+    "derivedFields": [
+      "format",
+      "isClinicalScenario",
+      "cognitiveDemand",
+      "difficultyIndicator",
+      "stemWordCount",
+      "optionAvgWordCount",
+      "correctOptionIsLongest",
+      "explanationHasOptionBreakdown",
+      "explanationHasMemoryTrick",
+      "normalizedStemHash"
+    ],
+    "inferredFields": [],
+    "unknownFields": [
+      "officialDifficultyLabel",
+      "examYearInGen2QuestionRecord",
+      "officialNorcetBlueprintWeights",
+      "empiricalStudentPassRate",
+      "predictiveAccuracy"
+    ]
+  },
+  "distributions": {
+    "bySubject": {
+      "subj_community_health_nursing": 3,
+      "subj_fundamentals_of_nursing": 63,
+      "subj_general_aptitude": 3,
+      "subj_medical_surgical_nursing": 113,
+      "subj_obstetrics_gynaecology": 26,
+      "subj_pediatric_nursing": 14,
+      "subj_psychiatric_nursing": 5
+    },
+    "byMode": {
+      "MCQ": 214,
+      "CASE_RECOGNITION": 13
+    },
+    "byFormat": {
+      "DIRECT_FACTUAL": 158,
+      "PRIORITY_SETTING": 15,
+      "CLINICAL_SCENARIO": 18,
+      "CALCULATION": 5,
+      "NEGATIVE_STEM": 2,
+      "CONCEPTUAL": 27,
+      "ASSERTION_REASON": 2
+    },
+    "byCognitiveDemand": {
+      "RECALL": 158,
+      "CLINICAL_REASONING": 33,
+      "APPLICATION": 5,
+      "UNDERSTANDING": 29,
+      "ANALYSIS": 2
+    },
+    "byDifficultyIndicator": {
+      "LOW": 49,
+      "MODERATE": 163,
+      "HIGH": 15
+    },
+    "byOptionCount": {
+      "4": 227
+    },
+    "byCorrectOptionIndex": {
+      "0": 79,
+      "1": 67,
+      "2": 59,
+      "3": 22
+    },
+    "byVerificationStatus": {
+      "REVIEW_REQUIRED": 227
+    }
+  },
+  "distractorAnalysis": {
+    "avgOptionWordCount": 2.7,
+    "correctOptionIsLongestCount": 74,
+    "correctOptionIsLongestPercent": 32.6,
+    "optionLengthVarianceItems": 74
+  },
+  "explanationAnalysis": {
+    "minChars": 185,
+    "medianChars": 351,
+    "maxChars": 671,
+    "withOptionBreakdownCount": 227,
+    "withMemoryTrickCount": 227
+  },
+  "subjectProfiles": [
+    {
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 113,
+      "sharePercent": 49.8,
+      "topicCount": 23,
+      "conceptCount": 28,
+      "formatDistribution": {
+        "ASSERTION_REASON": 2,
+        "CLINICAL_SCENARIO": 5,
+        "DIRECT_FACTUAL": 90,
+        "CONCEPTUAL": 4,
+        "NEGATIVE_STEM": 1,
+        "CALCULATION": 4,
+        "PRIORITY_SETTING": 7
+      },
+      "cognitiveDistribution": {
+        "ANALYSIS": 2,
+        "CLINICAL_REASONING": 12,
+        "RECALL": 90,
+        "UNDERSTANDING": 5,
+        "APPLICATION": 4
+      },
+      "modeDistribution": {
+        "MCQ": 106,
+        "CASE_RECOGNITION": 7
+      },
+      "correctOptionDistribution": {
+        "0": 45,
+        "1": 29,
+        "2": 28,
+        "3": 11
+      },
+      "avgStemWords": 15.7,
+      "avgExplanationChars": 349
+    },
+    {
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 63,
+      "sharePercent": 27.8,
+      "topicCount": 30,
+      "conceptCount": 30,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 3,
+        "DIRECT_FACTUAL": 35,
+        "CLINICAL_SCENARIO": 3,
+        "CALCULATION": 1,
+        "NEGATIVE_STEM": 1,
+        "CONCEPTUAL": 20
+      },
+      "cognitiveDistribution": {
+        "CLINICAL_REASONING": 6,
+        "RECALL": 35,
+        "APPLICATION": 1,
+        "UNDERSTANDING": 21
+      },
+      "modeDistribution": {
+        "MCQ": 60,
+        "CASE_RECOGNITION": 3
+      },
+      "correctOptionDistribution": {
+        "0": 21,
+        "1": 23,
+        "2": 15,
+        "3": 4
+      },
+      "avgStemWords": 13.6,
+      "avgExplanationChars": 348
+    },
+    {
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 26,
+      "sharePercent": 11.5,
+      "topicCount": 11,
+      "conceptCount": 12,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 3,
+        "DIRECT_FACTUAL": 16,
+        "CLINICAL_SCENARIO": 4,
+        "CONCEPTUAL": 3
+      },
+      "cognitiveDistribution": {
+        "CLINICAL_REASONING": 7,
+        "RECALL": 16,
+        "UNDERSTANDING": 3
+      },
+      "modeDistribution": {
+        "MCQ": 25,
+        "CASE_RECOGNITION": 1
+      },
+      "correctOptionDistribution": {
+        "0": 6,
+        "1": 10,
+        "2": 6,
+        "3": 4
+      },
+      "avgStemWords": 17,
+      "avgExplanationChars": 356
+    },
+    {
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 14,
+      "sharePercent": 6.2,
+      "topicCount": 8,
+      "conceptCount": 9,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 2,
+        "CLINICAL_SCENARIO": 4,
+        "DIRECT_FACTUAL": 8
+      },
+      "cognitiveDistribution": {
+        "CLINICAL_REASONING": 6,
+        "RECALL": 8
+      },
+      "modeDistribution": {
+        "MCQ": 14
+      },
+      "correctOptionDistribution": {
+        "0": 5,
+        "1": 2,
+        "2": 6,
+        "3": 1
+      },
+      "avgStemWords": 14.8,
+      "avgExplanationChars": 390
+    },
+    {
+      "subjectId": "subj_psychiatric_nursing",
+      "questionCount": 5,
+      "sharePercent": 2.2,
+      "topicCount": 5,
+      "conceptCount": 5,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 3,
+        "CLINICAL_SCENARIO": 2
+      },
+      "cognitiveDistribution": {
+        "RECALL": 3,
+        "CLINICAL_REASONING": 2
+      },
+      "modeDistribution": {
+        "MCQ": 3,
+        "CASE_RECOGNITION": 2
+      },
+      "correctOptionDistribution": {
+        "1": 3,
+        "2": 1,
+        "3": 1
+      },
+      "avgStemWords": 23.4,
+      "avgExplanationChars": 446
+    },
+    {
+      "subjectId": "subj_community_health_nursing",
+      "questionCount": 3,
+      "sharePercent": 1.3,
+      "topicCount": 2,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 3
+      },
+      "cognitiveDistribution": {
+        "RECALL": 3
+      },
+      "modeDistribution": {
+        "MCQ": 3
+      },
+      "correctOptionDistribution": {
+        "2": 2,
+        "3": 1
+      },
+      "avgStemWords": 9.3,
+      "avgExplanationChars": 396
+    },
+    {
+      "subjectId": "subj_general_aptitude",
+      "questionCount": 3,
+      "sharePercent": 1.3,
+      "topicCount": 3,
+      "conceptCount": 3,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 3
+      },
+      "cognitiveDistribution": {
+        "RECALL": 3
+      },
+      "modeDistribution": {
+        "MCQ": 3
+      },
+      "correctOptionDistribution": {
+        "0": 2,
+        "2": 1
+      },
+      "avgStemWords": 11,
+      "avgExplanationChars": 285
+    }
+  ],
+  "topicProfiles": [
+    {
+      "topicId": "topic_fundamentals_of_nursing_nutrition",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 15,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CONCEPTUAL": 15
+      },
+      "dominantFormat": "CONCEPTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_infectious",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 15,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 14,
+        "CONCEPTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_toxicology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 14,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 14
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_cardiology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 10,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1,
+        "CONCEPTUAL": 2,
+        "DIRECT_FACTUAL": 6,
+        "ASSERTION_REASON": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_emergency",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 10,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 9,
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_endocrine",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 10,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 8,
+        "PRIORITY_SETTING": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_pharma",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 10,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 9,
+        "CALCULATION": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_antenatal",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 10,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 1,
+        "DIRECT_FACTUAL": 4,
+        "CLINICAL_SCENARIO": 2,
+        "CONCEPTUAL": 3
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_respiratory",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 7,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 5,
+        "CALCULATION": 1,
+        "PRIORITY_SETTING": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_neuro",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 6,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 2,
+        "DIRECT_FACTUAL": 3,
+        "CALCULATION": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_lab_values",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 5,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 4,
+        "CONCEPTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_gi",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 5,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 5
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_renal",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 5,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "NEGATIVE_STEM": 1,
+        "CLINICAL_SCENARIO": 1,
+        "DIRECT_FACTUAL": 3
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_family_planning",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 5,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 5
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_assessment",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 4,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 4
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_im_injection",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 4,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 3,
+        "CONCEPTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_neonatal",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 4,
+      "conceptCount": 2,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 1,
+        "CLINICAL_SCENARIO": 1,
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_infection_control",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 3,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CALCULATION": 1,
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_burns",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 3,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CALCULATION": 1,
+        "PRIORITY_SETTING": 1,
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "CALCULATION"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_surgical",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 3,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 2,
+        "PRIORITY_SETTING": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_trauma",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 3,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 2,
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "PRIORITY_SETTING"
+    },
+    {
+      "topicId": "topic_community_health_nursing_immunization",
+      "subjectId": "subj_community_health_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_catheterization",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1,
+        "PRIORITY_SETTING": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_cpr",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1,
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_hygiene",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_iv_fluids",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_pharma",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CONCEPTUAL": 1,
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "CONCEPTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_preop",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CONCEPTUAL": 2
+      },
+      "dominantFormat": "CONCEPTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_procedures",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 1,
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_dermatology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CONCEPTUAL": 1,
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "CONCEPTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_oncology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_labour",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_postpartum",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1,
+        "PRIORITY_SETTING": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_gi",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 1,
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_growth",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 2
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_infectious",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 2,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 2
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_community_health_nursing_infection_control",
+      "subjectId": "subj_community_health_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_administration",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_anatomy",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_bandaging",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_bmw",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_computers",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_drug_administration",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_fluid_and_electrolytes",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_hemodynamic",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 1
+      },
+      "dominantFormat": "PRIORITY_SETTING"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_iv_therapy",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_medication_admin",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_mobility",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_ot",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_oxygen_therapy",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_patient_safety",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_poisoning",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "NEGATIVE_STEM": 1
+      },
+      "dominantFormat": "NEGATIVE_STEM"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_statistics",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_sutures",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_fundamentals_of_nursing_wound_care",
+      "subjectId": "subj_fundamentals_of_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_general_aptitude_current_affairs",
+      "subjectId": "subj_general_aptitude",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_general_aptitude_international",
+      "subjectId": "subj_general_aptitude",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_general_aptitude_sociology",
+      "subjectId": "subj_general_aptitude",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_anesthesia",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_fluids",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_hematology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_immunization",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_musculoskeletal",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "ASSERTION_REASON": 1
+      },
+      "dominantFormat": "ASSERTION_REASON"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_nutrition",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_ophthalmology",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_medical_surgical_nursing_procedures",
+      "subjectId": "subj_medical_surgical_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_assessment",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "PRIORITY_SETTING": 1
+      },
+      "dominantFormat": "PRIORITY_SETTING"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_disorders",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_emergency",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_labor",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_neonatal",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_physiology",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_obstetrics_gynaecology_postnatal",
+      "subjectId": "subj_obstetrics_gynaecology",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_immunization",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_neuro",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_procedures",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_pediatric_nursing_respiratory",
+      "subjectId": "subj_pediatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_psychiatric_nursing_cognitive",
+      "subjectId": "subj_psychiatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_psychiatric_nursing_dementia",
+      "subjectId": "subj_psychiatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_psychiatric_nursing_grief",
+      "subjectId": "subj_psychiatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "DIRECT_FACTUAL": 1
+      },
+      "dominantFormat": "DIRECT_FACTUAL"
+    },
+    {
+      "topicId": "topic_psychiatric_nursing_substance_abuse",
+      "subjectId": "subj_psychiatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    },
+    {
+      "topicId": "topic_psychiatric_nursing_thought_process",
+      "subjectId": "subj_psychiatric_nursing",
+      "questionCount": 1,
+      "conceptCount": 1,
+      "formatDistribution": {
+        "CLINICAL_SCENARIO": 1
+      },
+      "dominantFormat": "CLINICAL_SCENARIO"
+    }
+  ],
+  "recurringStructures": [
+    {
+      "format": "DIRECT_FACTUAL",
+      "count": 158,
+      "sharePercent": 69.6,
+      "constructionGuidance": "State one unambiguous nursing fact question with 4 parallel-length clinical options and 3 plausible same-category distractors."
+    },
+    {
+      "format": "CONCEPTUAL",
+      "count": 27,
+      "sharePercent": 11.9,
+      "constructionGuidance": "Test mechanism, indication, or pathophysiologic relationship rather than rote phrasing."
+    },
+    {
+      "format": "CLINICAL_SCENARIO",
+      "count": 18,
+      "sharePercent": 7.9,
+      "constructionGuidance": "Open with concise age/context + presenting clue + vital/finding, then ask for the single best nursing judgment."
+    },
+    {
+      "format": "PRIORITY_SETTING",
+      "count": 15,
+      "sharePercent": 6.6,
+      "constructionGuidance": "Provide 4 clinically valid actions where only 1 satisfies ABC/safety/Maslow priority order."
+    },
+    {
+      "format": "CALCULATION",
+      "count": 5,
+      "sharePercent": 2.2,
+      "constructionGuidance": "Specify complete units, weight/time parameters, and verify numeric answer deterministically against rounding tolerance."
+    },
+    {
+      "format": "ASSERTION_REASON",
+      "count": 2,
+      "sharePercent": 0.9,
+      "constructionGuidance": "Present paired clinical assertion and rationale statements requiring evaluation of both truth and causal linkage."
+    },
+    {
+      "format": "NEGATIVE_STEM",
+      "count": 2,
+      "sharePercent": 0.9,
+      "constructionGuidance": "Highlight the negation clearly (e.g., EXCEPT / LEAST likely) and avoid double negatives."
+    }
+  ]
+}

@@ -17,3 +17,4 @@
 | **R-11** | `conflictNote` dropped in `/ask-v2` & NORCET `incorrectOptionExplanations` len 3 vs 4 | Low | Low | **Resolved & live-verified** (`gpt-4.1-mini`, 246/246 tests) | AI/RAG / Closed |
 | **R-12** | No staging Firebase Admin credentials or Java runtime available locally for live `firestoreKnowledgeStore` verification | Certain (local) | High | Keep Firestore staging gate `BLOCKED` until isolated staging credentials are provisioned | Backend / Staging |
 | **R-07** | *(Resolved)* Large uncommitted working tree committed & synced in logical conventional commits | Low | Low | Clean working tree pushed to `origin/main` (zero secrets, backups preserved) | Coordinator / Closed |
+| **R-13** | 227-Q dataset exhibits answer-key bias (`A: 79, B: 67, C: 59, D: 22`) and longest-option cue (`32.6%`) | Certain (dataset) | Medium | Documented by Pattern Engine; future NORCET generator must randomize `correctOptionIndex` and balance option length | NORCET / M2 |
